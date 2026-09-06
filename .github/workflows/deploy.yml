@@ -27,6 +27,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Refresh public GitHub contributions
+        run: python github_contributions.py
       - name: Build static site
         run: python build_site.py
       - name: Verify content and links

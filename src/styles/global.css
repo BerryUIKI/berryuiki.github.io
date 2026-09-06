@@ -1455,6 +1455,118 @@ body::before {
   line-height: 1.6;
 }
 
+/* GitHub activity — a public calendar, rendered locally in the site's palette. */
+.github-activity {
+  --activity-0: #e3e7ee;
+  --activity-1: #c5ddff;
+  --activity-2: #80b1f8;
+  --activity-3: #387fdf;
+  --activity-4: #174b9d;
+  margin-top: clamp(36px, 5vw, 64px);
+  padding: clamp(20px, 3vw, 32px);
+  min-width: 0;
+  border: 1px solid var(--hairline);
+  border-radius: 26px;
+  background: var(--canvas);
+}
+
+[data-theme="dark"] .github-activity {
+  --activity-0: #262b34;
+  --activity-1: #203d67;
+  --activity-2: #316cba;
+  --activity-3: #65a5f6;
+  --activity-4: #b2d3ff;
+}
+
+.github-activity__header,
+.github-activity__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.github-activity__header h3 {
+  font-size: clamp(20px, 2vw, 26px);
+  letter-spacing: -0.035em;
+}
+
+.github-activity__header p {
+  margin-top: 6px;
+  color: var(--ink-muted-80);
+  font-size: 16px;
+}
+
+.github-activity__header a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+}
+
+.github-activity__scroll {
+  margin-top: 28px;
+  padding-bottom: 8px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hairline) transparent;
+}
+
+.github-activity__scroll:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.github-activity__chart {
+  display: block;
+  width: 100%;
+  min-width: var(--calendar-width, 884px);
+  height: auto;
+}
+
+.github-activity__chart text {
+  fill: var(--ink-muted-80);
+  font: 12px var(--font-body);
+  letter-spacing: 0;
+}
+
+.github-activity__day,
+.github-activity__level { fill: var(--activity-0); background: var(--activity-0); }
+.github-activity [data-level="1"] { fill: var(--activity-1); background: var(--activity-1); }
+.github-activity [data-level="2"] { fill: var(--activity-2); background: var(--activity-2); }
+.github-activity [data-level="3"] { fill: var(--activity-3); background: var(--activity-3); }
+.github-activity [data-level="4"] { fill: var(--activity-4); background: var(--activity-4); }
+.github-activity__day:hover { stroke: var(--ink); stroke-width: 1; }
+
+.github-activity__footer {
+  margin-top: 12px;
+  color: var(--ink-muted-48);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.github-activity__legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.github-activity__level {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.github-activity__hint { display: none; }
+
+@media (max-width: 1000px) {
+  .github-activity__hint { display: block; flex-basis: 100%; }
+}
+
 /* Work — immersive asymmetric gallery */
 #work {
   background:

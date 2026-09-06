@@ -13,8 +13,9 @@ import html as html_mod
 import json
 import re
 import shutil
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
+from github_contributions import load_snapshot
 
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "src"
@@ -37,6 +38,7 @@ CONTENT = json.loads((SRC / "content" / "portfolio.json").read_text(encoding="ut
 T = CONTENT["translations"]
 CASES = CONTENT["cases"]
 GITHUB_SNAPSHOT = json.loads((SRC / "content" / "github-public.json").read_text(encoding="utf-8"))
+CONTRIBUTIONS = load_snapshot()
 
 LANGS = ["en", "zh"]
 DEFAULT_LANG = "en"
@@ -129,6 +131,58 @@ def render_hero(locale: str, t: dict) -> str:
 </section>"""
 
 
+def render_contributions(locale: str) -> str:
+    days = CONTRIBUTIONS["days"]
+    first = date.fromisoformat(days[0]["date"])
+    last = date.fromisoformat(days[-1]["date"])
+    start = first - timedelta(days=(first.weekday() + 1) % 7)
+    weeks = (last - start).days // 7 + 1
+    total = sum(day["count"] for day in days)
+    zh = locale == "zh"
+    heading = "GitHub 贡献" if zh else "Building on GitHub"
+    summary = f"过去一年 · {total:,} 次贡献" if zh else f"{total:,} contributions in the last year"
+    source_label = "查看 GitHub" if zh else "View on GitHub"
+    scrolling = "GitHub 贡献热力图，可横向滚动" if zh else "GitHub contribution calendar, scroll horizontally"
+    hint = "左右滑动查看全年" if zh else "Scroll to explore the year"
+    updated = CONTRIBUTIONS["updated_at"][:10]
+    caption = f"同步于 {updated} UTC · 随网站发布更新" if zh else f"Synced {updated} UTC · Refreshed on publication"
+    month_names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    labels, cells = [], []
+    for day in days:
+        current = date.fromisoformat(day["date"])
+        week, weekday = divmod((current - start).days, 7)
+        x, y = 36 + week * 16, 30 + weekday * 16
+        if (current.day == 1 or (current == first and current.day < 15)) and week < weeks - 2:
+            month = f"{current.month}月" if zh else month_names[current.month - 1]
+            labels.append(f'<text x="{x}" y="15" aria-hidden="true">{month}</text>')
+        noun = "contribution" if day["count"] == 1 else "contributions"
+        label = f'{day["date"]} · {day["count"]} 次贡献' if zh else f'{day["date"]}: {day["count"]} {noun}'
+        cells.append(f'<rect class="github-activity__day" data-date="{day["date"]}" data-level="{day["level"]}" x="{x}" y="{y}" width="12" height="12" rx="3"><title>{label}</title></rect>')
+    for row, en, cn in ((1, "Mon", "一"), (3, "Wed", "三"), (5, "Fri", "五")):
+        labels.append(f'<text x="0" y="{39 + row * 16}" aria-hidden="true">{cn if zh else en}</text>')
+    legend = "".join(f'<span class="github-activity__level" data-level="{level}"></span>' for level in range(5))
+    date_range = f'{first.isoformat()} — {last.isoformat()}'
+    description = f'{date_range}，色阶表示每日贡献次数。' if zh else f'{date_range}. Color levels represent daily contributions.'
+    return f'''
+<figure class="github-activity" aria-labelledby="github-activity-heading">
+  <div class="github-activity__header">
+    <div><h3 id="github-activity-heading">{heading}</h3><p>{summary}</p></div>
+    <a href="https://github.com/{CONTRIBUTIONS['username']}?tab=overview">{source_label} ↗</a>
+  </div>
+  <div class="github-activity__scroll" tabindex="0" role="region" aria-label="{scrolling}">
+    <svg class="github-activity__chart" style="--calendar-width:{36 + weeks * 16}px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {36 + weeks * 16} 146" role="img" aria-labelledby="github-chart-title github-chart-desc">
+      <title id="github-chart-title">{summary}</title><desc id="github-chart-desc">{description}</desc>
+      {''.join(labels)}{''.join(cells)}
+    </svg>
+  </div>
+  <figcaption class="github-activity__footer">
+    <span>{date_range}<br>{caption}</span>
+    <span class="github-activity__legend" aria-hidden="true">{'少' if zh else 'Less'}{legend}{'多' if zh else 'More'}</span>
+    <span class="github-activity__hint">{hint} →</span>
+  </figcaption>
+</figure>'''
+
+
 def render_about(t: dict) -> str:
     section_label = "人物" if t is T["zh"] else "PROFILE"
     portrait_label = "另一面 / 02" if t is T["zh"] else "ALTER EGO / 02"
@@ -161,6 +215,7 @@ def render_about(t: dict) -> str:
         <span class="about-portrait__label" aria-hidden="true">{portrait_label}</span>
       </div>
     </div>
+    {render_contributions('zh' if t is T['zh'] else 'en')}
   </div>
 </section>"""
 
@@ -389,6 +444,12 @@ document.addEventListener('DOMContentLoaded', function () {
         applyTheme();
       }
     });
+  }
+
+  // On small screens start the contribution calendar at the most recent weeks.
+  var contributionScroll = document.querySelector('.github-activity__scroll');
+  if (contributionScroll) {
+    contributionScroll.scrollLeft = contributionScroll.scrollWidth - contributionScroll.clientWidth;
   }
 
   // 语言切换持久化：点击语言链接时记住选择，下次访问直接用
