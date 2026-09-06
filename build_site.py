@@ -31,156 +31,12 @@ BASE = ""
 SITE_URL = "https://berryuiki.github.io"
 
 # ============================================================
-# 翻译数据（与设计稿文案一致）
+# 双语内容与可复核的公开仓库快照（构建时不请求 GitHub）
 # ============================================================
-T = {
-  "en": {
-    "meta": {"title": "Berry Wahlberg — Product Designer & Developer",
-             "description": "Portfolio of Berry Wahlberg (花雨琦): product designer and developer crafting simple, human software."},
-    "nav": {"about": "About", "skills": "Skills", "experience": "Experience", "work": "Work", "blog": "Blog", "contact": "Contact"},
-    "hero": {"eyebrow": "PRODUCT DESIGNER & DEVELOPER", "badge": "THE BERRY · Aries",
-             "title": "Hi, I'm Berry Wahlberg.",
-             "subtitle": "I design and build thoughtful digital products — simple, fast, and human by default.",
-             "cta1": "View My Work", "cta2": "Contact Me", "scroll": "Scroll — photo shrinks"},
-    "about": {"title": "About Me", "subtitle": "Designer, developer, and lifelong learner based in Shanghai.",
-              "p1": "I like turning ambiguous ideas into products people can understand and use. I work across the whole stack — from wireframes and design systems to frontend and backend code — because great products are built at the intersection of craft and engineering.",
-              "p2": "My goal is simple: make technology feel human. I care deeply about accessibility, internationalization, and the small details that turn an interface into an experience.",
-              "stats": [("8+", "Years Experience"), ("40+", "Projects Shipped"), ("12", "Countries Served")],
-              "statsNote": "Placeholder metrics — pending verification",
-              "chips": ["Aries", "ENFP · Happy Pup", "Gentle Bottom"]},
-    "skills": {"title": "Skills & Tools", "subtitle": "The tools and crafts I reach for every day.",
-               "cols": [("Design", ["Product Design", "Design Systems", "Prototyping", "Usability Testing"]),
-                        ("Frontend", ["React", "TypeScript", "Tailwind CSS", "Web Animations"]),
-                        ("Backend", ["Node.js", "Python", "GraphQL", "PostgreSQL"]),
-                        ("Platform", ["CI/CD", "Internationalization", "Performance", "Accessibility"])]},
-    "experience": {"title": "Experience", "subtitle": "Placeholder career history — pending verification.",
-                   "items": [("2021 — Present", "Senior Product Designer", "Acme Studio · Shanghai", "Leading the design system and core product flows for a B2B analytics platform used by 2,000+ teams."),
-                             ("2018 — 2021", "Product Designer", "Nova Labs · Remote", "Designed end-to-end experiences for a consumer fintech app, growing activation by 34%."),
-                             ("2016 — 2018", "Frontend Developer", "Pixel Works · Guangzhou", "Built responsive marketing sites and internal tools with React, cutting page load times by 60%.")]},
-    "work": {"title": "Selected Work", "subtitle": "Public projects, documented as real case studies."},
-    "testi": {"title": "What People Say", "subtitle": "Placeholder testimonials — pending verification.",
-              "items": [("Berry has an eye for detail that most designers only dream of. Every handoff is pixel-perfect and every decision is backed by reasoning.", "Sarah Kim — VP Product, Acme Studio"),
-                        ("Working with Berry felt like adding a co-founder, not a contractor. She pushed our product to a level we didn't think we could reach.", "Daniel Chen — Founder, Nova Labs"),
-                        ("Fast, thoughtful, and endlessly curious. Berry rebuilt our design system and the whole team felt the difference within a week.", "Mia Zhou — Engineering Lead, Pixel Works")]},
-    "contact": {"title": "Let's work together.", "subtitle": "Have a project in mind? I'd love to hear about it.",
-                "email": "berrywahlberg@gmail.com"},
-    "footer": {"tagline": "Designer & developer crafting simple, human software.",
-               "navTitle": "Navigation", "socialTitle": "Social", "contactTitle": "Contact",
-               "social": ["GitHub", "X"],
-               "contact": ["berrywahlberg@gmail.com", "Shanghai, CN"],
-               "copyright": "Copyright 2026 Berry Wahlberg. All rights reserved."},
-    "blog": {"title": "Blog", "sub": "Field notes on local-first products, design, and code.", "back": "Back to blog", "empty": "No posts yet.", "latest": "Latest notes", "all": "View all posts"},
-  },
-  "zh": {
-    "meta": {"title": "花雨琦 — 产品设计师 & 开发者",
-             "description": "花雨琦（Berry Wahlberg）的个人网站：设计与开发简洁、快速、以人为本的数字产品。"},
-    "nav": {"about": "关于", "skills": "技能", "experience": "经历", "work": "作品", "blog": "博客", "contact": "联系"},
-    "hero": {"eyebrow": "产品设计师 & 开发者", "badge": "THE BERRY · 白羊座",
-             "title": "你好，我是花雨琦。",
-             "subtitle": "我设计并打造以人为本的数字产品——简洁、快速、自然。",
-             "cta1": "查看我的作品", "cta2": "联系我", "scroll": "下滑 — 照片缩小"},
-    "about": {"title": "关于我", "subtitle": "现居上海的设计师与开发者，终身学习者。",
-              "p1": "我喜欢把模糊的想法变成让人容易理解、愿意使用的产品。我的工作横跨全栈——从线框稿与设计系统，到前后端代码——因为好的产品诞生于设计手艺与工程实现的交汇处。",
-              "p2": "我的目标很简单：让技术有人情味。我关注无障碍、国际化，以及那些把界面变成体验的微小细节。",
-              "stats": [("8+", "年经验"), ("40+", "交付项目"), ("12", "服务国家/地区")],
-              "statsNote": "占位数据 · 等待核实",
-              "chips": ["白羊座", "ENFP · 快乐小狗", "温柔受"]},
-    "skills": {"title": "技能与工具", "subtitle": "我每天都会用到的工具与手艺。",
-               "cols": [("设计", ["产品设计", "设计系统", "原型制作", "可用性测试"]),
-                        ("前端", ["React", "TypeScript", "Tailwind CSS", "Web 动效"]),
-                        ("后端", ["Node.js", "Python", "GraphQL", "PostgreSQL"]),
-                        ("平台", ["CI/CD", "国际化", "性能优化", "无障碍"])]},
-    "experience": {"title": "工作经历", "subtitle": "占位经历 · 等待核实后更新。",
-                   "items": [("2021 — 至今", "资深产品设计师", "Acme Studio · 上海", "负责 B2B 分析平台的设计系统与核心产品流程，服务 2,000+ 团队。"),
-                             ("2018 — 2021", "产品设计师", "Nova Labs · 远程", "为消费级金融应用设计端到端体验，激活率提升 34%。"),
-                             ("2016 — 2018", "前端开发者", "Pixel Works · 广州", "使用 React 构建响应式营销网站与内部工具，页面加载时间降低 60%。")]},
-    "work": {"title": "精选作品", "subtitle": "来自公开项目的真实案例。"},
-    "testi": {"title": "他们怎么说", "subtitle": "占位评价 · 等待核实后更新。",
-              "items": [("花雨琦（Berry）对细节的洞察是大多数设计师梦寐以求的。每次交付都像素级完美，每个决策都有理有据。", "Sarah Kim — Acme Studio 产品副总裁"),
-                        ("与花雨琦合作就像多了一位联合创始人，而不是外包。她把我们的产品推到了我们以为到不了的高度。", "Daniel Chen — Nova Labs 创始人"),
-                        ("高效、深思熟虑、永远充满好奇。花雨琦重建了我们的设计系统，整个团队在一周内就感受到了差别。", "Mia Zhou — Pixel Works 技术负责人")]},
-    "contact": {"title": "一起合作吧。", "subtitle": "有项目想法？很乐意与你聊聊。",
-                "email": "berrywahlberg@gmail.com"},
-    "footer": {"tagline": "用设计与代码，打造简洁而有温度的产品。",
-               "navTitle": "导航", "socialTitle": "社交", "contactTitle": "联系",
-               "social": ["GitHub", "X"],
-               "contact": ["berrywahlberg@gmail.com", "中国 · 上海"],
-               "copyright": "2026 花雨琦 · 版权所有"},
-    "blog": {"title": "博客", "sub": "关于本地优先产品、设计与代码的实践笔记。", "back": "返回博客", "empty": "暂无文章。", "latest": "最新文章", "all": "查看全部文章"},
-  },
-}
-
-CASES = [
-  {
-    "slug": "lexora",
-    "name": "Lexora",
-    "repo": "https://github.com/BerryUIKI/Lexora",
-    "live": "https://berryuiki.github.io/Lexora/",
-    "mark": "LXR",
-    "tone": "violet",
-    "stack": "Tauri 2 · Rust · SolidJS · Milkdown",
-    "en": {
-      "summary": "A local-first Markdown workspace with in-place WYSIWYG editing, built for speed, privacy, and focused writing.",
-      "status": "Open source · v0.1.3",
-      "challenge": "Markdown tools often force a choice between source control and a calm writing surface. Lexora explores how both can live in one lightweight desktop workspace.",
-      "approach": "The app separates reading, writing, and code modes while keeping files local. Tauri and Rust provide the desktop shell; SolidJS and Milkdown power the editing experience.",
-      "facts": ["Fully offline with zero telemetry", "Nine interface languages", "Workspace tabs, search, diagrams, math, and HTML export", "README reports startup under 400 ms and an app size around 3.6 MB"],
-    },
-    "zh": {
-      "summary": "一款本地优先的 Markdown 工作台，用原位 WYSIWYG 编辑兼顾速度、隐私与专注写作。",
-      "status": "开源项目 · v0.1.3",
-      "challenge": "Markdown 工具常让用户在源码掌控和安静的写作界面之间二选一。Lexora 尝试把两者放进一个轻量桌面工作台。",
-      "approach": "产品区分阅读、写作与代码模式，并让文件始终留在本地。Tauri 与 Rust 负责桌面外壳，SolidJS 与 Milkdown 承载编辑体验。",
-      "facts": ["完全离线，零遥测", "支持九种界面语言", "包含工作区标签、搜索、图表、数学公式与 HTML 导出", "README 标注启动低于 400 ms、应用体积约 3.6 MB"],
-    },
-  },
-  {
-    "slug": "berry-aigc-toolbox",
-    "name": "Berry AIGC Toolbox",
-    "repo": "https://github.com/BerryUIKI/Berry-AIGC-Toolbox",
-    "live": "",
-    "mark": "BAT",
-    "tone": "blue",
-    "stack": "Tauri 2 · Rust · Vue 3 · SQLite",
-    "en": {
-      "summary": "An open-source metadata indexer and visual library for organizing AI-generated images and video.",
-      "status": "Open source · Active development (M1)",
-      "challenge": "Generated media arrives with fragmented prompts and metadata across different tools. The project creates one searchable, local catalog without moving the original files.",
-      "approach": "A Rust scanning pipeline extracts multiple metadata formats into SQLite, while the Vue interface adds search, filters, albums, tags, favorites, ratings, and visual browsing.",
-      "facts": ["Indexes images and video without moving originals", "Parses metadata from multiple generation tools", "Albums, tags, favorites, ratings, and visual search", "Seven interface languages; current rewrite is at milestone M1"],
-    },
-    "zh": {
-      "summary": "面向 AI 生成图片与视频的开源元数据索引器和可视化素材库。",
-      "status": "开源项目 · 活跃开发中（M1）",
-      "challenge": "生成式媒体的提示词与元数据分散在不同工具和文件格式里。这个项目希望在不移动原文件的前提下，建立统一、可搜索的本地目录。",
-      "approach": "Rust 扫描管线提取多种元数据并写入 SQLite，Vue 界面提供搜索、筛选、相册、标签、收藏、评分与可视化浏览。",
-      "facts": ["索引图片和视频，不移动原文件", "解析多种生成工具的元数据", "支持相册、标签、收藏、评分与视觉搜索", "支持七种界面语言；当前重写版本处于 M1 里程碑"],
-    },
-  },
-  {
-    "slug": "axiara",
-    "name": "Axiara",
-    "repo": "https://github.com/BerryUIKI/Axiara",
-    "live": "",
-    "mark": "AXR",
-    "tone": "rose",
-    "stack": "Python 3.12 · FastAPI · LangGraph",
-    "en": {
-      "summary": "An agent workspace for valuation research with explicit capability modes and permission boundaries.",
-      "status": "Open source · Research workspace",
-      "challenge": "Valuation agents need access to evidence, calculations, and review tools without silently crossing data or permission boundaries.",
-      "approach": "Axiara organizes the workflow into archive, query, batch quote, and review modes, backed by three data layers with deliberately separated permissions.",
-      "facts": ["Four explicit capability modes", "Three storage layers with strict permission boundaries", "FastAPI service and LangGraph orchestration", "Repository test suite documents 234 tests"],
-    },
-    "zh": {
-      "summary": "一个用于估值研究的 Agent 工作台，以明确的能力模式和权限边界组织工作流。",
-      "status": "开源项目 · 研究型工作台",
-      "challenge": "估值 Agent 需要访问证据、计算与审核工具，同时不能悄悄越过数据或权限边界。",
-      "approach": "Axiara 将流程拆分为归档、查询、批量报价与审核四种模式，并用三层数据结构刻意隔离权限。",
-      "facts": ["四种明确的能力模式", "三层存储结构与严格权限边界", "FastAPI 服务与 LangGraph 编排", "仓库测试说明记录了 234 项测试"],
-    },
-  },
-]
+CONTENT = json.loads((SRC / "content" / "portfolio.json").read_text(encoding="utf-8"))
+T = CONTENT["translations"]
+CASES = CONTENT["cases"]
+GITHUB_SNAPSHOT = json.loads((SRC / "content" / "github-public.json").read_text(encoding="utf-8"))
 
 LANGS = ["en", "zh"]
 DEFAULT_LANG = "en"
@@ -199,7 +55,7 @@ def esc_attr(s: str) -> str:
 # ============================================================
 # 组件渲染
 # ============================================================
-def render_nav(locale: str, t: dict, locale_path: str = "/") -> str:
+def render_nav(locale: str, t: dict, locale_path: str = "/", locale_paths=None) -> str:
     section_links = "".join(
         f'<li><a href="{BASE}/{locale}/#{a}">{esc(t["nav"][a])}</a></li>' for a in ANCHORS
     )
@@ -211,7 +67,8 @@ def render_nav(locale: str, t: dict, locale_path: str = "/") -> str:
     for l in LANGS:
         current = ' aria-current="true"' if l == locale else ""
         label = "EN" if l == "en" else "中文"
-        lang_switch_parts.append(f'<a href="{BASE}/{l}{locale_path}" lang="{l}"{current}>{label}</a>')
+        path = (locale_paths or {}).get(l, f"/{l}{locale_path}")
+        lang_switch_parts.append(f'<a href="{BASE}{esc_attr(path)}" lang="{l}"{current}>{label}</a>')
     lang_switch = "".join(lang_switch_parts)
     menu_label = "打开导航菜单" if locale == "zh" else "Open navigation menu"
     menu_close_label = "关闭导航菜单" if locale == "zh" else "Close navigation menu"
@@ -264,7 +121,7 @@ def render_hero(locale: str, t: dict) -> str:
       <a class="btn btn-ghost-on-dark" href="{BASE}/{locale}/#contact">{esc(t["hero"]["cta2"])}</a>
     </div>
   </div>
-  <a class="hero__scroll-hint" href="#about" aria-label="Scroll to content">
+  <a class="hero__scroll-hint" href="#about" aria-label="{esc_attr(t['hero']['scroll'])}">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M6 9l6 6 6-6"/>
     </svg>
@@ -275,9 +132,13 @@ def render_hero(locale: str, t: dict) -> str:
 def render_about(t: dict) -> str:
     section_label = "人物" if t is T["zh"] else "PROFILE"
     portrait_label = "另一面 / 02" if t is T["zh"] else "ALTER EGO / 02"
+    repositories = GITHUB_SNAPSHOT["repositories"]
+    forks = sum(repo["isFork"] for repo in repositories)
+    values = (len(repositories), len(repositories) - forks, len(CASES))
+    stats_note = t["about"]["statsNote"].format(date=GITHUB_SNAPSHOT["checked_on"], forks=forks)
     stats = "".join(
         f'<div><div class="about-stats__num">{esc(v)}</div><div class="about-stats__label">{esc(l)}</div></div>'
-        for v, l in t["about"]["stats"]
+        for v, l in zip(values, t["about"]["statsLabels"])
     )
     chips = "".join(f'<span class="chip">{esc(c)}</span>' for c in t["about"]["chips"])
     return f"""
@@ -292,7 +153,7 @@ def render_about(t: dict) -> str:
         <p>{esc(t["about"]["p1"])}</p>
         <p>{esc(t["about"]["p2"])}</p>
         <div class="about-stats">{stats}</div>
-        <p class="content-status">{esc(t["about"]["statsNote"])}</p>
+        <p class="content-status">{esc(stats_note)} <a href="{esc_attr(GITHUB_SNAPSHOT['source'])}">GitHub ↗</a></p>
         <div class="about-chips">{chips}</div>
       </div>
       <div class="about-portrait">
@@ -304,13 +165,21 @@ def render_about(t: dict) -> str:
 </section>"""
 
 
-def render_skills(t: dict) -> str:
+def render_project_links(locale: str, projects: list) -> str:
+    links = []
+    for project in projects:
+        href = project.get("url") or f'{BASE}/{locale}/work/{project["slug"]}/'
+        links.append(f'<a href="{esc_attr(href)}">{esc(project["name"])} →</a>')
+    return "".join(links)
+
+
+def render_skills(locale: str, t: dict) -> str:
     section_label = "能力" if t is T["zh"] else "CAPABILITIES"
     cols = "".join(
-        f'<div class="skills-card" data-spotlight><span class="skills-card__index">0{i + 1}</span><h3>{esc(name)}</h3><ul>'
-        + "".join(f"<li>{esc(i)}</li>" for i in items)
-        + "</ul></div>"
-        for i, (name, items) in enumerate(t["skills"]["cols"])
+        f'<div class="skills-card" data-spotlight><span class="skills-card__index">0{i + 1}</span><h3>{esc(col["title"])}</h3><ul>'
+        + "".join(f"<li>{esc(item)}</li>" for item in col["items"])
+        + f'</ul><div class="skills-card__projects">{render_project_links(locale, col["projects"])}</div></div>'
+        for i, col in enumerate(t["skills"]["cols"])
     )
     return f"""
 <section class="section section--dark section--indexed" id="skills" data-index="02" data-label="{section_label}">
@@ -324,14 +193,15 @@ def render_skills(t: dict) -> str:
 </section>"""
 
 
-def render_experience(t: dict) -> str:
-    section_label = "旅程" if t is T["zh"] else "JOURNEY"
+def render_experience(locale: str, t: dict) -> str:
+    # Keep the existing anchor so shared links to /#experience continue to work.
+    section_label = "探索" if locale == "zh" else "EXPLORING"
     items = "".join(
-        f'<div class="timeline__item"><span class="timeline__index">0{i + 1}</span><div class="timeline__period">{esc(period)}</div>'
-        f'<div><div class="timeline__role">{esc(role)}</div>'
-        f'<div class="timeline__company">{esc(company)}</div>'
-        f'<p class="timeline__desc">{esc(desc)}</p></div></div>'
-        for i, (period, role, company, desc) in enumerate(t["experience"]["items"])
+        f'<div class="timeline__item"><span class="timeline__index">0{i + 1}</span><div class="timeline__period">{esc(item["area"])}</div>'
+        f'<div><h3 class="timeline__role">{esc(item["title"])}</h3>'
+        f'<a class="timeline__project" href="{BASE}/{locale}/work/{item["slug"]}/">{esc(item["project"])} →</a>'
+        f'<p class="timeline__desc">{esc(item["description"])}</p></div></div>'
+        for i, item in enumerate(t["experience"]["items"])
     )
     return f"""
 <section class="section section--indexed" id="experience" data-index="03" data-label="{section_label}">
@@ -351,7 +221,7 @@ def render_work(locale: str, t: dict) -> str:
     for i, case in enumerate(CASES):
         copy = case[locale]
         href = f'{BASE}/{locale}/work/{case["slug"]}/'
-        more = "查看案例" if locale == "zh" else "Read case study"
+        more = "读产品故事" if locale == "zh" else "Read the product story"
         cards += (
             f'<a class="work-card" data-tilt href="{href}" aria-label="{esc_attr(case["name"] + ": " + copy["summary"])}">'
             f'<span class="work-card__index">0{i + 1}</span>'
@@ -373,18 +243,18 @@ def render_work(locale: str, t: dict) -> str:
 </section>"""
 
 
-def render_testimonials(t: dict) -> str:
-    section_label = "回声" if t is T["zh"] else "VOICES"
+def render_principles(t: dict) -> str:
+    section_label = "偏好" if t is T["zh"] else "PRINCIPLES"
     cards = "".join(
-        f'<figure class="testi-card"><span class="testi-card__quote" aria-hidden="true">“</span><blockquote>{esc(q)}</blockquote><figcaption><span>0{i + 1}</span>{esc(a)}</figcaption></figure>'
-        for i, (q, a) in enumerate(t["testi"]["items"])
+        f'<div class="principle-card"><span class="principle-card__index">0{i + 1}</span><h3>{esc(item["title"])}</h3><p>{esc(item["description"])}</p></div>'
+        for i, item in enumerate(t["principles"]["items"])
     )
     return f"""
 <section class="section section--dark section--indexed" id="testimonials" data-index="06" data-label="{section_label}">
   <div class="container">
     <div class="section-head">
-      <h2 class="section-title">{esc(t["testi"]["title"])}</h2>
-      <p class="section-sub">{esc(t["testi"]["subtitle"])}</p>
+      <h2 class="section-title">{esc(t["principles"]["title"])}</h2>
+      <p class="section-sub">{esc(t["principles"]["subtitle"])}</p>
     </div>
     <div class="testi-grid">{cards}</div>
   </div>
@@ -394,11 +264,11 @@ def render_testimonials(t: dict) -> str:
 def render_contact(t: dict) -> str:
     email = t["contact"]["email"]
     section_label = "联系" if t is T["zh"] else "CONTACT"
-    marquee = "一起创造难忘的作品 — 一起创造难忘的作品 —" if t is T["zh"] else "LET'S MAKE SOMETHING UNFORGETTABLE — LET'S MAKE SOMETHING UNFORGETTABLE —"
+    marquee = "从一个小想法聊起 — 从一个小想法聊起 —" if t is T["zh"] else "START WITH A SMALL IDEA — START WITH A SMALL IDEA —"
     socials = (
         f'<a href="https://github.com/BerryUIKI">GitHub @BerryUIKI</a>'
         f'<a href="https://x.com/BerryUIKI">X @BerryUIKI</a>'
-        f'<a href="mailto:{esc_attr(email)}">Email</a>'
+        f'<a href="mailto:{esc_attr(email)}">{"邮件" if t is T["zh"] else "Email"}</a>'
     )
     return f"""
 <section class="contact section--indexed" id="contact" data-index="07" data-label="{section_label}">
@@ -672,12 +542,18 @@ INDEX_REDIRECT = f"""<!doctype html>
 def page_shell(locale: str, t: dict, title: str, desc: str, body: str, canonical_path: str,
                has_alternates: bool = True, schema=None,
                og_type: str = "website", og_image: str = "/og.png",
-               robots: str = "index,follow,max-image-preview:large") -> str:
+               robots: str = "index,follow,max-image-preview:large", alternate_paths=None) -> str:
     meta = t["meta"]
     full_title = f"{title} — {meta['title']}" if title else meta["title"]
     canonical_url = f"{SITE_URL}{canonical_path}"
     alternate_links = ""
-    if has_alternates:
+    if alternate_paths:
+        for lang, path in alternate_paths.items():
+            hreflang = "zh-Hans" if lang == "zh" else lang
+            alternate_links += f'<link rel="alternate" hreflang="{hreflang}" href="{SITE_URL}{esc_attr(path)}" />\n'
+        if "en" in alternate_paths:
+            alternate_links += f'<link rel="alternate" hreflang="x-default" href="{SITE_URL}{esc_attr(alternate_paths["en"])}" />'
+    elif has_alternates:
         locale_prefix = f"/{locale}"
         suffix = canonical_path[len(locale_prefix):] if canonical_path.startswith(locale_prefix) else "/"
         alternate_links = (
@@ -743,12 +619,24 @@ def format_post_date(locale: str, value: date) -> str:
     return value.strftime("%B %d, %Y")
 
 
+def render_post_date(locale: str, post: dict, include_published: bool = False) -> str:
+    published = f'<time datetime="{post["date"].isoformat()}">{esc(format_post_date(locale, post["date"]))}</time>'
+    if post["updated"] == post["date"]:
+        return published
+    updated_label = "更新于" if locale == "zh" else "Updated"
+    updated = f'{updated_label} <time datetime="{post["updated"].isoformat()}">{esc(format_post_date(locale, post["updated"]))}</time>'
+    if include_published:
+        published_label = "发布于" if locale == "zh" else "Published"
+        return f'{published_label} {published}<span aria-hidden="true"> · </span>{updated}'
+    return updated
+
+
 def render_blog_teaser(locale: str, t: dict) -> str:
     posts = [p for p in load_posts() if p["lang"] == locale][:3]
     cards = ""
     for post in posts:
         cards += (
-            f'<article class="blog-teaser__card"><time datetime="{post["date"].isoformat()}">{esc(format_post_date(locale, post["date"]))}</time>'
+            f'<article class="blog-teaser__card"><div class="post-date">{render_post_date(locale, post)}</div>'
             f'<h3><a href="{BASE}/{locale}/blog/{post["slug"]}/">{esc(post["title"])}</a></h3>'
             f'<p>{esc(post["description"])}</p><a class="blog-teaser__read" href="{BASE}/{locale}/blog/{post["slug"]}/">'
             f'{"阅读文章" if locale == "zh" else "Read note"} →</a></article>'
@@ -770,11 +658,11 @@ def render_home(locale: str) -> str:
         + '<main id="main-content">'
         + render_hero(locale, t)
         + render_about(t)
-        + render_skills(t)
-        + render_experience(t)
+        + render_skills(locale, t)
+        + render_experience(locale, t)
         + render_work(locale, t)
         + render_blog_teaser(locale, t)
-        + render_testimonials(t)
+        + render_principles(t)
         + render_contact(t)
         + '</main>'
         + render_footer(locale, t)
@@ -786,10 +674,22 @@ def render_case_page(locale: str, case: dict) -> str:
     t = T[locale]
     copy = case[locale]
     labels = {
-        "en": {"work": "Selected work", "challenge": "The challenge", "approach": "The approach", "evidence": "What exists today", "repo": "View on GitHub", "live": "Open live site", "more": "More public projects"},
-        "zh": {"work": "精选作品", "challenge": "问题与目标", "approach": "实现方式", "evidence": "当前成果", "repo": "在 GitHub 查看", "live": "打开项目网站", "more": "更多公开项目"},
+        "en": {"work": "Selected work", "sources": "Explore the details", "checked": "Technical references checked", "note": "Read the related note", "repo": "View on GitHub", "live": "Visit project website", "more": "More product stories"},
+        "zh": {"work": "精选作品", "sources": "继续了解", "checked": "技术资料核对于", "note": "阅读相关笔记", "repo": "在 GitHub 查看", "live": "打开项目网站", "more": "更多产品故事"},
     }[locale]
-    facts = "".join(f'<li>{esc(fact)}</li>' for fact in copy["facts"])
+    sections = []
+    for i, section in enumerate(copy["story"], 1):
+        paragraphs = "".join(f'<p>{esc(p)}</p>' for p in section["paragraphs"])
+        points = ""
+        if section.get("points"):
+            points = '<ul>' + "".join(f'<li>{esc(point)}</li>' for point in section["points"]) + '</ul>'
+        sections.append(
+            f'<section><p class="case-section__label">{i:02d}</p><h2>{esc(section["title"])}</h2>'
+            f'<div class="case-section__copy">{paragraphs}{points}</div></section>'
+        )
+    story = "".join(sections)
+    sources = "".join(f'<li><a href="{esc_attr(source["url"])}">{esc(source[locale])} ↗</a></li>' for source in case["sources"])
+    note = f'<a class="case-related-note" href="{BASE}/{locale}/blog/{copy["post"]}/">{labels["note"]} →</a>'
     live = f'<a class="btn btn-ghost" href="{case["live"]}">{labels["live"]} ↗</a>' if case["live"] else ""
     more = "".join(
         f'<a href="{BASE}/{locale}/work/{other["slug"]}/"><span>{esc(other["name"])}</span><small>{esc(other[locale]["summary"])}</small></a>'
@@ -811,9 +711,10 @@ def render_case_page(locale: str, case: dict) -> str:
     </div>
   </header>
   <div class="case-body container">
-    <section><p class="case-section__label">01</p><h2>{labels["challenge"]}</h2><p>{esc(copy["challenge"])}</p></section>
-    <section><p class="case-section__label">02</p><h2>{labels["approach"]}</h2><p>{esc(copy["approach"])}</p></section>
-    <section class="case-evidence"><p class="case-section__label">03</p><h2>{labels["evidence"]}</h2><ul>{facts}</ul></section>
+    {story}
+    <section class="case-sources"><p class="case-section__label">{len(sections) + 1:02d}</p><h2>{labels["sources"]}</h2>
+      <div class="case-section__copy">{note}<ul>{sources}</ul><p class="content-status">{labels["checked"]} <time datetime="{case["checked_on"]}">{case["checked_on"]}</time>.</p></div>
+    </section>
     <aside class="case-more"><h2>{labels["more"]}</h2><div>{more}</div></aside>
   </div>
 </article>
@@ -821,14 +722,25 @@ def render_case_page(locale: str, case: dict) -> str:
         + render_footer(locale, t)
     )
     schema = {
-        "@context": "https://schema.org", "@type": "SoftwareApplication",
+        "@context": "https://schema.org", "@type": "SoftwareSourceCode",
         "name": case["name"], "description": copy["summary"],
         "url": f'{SITE_URL}/{locale}/work/{case["slug"]}/',
-        "codeRepository": case["repo"], "applicationCategory": "DeveloperApplication",
+        "codeRepository": case["repo"], "inLanguage": locale,
         "author": {"@type": "Person", "name": "Berry Wahlberg", "url": SITE_URL},
     }
     return page_shell(locale, t, case["name"], copy["summary"], body,
                       f'/{locale}/work/{case["slug"]}/', schema=schema)
+
+
+def render_case_redirect(locale: str, case: dict) -> str:
+    path = f'{BASE}/{locale}/work/{case["slug"]}/'
+    message = "项目已更名，前往产品故事" if locale == "zh" else "This project has a new name. Read the product story"
+    return f'''<!doctype html>
+<html lang="{locale}"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{esc(case["name"])}</title><meta name="robots" content="noindex,follow">
+<link rel="canonical" href="{SITE_URL}{path}"><meta http-equiv="refresh" content="0;url={path}">
+</head><body><p><a href="{path}">{message}: {esc(case["name"])}</a></p></body></html>'''
 
 
 # ============================================================
@@ -898,7 +810,11 @@ def inline(s: str) -> str:
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
     s = re.sub(r"\*(.+?)\*", r"<em>\1</em>", s)
     s = re.sub(r"`(.+?)`", r"<code>\1</code>", s)
-    s = re.sub(r"\[(.+?)\]\((https?://[^)]+)\)", r'<a href="\2" target="_blank" rel="noopener">\1</a>', s)
+    def link(match):
+        label, href = match.groups()
+        external = ' target="_blank" rel="noopener"' if href.startswith("http") else ""
+        return f'<a href="{href}"{external}>{label}</a>'
+    s = re.sub(r"\[([^\]\n]+)\]\((https?://[^)\s]+|/(?!/)[^)\s]+)\)", link, s)
     return s
 
 
@@ -910,20 +826,23 @@ def load_posts() -> list:
             meta = parsed["meta"]
             lang = meta.get("lang", "en")
             title = meta.get("title", f.stem)
-            date_str = meta.get("date", "")
-            try:
-                d = date.fromisoformat(date_str)
-            except ValueError:
-                d = date.today()
+            if lang not in LANGS:
+                raise ValueError(f"Unsupported post language in {f}: {lang}")
+            d = date.fromisoformat(meta["date"])
+            updated = date.fromisoformat(meta.get("updated", meta["date"]))
+            if updated < d:
+                raise ValueError(f"Post updated date precedes publication: {f}")
             posts.append({
                 "slug": f.stem,
                 "lang": lang,
                 "title": title,
                 "date": d,
+                "updated": updated,
+                "translation": meta.get("translation", ""),
                 "description": meta.get("description", ""),
                 "body": parsed["body"],
             })
-    posts.sort(key=lambda p: p["date"], reverse=True)
+    posts.sort(key=lambda p: (p["updated"], p["date"], p["slug"]), reverse=True)
     return posts
 
 
@@ -932,10 +851,9 @@ def render_blog_index(locale: str) -> str:
     posts = [p for p in load_posts() if p["lang"] == locale]
     items = ""
     for p in posts:
-        fmt = format_post_date(locale, p["date"])
         items += (
             f'<article class="blog-list__item"><h2><a href="{BASE}/{locale}/blog/{p["slug"]}/">{esc(p["title"])}</a></h2>'
-            f'<time datetime="{p["date"].isoformat()}">{esc(fmt)}</time><p>{esc(p["description"])}</p>'
+            f'<div class="post-date">{render_post_date(locale, p)}</div><p>{esc(p["description"])}</p>'
             f'<a class="blog-list__read" href="{BASE}/{locale}/blog/{p["slug"]}/">{"阅读文章" if locale == "zh" else "Read note"} →</a></article>'
         )
     if not items:
@@ -943,7 +861,7 @@ def render_blog_index(locale: str) -> str:
     body = (
         render_nav(locale, t, "/blog/")
         + '<main id="main-content"><section class="section page-intro"><div class="container"><div class="section-head">'
-        + f'<h2 class="section-title">{esc(t["blog"]["title"])}</h2>'
+        + f'<h1 class="section-title">{esc(t["blog"]["title"])}</h1>'
         + f'<p class="section-sub">{esc(t["blog"]["sub"])}</p></div>'
         + f'<div class="blog-list">{items}</div></div></section></main>'
         + render_footer(locale, t)
@@ -955,14 +873,18 @@ def render_blog_index(locale: str) -> str:
 
 def render_blog_post(locale: str, post: dict) -> str:
     t = T[locale]
-    fmt = format_post_date(locale, post["date"])
+    translations = {
+        p["lang"]: f'/{p["lang"]}/blog/{p["slug"]}/'
+        for p in load_posts()
+        if post["translation"] and p["translation"] == post["translation"]
+    }
     body = (
-        render_nav(locale, t, "/blog/")
+        render_nav(locale, t, "/blog/", locale_paths=translations)
         + '<main id="main-content"><section class="section page-intro"><div class="container">'
         + f'<div style="margin-bottom:16px"><a href="{BASE}/{locale}/blog/" style="font-size:14px">← {esc(t["blog"]["back"])}</a></div>'
         + '<article class="blog-post">'
         + f'<h1>{esc(post["title"])}</h1>'
-        + f'<time datetime="{post["date"].isoformat()}">{esc(fmt)}</time>'
+        + f'<div class="post-date">{render_post_date(locale, post, include_published=True)}</div>'
         + f'<div class="blog-post__body">{post["body"]}</div></article>'
         + "</div></section></main>"
         + render_footer(locale, t)
@@ -970,12 +892,13 @@ def render_blog_post(locale: str, post: dict) -> str:
     schema = {
         "@context": "https://schema.org", "@type": "BlogPosting", "headline": post["title"],
         "description": post.get("description", ""), "datePublished": post["date"].isoformat(),
+        "dateModified": post["updated"].isoformat(),
         "inLanguage": locale, "url": f"{SITE_URL}/{locale}/blog/{post['slug']}/",
         "author": {"@type": "Person", "name": "Berry Wahlberg", "url": SITE_URL},
     }
     return page_shell(locale, t, post["title"], post.get("description", ""), body,
                       f"/{locale}/blog/{post['slug']}/", has_alternates=False,
-                      schema=schema, og_type="article")
+                      schema=schema, og_type="article", alternate_paths=translations)
 
 
 def minify_css(css: str) -> str:
@@ -1065,6 +988,10 @@ def main():
             case_dir = d / "work" / case["slug"]
             case_dir.mkdir(parents=True, exist_ok=True)
             (case_dir / "index.html").write_text(render_case_page(locale, case), encoding="utf-8")
+            for alias in case.get("aliases", []):
+                alias_dir = d / "work" / alias
+                alias_dir.mkdir(parents=True, exist_ok=True)
+                (alias_dir / "index.html").write_text(render_case_redirect(locale, case), encoding="utf-8")
 
     # 博客
     posts = load_posts()

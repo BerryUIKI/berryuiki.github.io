@@ -1,0 +1,724 @@
+{
+  "translations": {
+    "en": {
+      "meta": {
+        "title": "Berry Wahlberg — Tools, Design & Code",
+        "description": "Berry Wahlberg (花雨琦) builds tools for writing, creating, and working with AI. Explore the ideas and decisions behind Taleno, Berry AI Studio, and Axiara."
+      },
+      "nav": {
+        "about": "About",
+        "skills": "Practice",
+        "experience": "Exploring",
+        "work": "Work",
+        "blog": "Blog",
+        "contact": "Contact"
+      },
+      "hero": {
+        "eyebrow": "DESIGN · CODE · EVERYDAY IDEAS",
+        "badge": "THE BERRY · Aries",
+        "title": "Hi, I'm Berry Wahlberg.",
+        "subtitle": "I build tools for writing, creating, and working with AI — making complicated work feel a little more natural.",
+        "cta1": "Explore My Work",
+        "cta2": "Say Hello",
+        "scroll": "Scroll to explore"
+      },
+      "about": {
+        "title": "About Me",
+        "subtitle": "Based in Shanghai. Curious about how things work, and how they could work better.",
+        "p1": "I like making tools because a small improvement can change the feel of an entire task. Fewer repeated steps, a file that is easy to find, an idea you can pick up again: these are good reasons to build something. I enjoy following an idea all the way from the interface to the code underneath.",
+        "p2": "I get particular about the quiet details: whether a save feels certain, whether a shortcut keeps your train of thought, and whether an AI result shows where it came from. Lately, I’ve been exploring calmer writing spaces, ways to revisit creative work, and useful boundaries for agents.",
+        "statsLabels": [
+          "Public repositories",
+          "Non-fork repositories",
+          "Product stories here"
+        ],
+        "statsNote": "GitHub snapshot · {date}. Includes {forks} forks, plus archived and empty repositories. Repository counts are not shipped-product counts.",
+        "chips": [
+          "Aries",
+          "ENFP · Happy Pup",
+          "Gentle Bottom"
+        ]
+      },
+      "skills": {
+        "title": "What I Build With",
+        "subtitle": "Tools in context — each one connected to work you can explore.",
+        "cols": [
+          {
+            "title": "Desktop & local files",
+            "items": [
+              "Tauri 2 · Rust",
+              "Atomic file saves in Taleno",
+              "SQLite media indexes in Berry AI Studio"
+            ],
+            "projects": [
+              {
+                "name": "Taleno",
+                "slug": "taleno"
+              },
+              {
+                "name": "Berry AI Studio",
+                "slug": "berry-aigc-toolbox"
+              }
+            ]
+          },
+          {
+            "title": "Editing & interaction",
+            "items": [
+              "SolidJS · Milkdown / ProseMirror",
+              "Vue 3 · virtual media grids",
+              "Reading, writing, and source-code views"
+            ],
+            "projects": [
+              {
+                "name": "Taleno",
+                "slug": "taleno"
+              },
+              {
+                "name": "Berry AI Studio",
+                "slug": "berry-aigc-toolbox"
+              }
+            ]
+          },
+          {
+            "title": "Agents & services",
+            "items": [
+              "Python · FastAPI · LangGraph",
+              "Costing and quotation workflows",
+              "Separate reference data and write permissions"
+            ],
+            "projects": [
+              {
+                "name": "Axiara",
+                "slug": "axiara"
+              }
+            ]
+          },
+          {
+            "title": "Small web utilities",
+            "items": [
+              "HTML · CSS · JavaScript",
+              "Canvas · image coordinates",
+              "JSON and SVG annotation exports"
+            ],
+            "projects": [
+              {
+                "name": "ImgCoordPicker",
+                "url": "https://github.com/BerryUIKI/ImgCoordPicker"
+              }
+            ]
+          }
+        ]
+      },
+      "experience": {
+        "title": "What I’m Exploring",
+        "subtitle": "A few questions connecting the things I’m building.",
+        "items": [
+          {
+            "area": "Writing",
+            "title": "Can the interface follow your attention?",
+            "project": "Taleno",
+            "slug": "taleno",
+            "description": "Reading, drafting, and checking syntax need different kinds of focus. I’m interested in making those transitions feel like working on one document, not operating three separate tools."
+          },
+          {
+            "area": "Creating",
+            "title": "How do you revisit a set of variations?",
+            "project": "Berry AI Studio",
+            "slug": "berry-aigc-toolbox",
+            "description": "One prompt can produce many images. I want to make it easier to return to those related attempts, look through the different versions, and keep track of the ones worth continuing."
+          },
+          {
+            "area": "Working with AI",
+            "title": "Where should an agent stop?",
+            "project": "Axiara",
+            "slug": "axiara",
+            "description": "An agent can gather information and help prepare a quote. Deciding what counts as an official price is a different responsibility. I’m exploring how to make that boundary explicit."
+          }
+        ]
+      },
+      "work": {
+        "title": "Selected Work",
+        "subtitle": "Why these products exist, how I’m shaping them, and the decisions behind the code."
+      },
+      "principles": {
+        "title": "The Details I Care About",
+        "subtitle": "A few preferences that shape the tools I want to make.",
+        "items": [
+          {
+            "title": "Your work should stay yours.",
+            "description": "I like ordinary files, understandable exports, and ways to move on without starting over. A tool should be useful enough that you choose to stay."
+          },
+          {
+            "title": "Small interactions deserve care.",
+            "description": "Saving, switching views, finding something again — these happen all day. I want the interface to make their state clear without repeatedly asking for your attention."
+          },
+          {
+            "title": "Keep the depth. Clear the path.",
+            "description": "Simple does not have to mean stripped down. Useful power can live one step deeper, ready when you need it, without crowding out the task in front of you."
+          }
+        ]
+      },
+      "contact": {
+        "title": "Have something in mind?",
+        "subtitle": "Open-source collaboration, product design, tool building, or a shared interest — I’m happy to talk. A rough idea, a curious question, or just a hello is a good start.",
+        "email": "berrywahlberg@gmail.com"
+      },
+      "footer": {
+        "tagline": "Tools for writing, creating, and making everyday work feel easier.",
+        "navTitle": "Navigation",
+        "socialTitle": "Social",
+        "contactTitle": "Contact",
+        "social": [
+          "GitHub",
+          "X"
+        ],
+        "contact": [
+          "berrywahlberg@gmail.com",
+          "Shanghai, CN"
+        ],
+        "copyright": "Copyright 2026 Berry Wahlberg. All rights reserved."
+      },
+      "blog": {
+        "title": "Notes & Product Stories",
+        "sub": "Why I make things, the decisions along the way, and what the code has taught me.",
+        "back": "Back to notes",
+        "empty": "No posts yet.",
+        "latest": "From the Notebook",
+        "all": "Read all notes"
+      }
+    },
+    "zh": {
+      "meta": {
+        "title": "花雨琦 — 工具、设计与代码",
+        "description": "花雨琦（Berry Wahlberg）的个人网站。做写作与创作工具，探索 AI，让复杂的工作更顺手。记录 Taleno、Berry AI Studio 与 Axiara 背后的产品思考。"
+      },
+      "nav": {
+        "about": "关于",
+        "skills": "实践",
+        "experience": "探索",
+        "work": "作品",
+        "blog": "博客",
+        "contact": "联系"
+      },
+      "hero": {
+        "eyebrow": "设计 · 代码 · 日常灵感",
+        "badge": "THE BERRY · 白羊座",
+        "title": "你好，我是花雨琦。",
+        "subtitle": "我做工具，也探索 AI，让写作、创作和日常工作更顺手。",
+        "cta1": "看看我的作品",
+        "cta2": "和我聊聊",
+        "scroll": "下滑探索"
+      },
+      "about": {
+        "title": "关于我",
+        "subtitle": "住在上海，喜欢琢磨事情是怎么运转的，也想让它们变得更好用。",
+        "p1": "我喜欢做工具，因为一点小改进，就能改变做一件事的心情。少几次重复操作，更容易找到一个文件，让上次的想法能顺着继续——这些都值得认真做成一个产品。我也喜欢顺着一个想法往下走，从界面上的一个按钮，一直做到背后的代码。",
+        "p2": "我会对一些不起眼的细节较真：保存有没有明确反馈，快捷键会不会打断思路，AI 给出的结果能不能找到依据。最近在琢磨更自在的写作体验、让创作素材更容易回看与复用，以及怎样给 Agent 恰到好处的行动边界。",
+        "statsLabels": [
+          "公开仓库",
+          "非 Fork 仓库",
+          "本站产品故事"
+        ],
+        "statsNote": "GitHub 快照 · {date}。包含 {forks} 个 Fork，以及归档、空仓库；仓库数量不等于已完成产品数。",
+        "chips": [
+          "白羊座",
+          "ENFP · 快乐小狗",
+          "温柔受"
+        ]
+      },
+      "skills": {
+        "title": "在作品里用到的技术",
+        "subtitle": "不只列工具名，也说清楚它们用在哪里。",
+        "cols": [
+          {
+            "title": "桌面与本地文件",
+            "items": [
+              "Tauri 2 · Rust",
+              "Taleno 的原子写入与文件保存",
+              "Berry AI Studio 的 SQLite 素材索引"
+            ],
+            "projects": [
+              {
+                "name": "Taleno",
+                "slug": "taleno"
+              },
+              {
+                "name": "Berry AI Studio",
+                "slug": "berry-aigc-toolbox"
+              }
+            ]
+          },
+          {
+            "title": "编辑与交互",
+            "items": [
+              "SolidJS · Milkdown / ProseMirror",
+              "Vue 3 · 素材虚拟网格",
+              "阅读、写作与源码视图"
+            ],
+            "projects": [
+              {
+                "name": "Taleno",
+                "slug": "taleno"
+              },
+              {
+                "name": "Berry AI Studio",
+                "slug": "berry-aigc-toolbox"
+              }
+            ]
+          },
+          {
+            "title": "Agent 与服务",
+            "items": [
+              "Python · FastAPI · LangGraph",
+              "成本查询与报价工作流",
+              "参考数据分层与写入权限"
+            ],
+            "projects": [
+              {
+                "name": "Axiara",
+                "slug": "axiara"
+              }
+            ]
+          },
+          {
+            "title": "轻量网页工具",
+            "items": [
+              "HTML · CSS · JavaScript",
+              "Canvas · 图片坐标拾取",
+              "JSON 与 SVG 标注导出"
+            ],
+            "projects": [
+              {
+                "name": "ImgCoordPicker",
+                "url": "https://github.com/BerryUIKI/ImgCoordPicker"
+              }
+            ]
+          }
+        ]
+      },
+      "experience": {
+        "title": "最近在琢磨什么",
+        "subtitle": "几个问题，串起了我正在做的东西。",
+        "items": [
+          {
+            "area": "写作体验",
+            "title": "界面能不能跟着注意力走？",
+            "project": "Taleno",
+            "slug": "taleno",
+            "description": "通读、起草和检查语法，需要的专注不太一样。我想让这些切换仍然像在处理同一篇文档，而不是来回操作三套工具。"
+          },
+          {
+            "area": "创作素材",
+            "title": "同一提示词的不同版本，怎样回看？",
+            "project": "Berry AI Studio",
+            "slug": "berry-aigc-toolbox",
+            "description": "一组提示词可以产出很多张图。我想让这些相关的尝试更容易被重新找到，方便连续查看不同版本，也能记住哪些值得接着往下做。"
+          },
+          {
+            "area": "AI 的边界",
+            "title": "Agent 应该在哪一步停下来？",
+            "project": "Axiara",
+            "slug": "axiara",
+            "description": "收集信息、辅助报价是一回事，决定什么能成为正式价格是另一回事。我在探索怎样把这条边界写清楚，也落实到工具权限里。"
+          }
+        ]
+      },
+      "work": {
+        "title": "精选作品",
+        "subtitle": "从为什么需要一个产品开始，聊聊我是怎么想、怎么取舍、怎么做的。"
+      },
+      "principles": {
+        "title": "做工具时，我在意这些",
+        "subtitle": "一些小偏好，也是一件东西值得继续打磨的理由。",
+        "items": [
+          {
+            "title": "东西用得顺手，也要带得走。",
+            "description": "我喜欢普通文件、清楚的导出方式，以及不用推倒重来的退路。留下来应该是因为工具好用，而不是东西被困在里面。"
+          },
+          {
+            "title": "小交互，不该被随便对待。",
+            "description": "保存、切换、重新找到一件东西，都是每天会发生的事。我希望这些状态足够明确，又不总来打断人的注意力。"
+          },
+          {
+            "title": "简单，但保留往深处走的路。",
+            "description": "我不想为了清爽把功能一刀切掉。复杂能力可以放深一点，需要时找得到，不需要时也不抢眼前这件事的主角。"
+          }
+        ]
+      },
+      "contact": {
+        "title": "有想法，就来聊聊。",
+        "subtitle": "欢迎聊开源协作、产品设计、工具开发，或单纯分享共同兴趣。不用准备一份完整方案，一个小想法、一个好奇的问题，或者一句你好，都可以。",
+        "email": "berrywahlberg@gmail.com"
+      },
+      "footer": {
+        "tagline": "做写作与创作工具，让日常工作更顺手。",
+        "navTitle": "导航",
+        "socialTitle": "社交",
+        "contactTitle": "联系",
+        "social": [
+          "GitHub",
+          "X"
+        ],
+        "contact": [
+          "berrywahlberg@gmail.com",
+          "中国 · 上海"
+        ],
+        "copyright": "2026 花雨琦 · 版权所有"
+      },
+      "blog": {
+        "title": "笔记与产品故事",
+        "sub": "为什么做一件东西，过程中怎样选择，以及代码之外的想法。",
+        "back": "返回笔记",
+        "empty": "暂无文章。",
+        "latest": "最近写下的",
+        "all": "查看全部文章"
+      }
+    }
+  },
+  "cases": [
+    {
+      "slug": "taleno",
+      "aliases": [
+        "lexora"
+      ],
+      "name": "Taleno",
+      "repo": "https://github.com/BerryUIKI/Taleno",
+      "live": "https://berryuiki.github.io/Taleno/",
+      "mark": "TLN",
+      "tone": "violet",
+      "stack": "Tauri 2 · Rust · SolidJS · Milkdown",
+      "checked_on": "2026-09-06",
+      "sources": [
+        {
+          "en": "Project overview",
+          "zh": "项目说明",
+          "url": "https://github.com/BerryUIKI/Taleno/blob/1fb00de9749a66f94285145fa78b42126b451de5/README.md"
+        },
+        {
+          "en": "Design decisions",
+          "zh": "设计决策记录",
+          "url": "https://github.com/BerryUIKI/Taleno/blob/1fb00de9749a66f94285145fa78b42126b451de5/docs/DESIGN_DECISIONS.md"
+        },
+        {
+          "en": "Editor state & mode switching",
+          "zh": "编辑状态与模式切换",
+          "url": "https://github.com/BerryUIKI/Taleno/blob/1fb00de9749a66f94285145fa78b42126b451de5/src/store/editor.ts"
+        }
+      ],
+      "en": {
+        "summary": "A Markdown workspace for moving between reading, writing, and source without losing the thread of a document.",
+        "status": "Open-source desktop app · Formerly Lexora",
+        "post": "local-first-writing",
+        "story": [
+          {
+            "title": "Why another writing tool?",
+            "paragraphs": [
+              "A document is not always something you are actively typing. Sometimes you want to read it through; sometimes you want to get an idea down; sometimes a list or a block of syntax needs a precise correction. Those are different tasks, even when the file is the same.",
+              "With Taleno, I want a writing space that respects those shifts in attention. The starting point is an ordinary Markdown file — something you can keep, open elsewhere, and continue working on without an account."
+            ]
+          },
+          {
+            "title": "Three modes, three intentions",
+            "paragraphs": [
+              "I split the interface by what you are trying to do, not by file type. Writing is the default. The same document state carries the content and its unsaved changes while the display mode changes."
+            ],
+            "points": [
+              "Reading: a read-only surface for following the text without accidentally changing it.",
+              "Writing: in-place WYSIWYG editing, so the draft and its formatting stay together.",
+              "Code: Markdown source with line synchronization, for inspecting and adjusting the underlying syntax."
+            ]
+          },
+          {
+            "title": "Start with the document, then choose the stack",
+            "paragraphs": [
+              "Milkdown and ProseMirror provide the editing foundation; SolidJS handles the surrounding interface and state. The design decision record favors fine-grained updates for this interaction-heavy workspace, while acknowledging a smaller ecosystem and extra integration work.",
+              "Rust handles the file operations inside a Tauri desktop shell. Saving uses a temporary file beside the destination before replacing it, rather than writing directly over the document. That choice also has a cost: the application needs permission to write in the containing directory, not only to the file."
+            ]
+          },
+          {
+            "title": "The hard part is staying consistent",
+            "paragraphs": [
+              "Three views are only useful if switching between them remains predictable. I care more about preserving the document and your place in it than about adding another impressive-looking mode button.",
+              "There is also a rendering trade-off: editing uses Milkdown’s Markdown pipeline, while rendering and export use Rust’s pulldown-cmark. That makes Markdown edge cases something to check deliberately. Using a library does not make consistency automatic."
+            ]
+          },
+          {
+            "title": "What exists, and what I want to keep asking",
+            "paragraphs": [
+              "The public project includes local Markdown files, workspace tabs, search, diagrams, math, and HTML export. These are the foundations of a working writing environment, not evidence that every writing habit has been accounted for.",
+              "The question I want to keep testing is simple: after switching views, can you carry on with the sentence you were thinking about? That is a more useful direction for this product than a longer feature list."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "summary": "让阅读、写作和源码检查各有合适的位置，又不打断同一篇文档的思路。",
+        "status": "开源桌面应用 · 原名 Lexora",
+        "post": "local-first-writing-zh",
+        "story": [
+          {
+            "title": "为什么还想做一个写作工具？",
+            "paragraphs": [
+              "一篇文档，并不总是处于「正在打字」的状态。有时只是想从头读一遍，有时想先把一个念头写下来，有时又得认真检查列表或某段语法。文件没有变，眼前要做的事却变了。",
+              "我想让 Taleno 照顾这些注意力的变化。它从一个普通的 Markdown 文件开始：不用先注册账号，可以自己保管，也能换个编辑器继续写。工具应该为写作服务，而不是让写作依附于工具。"
+            ]
+          },
+          {
+            "title": "三种模式，对应三种意图",
+            "paragraphs": [
+              "我按「现在想做什么」划分界面，而不是按文件类型。默认进入写作模式；文档内容和未保存状态由同一套文档状态承载，切换的是显示模式。"
+            ],
+            "points": [
+              "阅读：只读地通读内容，减少误改，让注意力留在文字上。",
+              "写作：原位所见即所得，边写边看到格式，不必一直对照源码与预览。",
+              "代码：查看 Markdown 源码并同步行位置，需要精确调整语法时有直接入口。"
+            ]
+          },
+          {
+            "title": "先想文档怎么被对待，再选技术",
+            "paragraphs": [
+              "编辑基础交给 Milkdown 与 ProseMirror，界面和状态交给 SolidJS。设计决策记录选择细粒度更新来承载频繁的编辑交互，也接受了生态较小、部分能力需要自己接起来的代价。",
+              "Tauri 提供桌面外壳，Rust 处理文件操作。保存时先写入同目录的临时文件，再替换目标文件，避免直接覆盖正文。这个选择也有约束：不只要能写文件，还需要所在目录的写入权限。"
+            ]
+          },
+          {
+            "title": "真正要较真的，是切换之后",
+            "paragraphs": [
+              "三种视图只有在切换可预期时才有意义。相比多一个看起来很厉害的模式按钮，我更在意文档还在不在原来的状态，人能不能接着刚才的思路往下写。",
+              "技术上也有需要面对的取舍：编辑侧使用 Milkdown 的 Markdown 处理链，渲染与导出侧使用 Rust 的 pulldown-cmark。同一段 Markdown 的边界情况需要专门核对，不能因为用了成熟的库，就假定输出一定相同。"
+            ]
+          },
+          {
+            "title": "现在有了什么，还想继续问什么",
+            "paragraphs": [
+              "目前公开项目已经包含本地 Markdown 文件、工作区标签、搜索、图表、公式与 HTML 导出。这些构成了写作环境的基础，但不代表每一种写作习惯都已经被照顾到。",
+              "我想持续追问的是：换了一种视图之后，你能不能自然地接着刚才那句话？对 Taleno 来说，这比再加长一点功能清单更值得打磨。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "slug": "berry-aigc-toolbox",
+      "name": "Berry AI Studio",
+      "repo": "https://github.com/BerryUIKI/Berry-AIGC-Toolbox",
+      "live": "https://berryuiki.github.io/Berry-AIGC-Toolbox/",
+      "mark": "BAS",
+      "tone": "blue",
+      "stack": "Tauri 2 · Rust · Vue 3 · SQLite",
+      "checked_on": "2026-09-06",
+      "sources": [
+        {
+          "en": "Project overview & current capabilities",
+          "zh": "项目说明与当前能力",
+          "url": "https://github.com/BerryUIKI/Berry-AIGC-Toolbox/blob/b65fcc7e04834cc975daf4418161db1db383d5f2/README.md"
+        },
+        {
+          "en": "Prompt-content filtering",
+          "zh": "提示词内容筛选",
+          "url": "https://github.com/BerryUIKI/Berry-AIGC-Toolbox/blob/b65fcc7e04834cc975daf4418161db1db383d5f2/crates/berry-domain/src/search.rs"
+        },
+        {
+          "en": "Quick Look & keyboard navigation",
+          "zh": "快速预览与键盘切图",
+          "url": "https://github.com/BerryUIKI/Berry-AIGC-Toolbox/blob/b65fcc7e04834cc975daf4418161db1db383d5f2/src/components/LightboxModal.vue"
+        }
+      ],
+      "en": {
+        "summary": "A workspace for reviewing and organizing the many image variations produced from the same prompt.",
+        "status": "Open-source desktop app · Formerly Berry AIGC Toolbox",
+        "post": "why-berry-ai-studio",
+        "story": [
+          {
+            "title": "One prompt rarely ends with one image",
+            "paragraphs": [
+              "The reason I started this tool was straightforward: AI generation produces lots of material, often several images in one run. Keep working with the same prompt and you accumulate many variations. The image managers I was using did not make it easy to review those results together.",
+              "I was not just looking for a place to put more files. I wanted to revisit the images made from the same prompt, see how their results differed, and choose which versions to keep working with."
+            ]
+          },
+          {
+            "title": "Think in sets of attempts",
+            "paragraphs": [
+              "A file browser sees separate images. In this workflow, I see a set of attempts connected by a prompt. Keeping that connection visible is the product idea behind Berry AI Studio.",
+              "That changes what matters in the interface. Finding an image is useful; getting back to the related attempts, moving between them, and checking their context is the experience I want to make easier."
+            ]
+          },
+          {
+            "title": "Start with filtering, reviewing, and choosing",
+            "paragraphs": [
+              "The current app supports filtering by prompt content, then browsing the results in a grid or table. Quick Look provides a closer view with arrow-key navigation; the inspector keeps prompts, generation settings, and workflow information available for the selected image.",
+              "Favorites and ratings record a choice; tags, albums, and batch actions help organize the results. Prompt filtering currently uses partial content matching. It is a way to narrow a collection, not an automatic exact-prompt grouping or version-history system."
+            ]
+          },
+          {
+            "title": "Give the workflow a local foundation",
+            "paragraphs": [
+              "Vue provides the interface, Rust handles services, and SQLite stores the local index inside a Tauri desktop app. Indexed prompt metadata makes the collection searchable beyond its filenames; virtualized browsing avoids rendering every image at once.",
+              "This version rewrites the earlier C# application, retained in the repository’s history. It also includes database backup and restore. Local collection management is distinct from online features such as fetching model information from Civitai."
+            ]
+          },
+          {
+            "title": "The experience I want to keep improving",
+            "paragraphs": [
+              "The next question is how little effort it can take to return to a set of same-prompt results, move through the variations, and mark a useful selection. Filtering, previewing, and organizing provide a starting point; the connections between those actions still deserve care.",
+              "For this product, a useful outcome is being able to say: these are the attempts I was comparing, this is the version I chose, and this is where I want to continue. That is why the software is worth making."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "summary": "为同一提示词生成的大量图片，提供回看、筛选与整理的工作台。",
+        "status": "开源桌面应用 · 原名 Berry AIGC Toolbox",
+        "post": "why-berry-ai-studio-zh",
+        "story": [
+          {
+            "title": "一组提示词，往往不只产出一张图",
+            "paragraphs": [
+              "做这个工具的起因很直接：AI 会生成大量素材，一次输出多张图，同一组提示词也会积累很多不同版本。我用到的图片管理工具，很难顺手地管理和回看这些彼此相关的结果。",
+              "我需要的不只是再找一个地方存图片，而是能回到同一提示词下的那些尝试，看清不同版本的效果，再决定哪些值得保留、继续往下做。"
+            ]
+          },
+          {
+            "title": "把一组尝试看成一个整体",
+            "paragraphs": [
+              "从文件管理的角度看，它们是一张张独立图片；从创作的角度看，它们是由同一提示词联系起来的一组尝试。让这种联系在管理素材时仍然看得见，是 Berry AI Studio 的产品起点。",
+              "这也改变了界面的重点。找到某一张图当然有用，但更想改善的是：回到相关的一批结果，连续查看不同版本，并随时核对它们的创作上下文。"
+            ]
+          },
+          {
+            "title": "先把筛选、回看和选择接起来",
+            "paragraphs": [
+              "当前应用支持按提示词内容筛选，再通过网格或表格浏览结果。快速预览可以放大查看，并用方向键连续切图；右侧检查器保留当前图片的提示词、生成参数和工作流信息。",
+              "收藏与评分记录选择，标签、相册和批量操作帮助整理结果。目前提示词筛选采用内容部分匹配，用来缩小素材范围；它还不等于按完整提示词自动分组，也不是自动建立版本历史。"
+            ]
+          },
+          {
+            "title": "给这段流程一个本地基础",
+            "paragraphs": [
+              "这一版用 Vue 承载界面，Rust 处理服务，SQLite 保存本地索引，通过 Tauri 组成桌面应用。提示词进入索引，查找就不只依赖文件名；素材采用虚拟化浏览，也不必一次渲染整个图库。",
+              "当前实现重写了早期 C# 应用，旧版本保留在仓库历史中，并提供数据库备份与恢复。本地素材管理和在线能力也有区别，例如模型信息可以从 Civitai 获取。"
+            ]
+          },
+          {
+            "title": "接下来想继续打磨的体验",
+            "paragraphs": [
+              "我想继续追问的是：回到同提示词的一组结果，连续看不同版本，再留下自己的选择，这些动作还能不能更省心？筛选、预览与整理已经提供了起点，但它们之间的衔接仍然值得较真。",
+              "对这个产品来说，更有意义的结果是能清楚地说：这些是我当时比较的尝试，这是我选中的版本，接下来想从这里继续。这就是我想做它的原因。"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "slug": "axiara",
+      "name": "Axiara",
+      "repo": "https://github.com/BerryUIKI/Axiara",
+      "live": "",
+      "mark": "AXR",
+      "tone": "rose",
+      "stack": "Python · FastAPI · LangGraph · SQLite",
+      "checked_on": "2026-09-06",
+      "sources": [
+        {
+          "en": "Project architecture & business modes",
+          "zh": "项目架构与业务模式",
+          "url": "https://github.com/BerryUIKI/Axiara/blob/dffdb9e8392d03cc17ad26ec3a4cca9237bfd60b/README.md"
+        }
+      ],
+      "en": {
+        "summary": "An agent workspace for costing and quotation, built around traceable inputs and a clear boundary between reference information and official prices.",
+        "status": "Open-source agent workspace · In development",
+        "post": "designing-bounded-agents",
+        "story": [
+          {
+            "title": "A quote needs a reason, not just a number",
+            "paragraphs": [
+              "Costing and quotation bring together several kinds of information: an official price baseline, experience in historical documents, and changing market prices. Treating them as interchangeable can make a tidy answer difficult to trust.",
+              "I want Axiara to help with the work around a quote — gathering information, finding a relevant reference, filling a batch, and checking anomalies — while keeping the authority of each source visible."
+            ]
+          },
+          {
+            "title": "Separate authority before adding autonomy",
+            "paragraphs": [
+              "The core decision is to separate the official baseline, learned historical information, and market information into three data layers. Historical documents and crawled prices can inform the work, but do not become official prices just because an agent found them.",
+              "The official main layer is maintained manually. The learned and market layers have different write boundaries. I see this as part of the product model: deciding who may change a price is more important than making every step automatic."
+            ]
+          },
+          {
+            "title": "Four modes, not four steps",
+            "paragraphs": [
+              "Archive, query, batch quote, and review are capability and permission boundaries. They are not a mandatory sequence of screens, and a task does not have to pass through all four."
+            ],
+            "points": [
+              "Archive: maintain versioned official prices and organize historical or market references under their respective permissions.",
+              "Query: look up a single item’s official cost, market range, and process notes.",
+              "Batch quote: work through Excel or BOM items with templates and constraints.",
+              "Review: compare a quote against the baseline and market references, and surface anomalies."
+            ]
+          },
+          {
+            "title": "Turn the distinction into implementation",
+            "paragraphs": [
+              "FastAPI exposes the service, and LangGraph provides agent orchestration. The repository uses SQLite alongside file-first CSV and YAML data. The point of the separation is to make the source and permitted use of information explicit, rather than leaving that distinction only in a prompt.",
+              "A useful example is a market observation that differs from the official baseline. It may be relevant to a review, but it should not silently rewrite the baseline. Gathering evidence and authorizing a change are separate actions."
+            ]
+          },
+          {
+            "title": "What this project is trying to earn",
+            "paragraphs": [
+              "The service, separated data layers, and business modes give Axiara a starting structure. The next questions belong to concrete tasks: looking up one item, preparing a batch, and explaining why a quoted value deserves review.",
+              "The direction I want to keep testing is whether someone can trace a result back to its inputs and understand which decision still belongs to them. An agent earns a place in the workflow by making that clearer."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "summary": "面向成本查询与报价的 Agent 工作台，让参考信息、正式价格和 AI 的行动边界各归其位。",
+        "status": "开源 Agent 工作台 · 持续开发中",
+        "post": "designing-bounded-agents-zh",
+        "story": [
+          {
+            "title": "报价需要依据，不只是一个数字",
+            "paragraphs": [
+              "成本查询与报价，会同时碰到几种信息：正式价格底稿、历史文档里的经验，以及不断变化的市场价格。如果把它们当成同一种数据，一个整齐的答案也可能很难判断是否可信。",
+              "我希望 Axiara 帮忙完成报价周围的工作：收集信息、找到参考、批量填写、检查异常，同时保留每种来源的地位。"
+            ]
+          },
+          {
+            "title": "先分清谁说了算，再谈自动化",
+            "paragraphs": [
+              "核心选择是把正式底稿、历史学习资料和市场信息拆成三层。历史文档和抓取价格都可以参与判断，但不能因为被 Agent 找到了，就自动变成正式价格。",
+              "正式的 main 层由人工维护，learn 与 market 层分别有自己的写入边界。我把它看作产品模型的一部分：谁可以改动一个价格，比让每一步都自动完成更重要。"
+            ]
+          },
+          {
+            "title": "四种模式，不是四个必经步骤",
+            "paragraphs": [
+              "归档、查询、批量报价和审核，对应的是能力与权限边界，不是一套固定的界面顺序。一个任务不需要依次走完四种模式。"
+            ],
+            "points": [
+              "归档：在各自权限内维护带版本的正式价格，整理历史资料与市场参考。",
+              "查询：查单个项目的正式成本、市场区间与工艺说明。",
+              "批量报价：按模板与约束处理 Excel 或 BOM 条目。",
+              "审核：对照正式底稿与市场参考，标出报价中值得复核的异常。"
+            ]
+          },
+          {
+            "title": "把区别落实到实现里",
+            "paragraphs": [
+              "FastAPI 对外提供服务，LangGraph 承载 Agent 编排；数据使用 SQLite，并保留 CSV、YAML 等文件优先的组织方式。分层的意义，是让信息来源与允许的用途足够明确，而不是只在提示词里叮嘱一句「不要乱改」。",
+              "例如，某次市场观察与正式底稿不同，它可以成为审核时的参考，却不应该悄悄覆写底稿。收集证据和批准变更，是两种不同的动作。"
+            ]
+          },
+          {
+            "title": "这个项目想逐渐赢得什么",
+            "paragraphs": [
+              "服务、数据分层与业务模式，搭起了 Axiara 的基础。接下来值得继续打磨的，是一个个具体任务：查询一个条目、准备一批报价，以及解释为什么某个价格值得复核。",
+              "我想持续检验的是：一个人能不能顺着结果找到输入依据，并清楚知道哪一步仍需要自己判断。Agent 能把这些事情说明白，才值得留在工作流程里。"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-# 部署到 GitHub Pages —— https://berryuiki.github.io/BerryUIKI/
+# 部署到 GitHub Pages —— https://berryuiki.github.io/
 # 纯 Python 构建（零依赖，无 npm），push main 自动构建并发布
 
 name: Deploy to GitHub Pages
@@ -29,6 +29,8 @@ jobs:
           python-version: '3.12'
       - name: Build static site
         run: python build_site.py
+      - name: Verify content and links
+        run: python -m unittest discover -s tests -v
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:

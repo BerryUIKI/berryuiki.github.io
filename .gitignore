@@ -4,6 +4,8 @@ node_modules/
 # Build output
 dist/
 .astro/
+__pycache__/
+*.py[cod]
 
 # System
 .DS_Store
