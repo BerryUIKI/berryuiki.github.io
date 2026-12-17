@@ -662,6 +662,7 @@
     }
     function closeTerminal(restore) {
       if (!terminalModal || terminalModal.hidden) return;
+      stopLife();
       terminalModal.hidden = true;
       if (restore) restoreFocus();
     }
@@ -819,6 +820,58 @@
       terminalLog.appendChild(line);
       terminalLog.scrollTop = terminalLog.scrollHeight;
     }
+    // A small toroidal Life board. Run /life again for a fresh seed.
+    var lifeTimer;
+    function stopLife() {
+      clearInterval(lifeTimer);
+    }
+    function playLife() {
+      stopLife();
+      var board = document.createElement('canvas');
+      board.className = 'terminal__life';
+      board.setAttribute('role', 'img');
+      board.setAttribute('aria-label', data.terminal.life);
+      var w = board.width = 80;
+      var h = board.height = 26;
+      var ctx = board.getContext('2d');
+      if (!ctx) return;
+      var cells = Uint8Array.from({ length: w * h }, function () { return Math.random() < 0.26; });
+      var generation = 0;
+      function advance() {
+        if (terminalModal.hidden || !board.isConnected || reduce.matches) return stopLife();
+        if (document.hidden) return;
+        var next = new Uint8Array(cells.length);
+        ctx.clearRect(0, 0, w, h);
+        for (var y = 0; y < h; y++) {
+          for (var x = 0; x < w; x++) {
+            var i = y * w + x;
+            var count = -cells[i];
+            for (var dy = -1; dy <= 1; dy++) {
+              for (var dx = -1; dx <= 1; dx++) {
+                count += cells[((y + dy + h) % h) * w + (x + dx + w) % w];
+              }
+            }
+            next[i] = count === 3 || (cells[i] && count === 2);
+            if (next[i]) {
+              ctx.fillStyle = cells[i] ? '#49e0c2' : '#ff5fa2';
+              ctx.fillRect(x, y, 1, 1);
+            }
+          }
+        }
+        cells = next;
+        if (++generation >= 30) stopLife();
+      }
+      terminalLog.appendChild(board);
+      terminalLog.scrollTop = terminalLog.scrollHeight;
+      if (reduce.matches) {
+        ctx.fillStyle = '#49e0c2';
+        cells.forEach(function (cell, i) { if (cell) ctx.fillRect(i % w, Math.floor(i / w), 1, 1); });
+      } else {
+        advance();
+        lifeTimer = setInterval(advance, 150);
+      }
+    }
+
     function runCommand(raw) {
       var cmd = String(raw || '').trim();
       if (!cmd) return;
@@ -826,6 +879,8 @@
       var key = cmd.slice(1).toLowerCase();
       var tdata = data.terminal || {};
       var outputs = tdata.outputs || {};
+      stopLife();
+      if (key === 'life') return playLife();
       if (key === 'clear') {
         if (terminalLog) terminalLog.textContent = '';
         return;
@@ -850,6 +905,7 @@
       var choices = Object.keys(outputs).map(function (key) {
         return { command: key, label: outputs[key] };
       });
+      choices.push({ command: 'life', label: data.terminal.life });
       choices.push({ command: 'clear', label: data.terminal.clear });
       showTerminal(choices);
     }

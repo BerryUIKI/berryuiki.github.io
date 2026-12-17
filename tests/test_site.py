@@ -1,5 +1,6 @@
 """Offline checks for the 7-locale production build (no browser or third-party packages)."""
 import contextlib
+from datetime import date
 import html as html_mod
 import io
 import json
@@ -365,6 +366,24 @@ class SiteTests(unittest.TestCase):
             self.assertIn(f'href="/{loc["path"]}/"', source)
         self.assertIn("main-content", self.pages["/404.html"].ids)
 
+    def test_post_titles_share_a_transition_only_within_a_locale(self):
+        post = dict(lang="en", slug="wind", title="Wind", description="Demo",
+                    translation="", date=date.today(), updated=date.today(), body="<p>Demo</p>")
+        name = site.title_transition(post)
+        self.assertNotEqual(name, site.title_transition(dict(post, lang="de")))
+        self.assertNotEqual(name, site.title_transition(dict(post, slug="other")))
+        for page in (site.render_blog_index("en", [post]),
+                     site.render_blog_post("en", post, [post]),
+                     site.render_notes_preview("en", [post])):
+            self.assertEqual(page.count(name), 1)
+
+    def test_life_and_particle_hooks_in_each_locale(self):
+        for code in self.codes:
+            terminal = site.T[code]["ui"]["terminal"]
+            self.assertIn("/life", terminal["help"])
+            self.assertTrue(terminal["life"])
+            self.assertIn('class="hero__flow" aria-hidden="true"', self.sources[self.home(code)])
+
     def test_motion_theme_and_overlay_hooks(self):
         for snippet in ('prefers-reduced-motion: reduce', '[data-theme="light"]',
                         "@media (hover: hover) and (pointer: fine)", "scaleX(0)", "translateY"):
@@ -378,8 +397,10 @@ class SiteTests(unittest.TestCase):
                         "navigator.clipboard", "execCommand('copy')", "Asia/Shanghai",
                         "aria-pressed"):
             self.assertIn(snippet, self.site_js)
-        for forbidden in ("startViewTransition", "parallax"):
-            self.assertNotIn(forbidden, self.site_js)
+        self.assertIn("@view-transition", self.sources[self.home("en")])
+        self.assertIn("prefers-reduced-motion: no-preference", self.css)
+        self.assertIn("hero__flow", self.js)
+        self.assertIn("elapsed >= 520", self.js)
         for route in (self.home("en"), self.home("zh")):
             source = self.sources[route]
             self.assertNotIn('id="notes"', source)

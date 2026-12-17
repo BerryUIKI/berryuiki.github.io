@@ -187,6 +187,7 @@ def render_hero(locale: str) -> str:
     path = LOCALE_BY_CODE[locale]["path"]
     return f"""
 <section class="hero" id="top">
+  <canvas class="hero__flow" aria-hidden="true"></canvas>
   <div class="container">
     <div class="hero__main">
       <div class="hero__copy">
@@ -520,6 +521,12 @@ def render_principles(locale: str) -> str:
 </section>"""
 
 
+def title_transition(post: dict) -> str:
+    # Stable across previews, index and detail, distinct between languages.
+    key = hashlib.sha256((post["lang"] + "/" + post["slug"]).encode()).hexdigest()[:16]
+    return f'style="view-transition-name:post-{key}"'
+
+
 def render_notes_preview(locale: str, posts: list) -> str:
     """Notes section, rendered only when this locale has posts."""
     t = T[locale]
@@ -531,7 +538,7 @@ def render_notes_preview(locale: str, posts: list) -> str:
     for post in mine:
         cards += (
             f'<article class="blog-teaser__card card"><div class="post-date">{render_post_date(post)}</div>'
-            f'<h3><a href="{BASE}/{path}/blog/{post["slug"]}/">{esc(post["title"])}</a></h3>'
+            f'<h3 {title_transition(post)}><a href="{BASE}/{path}/blog/{post["slug"]}/">{esc(post["title"])}</a></h3>'
             f'<p>{esc(post["description"])}</p><a class="blog-teaser__read" href="{BASE}/{path}/blog/{post["slug"]}/">'
             f'{esc(t["blog"]["read"])} →</a></article>'
         )
@@ -634,6 +641,7 @@ def render_widgets(locale: str, anchors=None, has_hero: bool = True) -> str:
             "close": ui["terminal"]["close"],
             "hint": ui["terminal"]["hint"],
             "clear": ui["terminal"]["clear"],
+            "life": ui["terminal"]["life"],
             "unknown": ui["terminal"]["unknown"],
             "outputs": terminal_outputs,
         },
@@ -870,6 +878,7 @@ def page_shell(locale: str, title: str, desc: str, body: str, suffix: str = "/",
 <html lang="{esc_attr(loc["htmlLang"])}">
 <head>
 <meta charset="UTF-8" />
+<style>@media (prefers-reduced-motion: no-preference) {{ @view-transition {{ navigation: auto; }} }}</style>
 <script>
 (function () {{
   var d = document.documentElement;
@@ -1055,7 +1064,7 @@ def render_blog_index(locale: str, posts: list) -> str:
     items = ""
     for p in mine:
         items += (
-            f'<article class="blog-list__item"><h2><a href="{BASE}/{path}/blog/{p["slug"]}/">{esc(p["title"])}</a></h2>'
+            f'<article class="blog-list__item"><h2 {title_transition(p)}><a href="{BASE}/{path}/blog/{p["slug"]}/">{esc(p["title"])}</a></h2>'
             f'<div class="post-date">{render_post_date(p)}</div><p>{esc(p["description"])}</p>'
             f'<a class="blog-list__read" href="{BASE}/{path}/blog/{p["slug"]}/">{esc(t["blog"]["read"])} →</a></article>'
         )
@@ -1090,7 +1099,7 @@ def render_blog_post(locale: str, post: dict, posts: list) -> str:
         + '<main id="main-content"><section class="section page-intro"><div class="container">'
         + f'<div style="margin-bottom:16px"><a href="{BASE}/{path}/blog/" style="font-size:14px">← {esc(t["blog"]["back"])}</a></div>'
         + '<article class="blog-post">'
-        + f'<h1>{esc(post["title"])}</h1>'
+        + f'<h1 {title_transition(post)}>{esc(post["title"])}</h1>'
         + f'<div class="post-date">{render_post_date(post, include_published=True)}</div>'
         + f'<div class="blog-post__body">{post["body"]}</div></article>'
         + "</div></section></main>"
@@ -1157,6 +1166,7 @@ def render_not_found() -> str:
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
+<style>@media (prefers-reduced-motion: no-preference) {{ @view-transition {{ navigation: auto; }} }}</style>
 <script>
 (function () {{
   var d = document.documentElement;
@@ -1203,6 +1213,7 @@ def main():
     js = minify_js(
         SCRIPT_JS
         + "\n" + (SRC / "portrait.js").read_text(encoding="utf-8")
+        + "\n" + (SRC / "motion.js").read_text(encoding="utf-8")
         + "\n" + (SRC / "site.js").read_text(encoding="utf-8")
     )
     (DIST / "styles.css").write_text(css, encoding="utf-8")

@@ -548,7 +548,16 @@ ol {
   background-size: auto, auto, 32px 32px;
 }
 
+.hero__flow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 .hero__main {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 264px;
   gap: 56px;
@@ -708,6 +717,7 @@ html:lang(ko) .hero__title {
   width: 8px;
   height: 8px;
   background: var(--accent);
+  translate: 0 var(--drift, 0px);
   transform: translate(calc(var(--cx, 0px) * var(--dirx, 1)), calc(var(--cy, 0px) * var(--diry, 1)));
   transition: transform 0.18s ease-out;
 }
@@ -799,8 +809,9 @@ html:lang(ko) .hero__title {
 
 /* ---------- Research directions + demos ---------- */
 .directions-grid {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: 1fr;
   gap: 28px;
 }
 
@@ -869,12 +880,20 @@ html:lang(ko) .hero__title {
 .demo {
   display: flex;
   flex-direction: column;
-  min-height: 292px;
+  height: 360px;
+  overflow: auto;
+  overflow-wrap: anywhere;
   border: 1px solid var(--line);
   background: var(--bg-sunken);
   font-family: var(--font-mono);
   font-size: 13px;
   color: var(--dim);
+}
+
+.demo__foot { margin-top: auto; }
+
+@media (max-width: 540px) {
+  .demo { height: 420px; }
 }
 
 .demo__bar {
@@ -889,12 +908,14 @@ html:lang(ko) .hero__title {
 }
 
 .demo__title {
+  flex: 1 0 30%;
   color: var(--ink-soft);
 }
 
 .demo__status {
   color: var(--accent-2);
-  white-space: nowrap;
+  text-align: right;
+  max-width: calc(70% - 8px);
 }
 
 .demo__status[data-state="dirty"] {
@@ -931,7 +952,8 @@ html:lang(ko) .hero__title {
 
 .demo__pane {
   flex: 1;
-  min-height: 132px;
+  min-height: 0;
+  overflow: auto;
   padding: 14px;
 }
 
@@ -949,7 +971,8 @@ html:lang(ko) .hero__title {
 
 .demo__editor {
   width: 100%;
-  min-height: 132px;
+  display: block;
+  height: 100%;
   padding: 10px;
   border: 1px solid var(--line);
   background: var(--bg);
@@ -957,7 +980,7 @@ html:lang(ko) .hero__title {
   font-family: var(--font-sans);
   font-size: 15px;
   line-height: 1.7;
-  resize: vertical;
+  resize: none;
 }
 
 .demo__code {
@@ -1079,6 +1102,26 @@ html:lang(ko) .hero__title {
   border-color: var(--accent);
 }
 
+.demo--agent .demo__bar {
+  min-height: 64px;
+  line-height: 1.4;
+  letter-spacing: normal;
+}
+
+.demo--agent .demo__foot {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.demo--agent button { padding: 5px; }
+
+@media (max-width: 540px) {
+  .demo--agent .demo__foot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .demo--agent .demo__bar { min-height: 78px; }
+  .demo--agent .agent-step { padding: 5px; }
+}
+
 .agent-steps {
   display: flex;
   flex-direction: column;
@@ -1196,7 +1239,7 @@ html:lang(ko) .hero__title {
 }
 
 .portrait-stage canvas {
-  image-rendering: pixelated;
+  pointer-events: none;
 }
 
 .portrait-stage [hidden] {
@@ -1307,7 +1350,8 @@ html:lang(ko) .hero__title {
   font-family: var(--font-mono);
   font-size: 13px;
   color: var(--accent-2);
-  white-space: nowrap;
+  text-align: right;
+  max-width: calc(70% - 8px);
 }
 
 .github-activity__chart-wrap {
@@ -2361,8 +2405,10 @@ html:lang(ko) .hero__title {
     color: var(--accent-2);
   }
 
+  .directions-grid { grid-auto-rows: auto; }
+
   .direction-card {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 24px;
   }
 
@@ -2544,6 +2590,9 @@ html:lang(ko) .hero__title {
     scroll-behavior: auto;
   }
 
+  [data-tilt] { transform: none; }
+  .frame-corner { translate: none; transform: none; }
+
   .cursor,
   .pet svg,
   .logo-heart {
@@ -2562,4 +2611,34 @@ html:lang(ko) .hero__title {
   .item {
     transition: none !important;
   }
+}
+
+/* Only the border receives light. Interior controls remain clickable. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  main .card { position: relative; }
+  main .card::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    pointer-events: none;
+    background: radial-gradient(150px circle at var(--edge-x) var(--edge-y), var(--accent), transparent);
+    padding: 1px;
+    mask: linear-gradient(black 0 0) content-box, linear-gradient(black 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 180ms;
+  }
+  main .contact-terminal::after { inset: 0; }
+  main .card[data-lit]::after { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(*) { animation-duration: 280ms; }
+  ::view-transition-group(root) { animation-duration: 160ms; }
+}
+
+.terminal__life {
+  flex: none;
+  width: min(100%, 400px);
+  image-rendering: pixelated;
 }
