@@ -153,7 +153,11 @@ class SiteTests(unittest.TestCase):
             for section in ("directions", "about", "skills", "experience", "principles", "notes", "contact"):
                 self.assertIn(section, page.ids, (route, section))
             about = source.split('<section class="section" id="about">', 1)[1].split("</section>", 1)[0]
-            self.assertIn('/assets/avatar.webp', about, code)
+            for asset in ("portrait.webp", "illustration.webp"):
+                self.assertIn("/assets/" + asset, about, code)
+                self.assertTrue((self.dist / "assets" / asset).is_file())
+            self.assertIn(site.T[code]["about"]["avatarAlt"], about, code)
+            self.assertEqual(about.count('aria-pressed="true"'), 1)
             self.assertIn(site.T[code]["about"]["portraitAlt"], about, code)
             self.assertTrue((self.dist / "assets" / "avatar.webp").is_file())
             hero = source.split("</section>", 1)[0]
@@ -235,11 +239,14 @@ class SiteTests(unittest.TestCase):
             self.assertIn(f'href="/{loc["path"]}/"', source)
         self.assertIn("main-content", self.pages["/404.html"].ids)
 
-    def test_home_has_no_motion_or_theme_switcher(self):
+    def test_home_limits_motion_to_portrait_and_has_no_theme_switcher(self):
         js = (self.dist / "script.js").read_text(encoding="utf-8")
         for forbidden in ("theme-toggle", "scroll-progress", "startViewTransition", "IntersectionObserver",
-                          "requestAnimationFrame", "data-tilt", "addEventListener('scroll'"):
+                          "data-tilt", "addEventListener('scroll'"):
             self.assertNotIn(forbidden, js)
+        self.assertNotIn("requestAnimationFrame", site.SCRIPT_JS)
+        self.assertIn("prefers-reduced-motion: reduce", js)
+        self.assertIn("cancelAnimationFrame", js)
         for code in self.codes:
             source = self.sources[self.home(code)]
             self.assertNotIn("theme-toggle", source)

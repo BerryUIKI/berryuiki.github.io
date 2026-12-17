@@ -68,7 +68,9 @@
       "ENFP · 해피 퍼피",
       "젠틀 바텀"
     ],
-    "portraitLabel": "프로필 사진 / 01",
+    "portraitLabel": "인물 사진",
+    "avatarLabel": "아바타",
+    "avatarAlt": "BerryUIKI의 분홍 머리 아바타",
     "portraitAlt": "BerryUIKI의 프로필 사진"
   },
   "heatmap": {

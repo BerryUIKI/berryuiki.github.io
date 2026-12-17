@@ -664,28 +664,46 @@ html:lang(ko) .direction-card__title {
   background: var(--bg-raised);
 }
 
-.about-portrait img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1;
-  object-fit: cover;
-  box-shadow: 0 0 0 1px rgba(255, 95, 162, 0.5), 0 0 44px rgba(255, 95, 162, 0.22);
-}
-
-.about-portrait__label {
-  position: absolute;
-  left: 24px;
-  bottom: 24px;
-  padding: 4px 8px;
-  background: rgba(7, 8, 12, 0.78);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 1.4;
-  color: var(--dim);
-}
-
-.about-portrait {
+.portrait-stage {
   position: relative;
+  aspect-ratio: 4 / 5;
+  background: var(--bg);
+  box-shadow: 0 0 0 1px rgba(255,95,162,.45), 0 0 36px rgba(255,95,162,.14);
+}
+
+.portrait-stage img, .portrait-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.portrait-stage canvas { image-rendering: pixelated; }
+.portrait-stage [hidden] { display: none; }
+
+.about-portrait figcaption:not([hidden]) {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.about-portrait button {
+  flex: 1;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--dim);
+  font: 14px var(--font-body);
+  cursor: pointer;
+}
+
+.about-portrait button:hover { color: var(--ink); }
+.about-portrait button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(255,95,162,.08);
 }
 
 /* ---------- GitHub activity heatmap (24px pitch, pink opacity steps) ---------- */

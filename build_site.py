@@ -249,8 +249,15 @@ def render_about(locale: str) -> str:
         <div class="about-chips">{chips}</div>
       </div>
       <figure class="about-portrait">
-        <img src="{BASE}/assets/avatar.webp" alt="{esc_attr(a["portraitAlt"])}" width="720" height="720" loading="lazy" />
-        <figcaption class="about-portrait__label" aria-hidden="true">{esc(a["portraitLabel"])}</figcaption>
+        <div class="portrait-stage">
+          <img src="{BASE}/assets/portrait.webp" alt="{esc_attr(a["portraitAlt"])}" width="960" height="1200" loading="lazy" />
+          <img src="{BASE}/assets/illustration.webp" alt="{esc_attr(a["avatarAlt"])}" width="960" height="1280" loading="lazy" hidden />
+          <canvas aria-hidden="true" hidden></canvas>
+        </div>
+        <figcaption hidden>
+          <button type="button" aria-pressed="true">{esc(a["portraitLabel"])}</button>
+          <button type="button" aria-pressed="false">{esc(a["avatarLabel"])}</button>
+        </figcaption>
       </figure>
     </div>
     {render_contributions(locale)}
@@ -840,7 +847,7 @@ def main():
     # 静态资源（CSS/JS 压缩，图片仅发布 WebP）
     shutil.copytree(ROOT / "public", DIST, dirs_exist_ok=True)
     css = minify_css((SRC / "styles" / "global.css").read_text(encoding="utf-8"))
-    js = minify_js(SCRIPT_JS)
+    js = minify_js(SCRIPT_JS + "\n" + (SRC / "portrait.js").read_text(encoding="utf-8"))
     (DIST / "styles.css").write_text(css, encoding="utf-8")
     (DIST / "script.js").write_text(js, encoding="utf-8")
     CSS_V = hashlib.md5(css.encode("utf-8")).hexdigest()[:8]
