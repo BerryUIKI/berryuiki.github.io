@@ -63,6 +63,10 @@ def flatten(value, prefix=""):
         yield prefix, value
 
 
+def cta_text(value):
+    return value.split("\xa0")[0]
+
+
 class SiteTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -80,6 +84,9 @@ class SiteTests(unittest.TestCase):
             cls.sources[route] = path.read_text(encoding="utf-8")
             cls.pages[route] = Page(cls.sources[route])
         cls.codes = site.LOCALE_CODES
+        cls.css = (site.SRC / "styles" / "global.css").read_text(encoding="utf-8")
+        cls.js = (cls.dist / "script.js").read_text(encoding="utf-8")
+        cls.site_js = (site.SRC / "site.js").read_text(encoding="utf-8")
 
     def home(self, code):
         return f"/{site.LOCALE_BY_CODE[code]['path']}/"
@@ -93,19 +100,18 @@ class SiteTests(unittest.TestCase):
     def test_every_locale_file_has_the_same_keys_and_placeholders(self):
         shapes = {}
         for code in self.codes:
-            data = json.loads((site.I18N_SRC / f"{code}.json").read_text(encoding="utf-8"))
+            raw = (site.I18N_SRC / f"{code}.json").read_text(encoding="utf-8")
+            data = json.loads(raw)
             shapes[code] = [key for key, _ in flatten(data)]
             for key, leaf in flatten(data):
                 self.assertIsInstance(leaf, str, (code, key))
                 self.assertTrue(leaf.strip(), (code, key))
                 self.assertNotIn("�", leaf, (code, key))
+            for placeholder in ("{date}", "{forks}", "{total}", "{cmd}", "{month}", "{n}", "{count}", "{range}"):
+                self.assertIn(placeholder, raw, (code, placeholder))
         expected = shapes["en"]
         for code in self.codes:
             self.assertEqual(shapes[code], expected, code)
-            for placeholder in ("{date}", "{forks}"):
-                raw = (site.I18N_SRC / f"{code}.json").read_text(encoding="utf-8")
-                self.assertIn(placeholder, raw, code)
-            self.assertIn("{total}", (site.I18N_SRC / f"{code}.json").read_text(encoding="utf-8"))
 
     def test_language_switcher_and_hreflang_cover_all_locales(self):
         for code in self.codes:
@@ -140,28 +146,110 @@ class SiteTests(unittest.TestCase):
             self.assertIn(esc(hero_copy["title1"]), hero, code)
             self.assertIn(esc(hero_copy["title2"]), hero, code)
             self.assertIn(esc(hero_copy["subtitle"]), hero, code)
-            self.assertIn(esc(hero_copy["cta1"]), hero, code)
-            self.assertIn(esc(hero_copy["cta2"]), hero, code)
-            self.assertIn(f'href="/{site.LOCALE_BY_CODE[code]["path"]}/#directions"', hero)
+            self.assertIn(esc(hero_copy["subtitle2"]), hero, code)
+            self.assertIn(esc(cta_text(hero_copy["cta1"])), hero, code)
+            self.assertIn(esc(cta_text(hero_copy["cta2"])), hero, code)
+            self.assertIn(f'href="/{site.LOCALE_BY_CODE[code]["path"]}/#research"', hero)
             self.assertIn(f'href="/{site.LOCALE_BY_CODE[code]["path"]}/#contact"', hero)
+            self.assertIn("data-open-terminal", hero, code)
+            self.assertIn("data-clock", hero, code)
 
-    def test_home_sections_and_avatar(self):
+    def test_hero_copy_follows_approved_researcher_direction(self):
+        zh = site.T["zh"]["hero"]
+        self.assertEqual((zh["title1"], zh["title2"]), ("写作界面", "与 Agent 的边界"))
+        self.assertEqual(zh["subtitle"], "花雨琦 @BerryUIKI，独立研究者与开发者。")
+        self.assertIn("信息组织、决策权限与 Agent 行为边界", zh["subtitle2"])
+        en = site.T["en"]["hero"]
+        self.assertEqual((en["title1"], en["title2"]), ("Writing interfaces,", "and agent boundaries."))
+        for code in self.codes:
+            self.assertNotIn("能跟着注意力走", json.dumps(site.T[code]["hero"], ensure_ascii=False), code)
+
+    def test_home_sections_follow_the_pixel_lab_structure(self):
+        expected = ["research", "about", "github", "toolbox", "principles", "contact"]
         for code in self.codes:
             route = self.home(code)
             page = self.pages[route]
             source = self.sources[route]
-            for section in ("directions", "about", "skills", "experience", "principles", "notes", "contact"):
+            for section in expected:
                 self.assertIn(section, page.ids, (route, section))
+            self.assertNotIn("notes", page.ids, code)
+            self.assertNotIn("directions", page.ids, code)
+            self.assertNotIn("skills", page.ids, code)
+            self.assertNotIn("experience", page.ids, code)
+            positions = [source.index(f'id="{section}"') for section in expected]
+            self.assertEqual(positions, sorted(positions), code)
+            for i, anchor in enumerate(expected, start=1):
+                index = site.SECTION_INDEX[anchor]
+                if anchor == "contact":
+                    index = 6  # notes is absent, so contact takes slot 06
+                label = site.kicker(index, anchor, site.T[code])
+                self.assertIn(f'<p class="section-kicker">{site.esc(label)}</p>', source, (code, anchor))
+
+    def test_about_portrait_switcher_and_toolbox_inventory(self):
+        for code in self.codes:
+            route = self.home(code)
+            source = self.sources[route]
             about = source.split('<section class="section" id="about">', 1)[1].split("</section>", 1)[0]
             for asset in ("portrait.webp", "illustration.webp"):
                 self.assertIn("/assets/" + asset, about, code)
                 self.assertTrue((self.dist / "assets" / asset).is_file())
             self.assertIn(site.T[code]["about"]["avatarAlt"], about, code)
-            self.assertEqual(about.count('aria-pressed="true"'), 1)
             self.assertIn(site.T[code]["about"]["portraitAlt"], about, code)
+            self.assertEqual(about.count('aria-pressed="true"'), 1)
+            self.assertIn("<canvas", about, code)
             self.assertTrue((self.dist / "assets" / "avatar.webp").is_file())
-            hero = source.split("</section>", 1)[0]
-            self.assertEqual(hero.count("<img"), 1, code)
+            toolbox = source.split('<section class="section" id="toolbox">', 1)[1].split("</section>", 1)[0]
+            self.assertEqual(toolbox.count("<details class=\"item\">"), 8, code)
+            for item in (i for col in site.T[code]["toolbox"]["cols"] for i in col["items"]):
+                self.assertIn(html_mod.escape(item["name"], quote=True), toolbox, code)
+                self.assertIn(html_mod.escape(item["use"], quote=True), toolbox, code)
+
+    def test_interactive_demos_are_present_and_localized(self):
+        for code in self.codes:
+            t = site.T[code]
+            source = self.sources[self.home(code)]
+            for demo in ("writing", "collection", "agent"):
+                self.assertIn(f'data-demo="{demo}"', source, (code, demo))
+            self.assertIn(site.esc(t["demos"]["hint"]), source, code)
+            self.assertIn(site.esc(t["demos"]["reset"]), source, code)
+            self.assertIn('data-writing-view="reading"', source)
+            self.assertIn('data-writing-view="writing"', source)
+            self.assertIn('data-writing-view="source"', source)
+            self.assertIn('role="tablist"', source)
+            self.assertEqual(source.count('data-collection-item="'), len(t["demos"]["collection"]["items"]))
+            self.assertIn('data-collection-filter="favorites"', source)
+            self.assertIn('data-agent-approve', source)
+            self.assertIn('data-agent-reject', source)
+            self.assertIn(site.esc(t["demos"]["agent"]["waiting"]), source, code)
+            self.assertIn(site.esc(t["demos"]["agent"]["approved"]), source, code)
+            self.assertIn(site.esc(t["demos"]["agent"]["rejected"]), source, code)
+
+    def test_personalization_controls_are_present(self):
+        for code in self.codes:
+            t = site.T[code]
+            source = self.sources[self.home(code)]
+            for hook in ("scroll-progress", "data-back-to-top", "data-palette", "data-terminal",
+                         "data-pet", "data-copy-email", "data-theme-toggle", "data-sound-toggle",
+                         "data-open-terminal", "data-clock", "data-tilt", "logo-heart"):
+                self.assertIn(hook, source, (code, hook))
+            payload = source.split('<script type="application/json" id="site-i18n">', 1)[1].split("</script>", 1)[0]
+            payload = payload.replace("<\\/", "</")
+            data = json.loads(payload)
+            self.assertEqual(data["terminal"]["outputs"]["whoami"], t["ui"]["terminal"]["whoami"], code)
+            for key in ("whoami", "help", "about", "research", "stack", "github", "contact", "love"):
+                self.assertTrue(data["terminal"]["outputs"][key].strip(), (code, key))
+            self.assertEqual(data["copy"]["done"], t["ui"]["copy"]["done"], code)
+            self.assertEqual(data["palette"]["navigate"], t["ui"]["palette"]["navigate"], code)
+            self.assertEqual(data["theme"]["toLight"], t["ui"]["theme"]["toLight"], code)
+            self.assertIn(site.esc(t["ui"]["backToTop"]), source, code)
+
+    def test_sound_is_opt_in_and_off_by_default(self):
+        source = self.sources[self.home("en")]
+        self.assertIn('data-sound-toggle aria-pressed="false"', source)
+        self.assertIn("load('berry-sound') === 'on'", self.site_js)
+        self.assertNotIn("setItem('berry-sound', 'on')", source)
+        self.assertIn("aria-pressed", self.site_js)
+        self.assertNotIn("autoplay", self.site_js.lower())
 
     def test_old_freelance_and_old_projects_are_gone(self):
         forbidden = ("SEND IDEA", "I SHIP CODE", "END TO END", "Taleno", "Berry AI Studio", "Axiara",
@@ -174,20 +262,50 @@ class SiteTests(unittest.TestCase):
             self.assertNotIn(stale, (self.dist / "sitemap.xml").read_text(encoding="utf-8"))
         self.assertEqual([p for p in self.pages if "/work/" in p], [])
 
-    def test_contact_is_the_only_call_to_action_beyond_directions(self):
+    def test_contact_is_the_only_call_to_action_beyond_research(self):
         for code in self.codes:
+            t = site.T[code]
             source = self.sources[self.home(code)]
             self.assertIn('href="mailto:berrywahlberg@gmail.com"', source)
             self.assertIn('href="https://github.com/BerryUIKI"', source)
             self.assertIn('href="https://x.com/BerryUIKI"', source)
-            self.assertIn(site.T[code]["contact"]["cta"], source)
+            self.assertIn(site.esc(cta_text(t["contact"]["cta"])), source, code)
+            self.assertIn(site.esc(t["ui"]["copy"]["label"]), source, code)
 
-    def test_blog_is_empty_in_every_locale(self):
+    def test_notes_are_hidden_until_posts_exist(self):
         self.assertEqual(site.load_posts(), [])
         for code in self.codes:
             route = f"/{site.LOCALE_BY_CODE[code]['path']}/blog/"
             self.assertIn(site.T[code]["blog"]["empty"], self.sources[route], code)
-            self.assertIn(site.T[code]["blog"]["empty"], self.sources[self.home(code)], code)
+            home = self.sources[self.home(code)]
+            self.assertNotIn('id="notes"', home, code)
+            self.assertNotIn(f'/{site.LOCALE_BY_CODE[code]["path"]}/#notes', home, code)
+        sitemap = (self.dist / "sitemap.xml").read_text(encoding="utf-8")
+        self.assertEqual(sitemap.count("<loc>"), len(self.codes) * 2)
+
+    def test_notes_appear_when_a_locale_has_posts(self):
+        with tempfile.TemporaryDirectory(prefix="berry-posts-") as posts_dir, \
+                tempfile.TemporaryDirectory(prefix="berry-dist-") as dist_dir:
+            (Path(posts_dir) / "first-note.md").write_text(
+                "---\ntitle: '第一篇笔记'\ndate: 2026-12-17\nlang: 'zh'\ndescription: '摘要'\n---\n\n## 小标题\n\n正文段落。\n",
+                encoding="utf-8",
+            )
+            with patch.object(site, "POSTS_SRC", Path(posts_dir)), \
+                    patch.object(site, "DIST", Path(dist_dir)), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                site.main()
+            zh_home = (Path(dist_dir) / "zh" / "index.html").read_text(encoding="utf-8")
+            self.assertIn('id="notes"', zh_home)
+            self.assertIn('/zh/#notes', zh_home)
+            self.assertIn("第一篇笔记", zh_home)
+            self.assertIn("// 06 笔记", zh_home)
+            self.assertIn("// 07 联系", zh_home)
+            en_home = (Path(dist_dir) / "en" / "index.html").read_text(encoding="utf-8")
+            self.assertNotIn('id="notes"', en_home)
+            self.assertIn("// 06 Contact", en_home)
+            self.assertIn("第一篇笔记", (Path(dist_dir) / "zh" / "blog" / "first-note" / "index.html").read_text(encoding="utf-8"))
+            sitemap = (Path(dist_dir) / "sitemap.xml").read_text(encoding="utf-8")
+            self.assertIn("/zh/blog/first-note/", sitemap)
 
     def test_internal_links_fragments_and_assets(self):
         for route, page in self.pages.items():
@@ -232,102 +350,110 @@ class SiteTests(unittest.TestCase):
         for path in paths:
             self.assertIn(path, self.pages)
 
-    def test_multilingual_404(self):
+    def test_multilingual_404_has_pixel_art_and_working_home_link(self):
         source = self.sources["/404.html"]
         self.assertIn('name="robots" content="noindex,follow"', source)
+        self.assertIn('class="not-found__art"', source)
+        self.assertIn('href="/en/"', source)
         for loc in site.LOCALES:
             self.assertIn(f'href="/{loc["path"]}/"', source)
         self.assertIn("main-content", self.pages["/404.html"].ids)
 
-    def test_home_limits_motion_to_portrait_and_has_no_theme_switcher(self):
-        js = (self.dist / "script.js").read_text(encoding="utf-8")
-        for forbidden in ("theme-toggle", "scroll-progress", "startViewTransition", "IntersectionObserver",
-                          "data-tilt", "addEventListener('scroll'"):
-            self.assertNotIn(forbidden, js)
-        self.assertNotIn("requestAnimationFrame", site.SCRIPT_JS)
-        self.assertIn("prefers-reduced-motion: reduce", js)
-        self.assertIn("cancelAnimationFrame", js)
-        for code in self.codes:
-            source = self.sources[self.home(code)]
-            self.assertNotIn("theme-toggle", source)
-            self.assertNotIn("scroll-progress", source)
-            self.assertNotIn("hero__img", source)
+    def test_motion_theme_and_overlay_hooks(self):
+        for snippet in ('prefers-reduced-motion: reduce', '[data-theme="light"]',
+                        "@media (hover: hover) and (pointer: fine)", "scaleX(0)", "translateY"):
+            self.assertIn(snippet, self.css)
+        self.assertNotIn("[data-reveal]", self.css)
+        for snippet in ("data-theme-toggle", "IntersectionObserver", "requestAnimationFrame",
+                        "el.animate", "prefers-reduced-motion: reduce", "berry-theme",
+                        "berry-sound", "berry-pet", "data-palette", "data-terminal",
+                        "navigator.clipboard", "execCommand('copy')", "Asia/Shanghai",
+                        "aria-pressed"):
+            self.assertIn(snippet, self.site_js)
+        for forbidden in ("startViewTransition", "parallax"):
+            self.assertNotIn(forbidden, self.site_js)
+        for route in (self.home("en"), self.home("zh")):
+            source = self.sources[route]
+            self.assertNotIn('id="notes"', source)
+            self.assertEqual(source.count('<script type="application/json" id="site-i18n">'), 1)
 
-    def test_fonts_are_ofl_and_no_zpix_is_published(self):
-        self.assertTrue((self.dist / "fonts" / "PressStart2P.ttf").is_file())
-        self.assertTrue((self.dist / "fonts" / "OFL-PressStart2P.txt").is_file())
-        self.assertFalse([p for p in self.dist.rglob("*") if "zpix" in p.name.lower()])
+    def test_menus_and_overlays_are_mutually_exclusive(self):
+        js = site.SCRIPT_JS
+        for snippet in ("function closeMenu", "function closeLang", "if (open) {",
+                        "closeLang(false);", "if (langSwitch.open)", "closeMenu(false);",
+                        "nav.contains(event.target)", "langSwitch.contains(event.target)",
+                        "event.key !== 'Escape'", "menuToggle.focus()", "summary.focus()",
+                        "berryCloseOverlays"):
+            self.assertIn(snippet, js)
+        for snippet in ("window.berryCloseOverlays", "window.berryCloseMenus", "closePalette",
+                        "closeTerminal", "trapTab", "editableTarget"):
+            self.assertIn(snippet, self.site_js)
+
+    def test_language_switch_preserves_section_fragment_on_home_pages(self):
+        js = site.SCRIPT_JS
+        for snippet in ("function syncLangHash", "location.hash", "document.querySelector('.hero')",
+                        "split('#')[0]", "href + hash", "location.href = href + location.hash",
+                        "hashchange"):
+            self.assertIn(snippet, js)
+
+    def test_layout_does_not_hide_overflow_and_wraps_long_text(self):
+        body_start = self.css.index("body {")
+        body_block = self.css[body_start:self.css.index("}", body_start)]
+        self.assertNotIn("overflow-x: hidden", body_block)
+        for selector in (".hero__title {", ".section-title {", ".direction-card__title {"):
+            start = self.css.index(selector)
+            block = self.css[start:self.css.index("}", start)]
+            self.assertIn("overflow-wrap: break-word;", block, selector)
+        for snippet in (".footer__col a,", "overflow-wrap: anywhere;", ".lang-switch__short",
+                        "@media (max-width: 960px)", "@media (max-width: 380px)",
+                        "grid-template-columns: minmax(0, 1fr) 264px"):
+            self.assertIn(snippet, self.css)
 
     def test_heatmap_is_pink_and_never_shows_a_scrollbar(self):
-        css = (site.SRC / "styles" / "global.css").read_text(encoding="utf-8")
-        start = css.index(".github-activity {")
-        block = css[start:css.index("/* ---------- Capabilities", start)]
+        start = self.css.index(".github-activity {")
+        block = self.css[start:self.css.index("/* ---------- Toolbox", start)]
         self.assertIn("fill: var(--accent);", block)
         self.assertIn("background: var(--accent);", block)
         self.assertNotIn("var(--available)", block)
         self.assertNotIn("var(--green", block)
         self.assertIn("overflow: visible;", block)
         self.assertNotIn("overflow-x: auto", block)
-        self.assertNotIn("overflow-x: auto;\n  padding-bottom", block)
-        self.assertIn(".github-activity__scroll::-webkit-scrollbar", css)
-        self.assertIn("scrollbar-width: none;", css)
+        self.assertIn(".github-activity__scroll::-webkit-scrollbar", self.css)
+        self.assertIn("scrollbar-width: none;", self.css)
 
-    def test_language_switcher_offers_compact_labels(self):
-        for loc in site.LOCALES:
-            self.assertTrue(loc.get("short", "").strip(), loc["code"])
-            self.assertLessEqual(len(loc["short"]), 3, loc["code"])
+    def test_heatmap_adds_details_months_and_summary(self):
+        snapshot = site.CONTRIBUTIONS["days"]
+        total = sum(day["count"] for day in snapshot)
+        active_days = sum(1 for day in snapshot if day["count"] > 0)
+        peak = max(snapshot, key=lambda d: d["count"])
         for code in self.codes:
+            t = site.T[code]["github"]
             source = self.sources[self.home(code)]
-            current = next(loc for loc in site.LOCALES if loc["code"] == code)
-            self.assertIn(
-                f'<span class="lang-switch__full">{site.esc(current["label"])}</span>'
-                f'<span class="lang-switch__short" aria-hidden="true">{site.esc(current["short"])}</span>',
-                source,
-            )
-            for loc in site.LOCALES:
-                self.assertIn(f'data-lang="{loc["code"]}"', source)
+            github = source.split('<section class="section" id="github">', 1)[1].split("</section>", 1)[0]
+            self.assertIn('data-day-template=', github, code)
+            self.assertIn('class="github-activity__tooltip"', github, code)
+            self.assertIn(f'data-count="{active_days}"', github, code)
+            self.assertIn(site.esc(t["peakValue"].format(date=peak["date"], count=peak["count"])), github, code)
+            self.assertEqual(github.count("data-month="), 13, code)
+            self.assertIn(f'data-month="0" data-total="{total}"', github, code)
+            self.assertIn(site.esc(t["heatmap"]["keys"]), source, code)
+            self.assertIn(site.esc(t["heatmap"]["allYear"]), github, code)
+            for name in t["heatmap"]["months"]:
+                self.assertIn(site.esc(name), github, code)
 
-    def test_menus_are_mutually_exclusive_and_close_on_escape_or_outside_click(self):
-        js = site.SCRIPT_JS
-        self.assertIn("function closeMenu", js)
-        self.assertIn("function closeLang", js)
-        self.assertIn("if (open) closeLang(false);", js)
-        self.assertIn("if (langSwitch.open)", js)
-        self.assertIn("closeMenu(false);", js)
-        self.assertIn("nav.contains(event.target)", js)
-        self.assertIn("langSwitch.contains(event.target)", js)
-        self.assertIn("event.key !== 'Escape'", js)
-        self.assertIn("menuToggle.focus()", js)
-        self.assertIn("summary.focus()", js)
-
-    def test_language_switch_preserves_section_fragment_on_home_pages(self):
-        js = site.SCRIPT_JS
-        self.assertIn("function syncLangHash", js)
-        self.assertIn("location.hash", js)
-        self.assertIn("document.querySelector('.hero')", js)
-        self.assertIn("split('#')[0]", js)
-        self.assertIn("href + hash", js)
-        self.assertIn("location.href = href + location.hash", js)
-
-    def test_layout_does_not_hide_overflow_and_wraps_long_words(self):
-        css = (site.SRC / "styles" / "global.css").read_text(encoding="utf-8")
-        body_start = css.index("body {")
-        body_block = css[body_start:css.index("}", body_start)]
-        self.assertNotIn("overflow-x: hidden", body_block)
-        for selector in (".hero__title {", ".section-title {", ".direction-card__title {"):
-            start = css.index(selector)
-            block = css[start:css.index("}", start)]
-            self.assertIn("overflow-wrap: break-word;", block, selector)
-        for snippet in (".footer__col a,", "overflow-wrap: anywhere;", ".lang-switch__short",
-                        "@media (max-width: 960px)", "@media (max-width: 380px)",
-                        "html:lang(de) .hero__title"):
-            self.assertIn(snippet, css)
+    def test_fonts_are_ofl_and_no_zpix_is_published(self):
+        self.assertTrue((self.dist / "fonts" / "PressStart2P.ttf").is_file())
+        self.assertTrue((self.dist / "fonts" / "OFL-PressStart2P.txt").is_file())
+        self.assertFalse([p for p in self.dist.rglob("*") if "zpix" in p.name.lower()])
 
     def test_cta_arrows_stay_with_their_label(self):
         for code in self.codes:
+            data = json.loads((site.I18N_SRC / f"{code}.json").read_text(encoding="utf-8"))
+            self.assertTrue(data["hero"]["cta1"].endswith("\xa0▸"), code)
+            self.assertTrue(data["hero"]["cta2"].endswith("\xa0▸"), code)
+            self.assertTrue(data["contact"]["cta"].endswith("\xa0▸"), code)
             raw = (site.I18N_SRC / f"{code}.json").read_text(encoding="utf-8")
             self.assertNotIn(" ▸", raw, code)
-            self.assertIn(" ▸", raw, code)
 
     def test_markdown_mixed_link_types(self):
         result = site.inline("[Story](/en/blog/) and [Source](https://github.com/BerryUIKI)")

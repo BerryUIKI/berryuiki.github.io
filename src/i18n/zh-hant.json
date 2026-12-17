@@ -1,13 +1,14 @@
 {
   "meta": {
-    "title": "花雨琦 @BerryUIKI — 寫作介面與 Agent 邊界",
-    "description": "花雨琦（BerryUIKI）的個人網站。獨立研究者與開發者，探索寫作與人機協作介面，以及 Agent 的邊界與可信度。"
+    "title": "花雨琦 @BerryUIKI — 寫作介面與 Agent 的邊界",
+    "description": "花雨琦（BerryUIKI）的個人網站。獨立研究者與開發者，關注寫作與創作工具的互動設計，研究人機協作中的資訊組織、決策權限與 Agent 行為邊界。"
   },
   "nav": {
-    "directions": "方向",
+    "research": "研究",
     "about": "關於",
-    "skills": "能力",
-    "experience": "探索",
+    "github": "GitHub",
+    "toolbox": "工具箱",
+    "principles": "原則",
     "notes": "筆記",
     "contact": "聯絡",
     "language": "語言",
@@ -17,17 +18,74 @@
     "home": "首頁",
     "skip": "跳至主要內容"
   },
+  "ui": {
+    "theme": {
+      "group": "主題",
+      "toLight": "切換到淺色主題",
+      "toDark": "切換到深色主題"
+    },
+    "progress": {
+      "label": "閱讀進度"
+    },
+    "backToTop": "回到頂部",
+    "palette": {
+      "open": "開啟命令面板",
+      "title": "命令面板",
+      "placeholder": "輸入指令…",
+      "empty": "沒有符合的指令",
+      "close": "關閉命令面板",
+      "navigate": "導覽",
+      "actions": "操作",
+      "shortcut": "Ctrl / ⌘ K"
+    },
+    "clock": {
+      "label": "上海時間"
+    },
+    "sound": {
+      "label": "介面音效",
+      "on": "開啟介面音效",
+      "off": "關閉介面音效"
+    },
+    "pet": {
+      "label": "像素寵物",
+      "show": "顯示像素寵物",
+      "hide": "隱藏像素寵物"
+    },
+    "copy": {
+      "label": "複製電子郵件",
+      "done": "已複製",
+      "failed": "複製失敗"
+    },
+    "terminal": {
+      "open": "開啟終端",
+      "close": "關閉終端",
+      "title": "guest@berryuiki: ~",
+      "input": "終端指令",
+      "hint": "輸入 help 查看指令",
+      "unknown": "找不到指令：{cmd}。輸入 help 查看列表。",
+      "help": "指令：whoami、help、about、research、stack、github、contact、love、clear",
+      "whoami": "花雨琦 @BerryUIKI —— 獨立研究者與開發者。",
+      "about": "住在上海。我做幫助寫作、創作與人機協作的工具。",
+      "research": "01 寫作介面 · 02 回到同一組嘗試 · 03 Agent 應該在哪一步停下來",
+      "stack": "Rust · Tauri · SQLite · SolidJS · Vue · Python · FastAPI · LangGraph · HTML · CSS · JavaScript",
+      "github": "github.com/BerryUIKI —— 公開倉庫與貢獻紀錄見本頁。",
+      "contact": "berrywahlberg@gmail.com · 中國 · 上海",
+      "love": "謝謝你路過，送你一個像素。✦"
+    }
+  },
   "hero": {
     "eyebrow": "$ whoami",
-    "title1": "寫作介面，",
-    "title2": "與 Agent 的邊界。",
-    "subtitle": "花雨琦 @BerryUIKI。獨立研究者與開發者，關注人機協作：介面能不能跟著注意力走，Agent 又該在哪一步停下來。",
+    "title1": "寫作介面",
+    "title2": "與 Agent 的邊界",
+    "subtitle": "花雨琦 @BerryUIKI，獨立研究者與開發者。",
+    "subtitle2": "關注寫作與創作工具中的互動設計，研究人機協作中的資訊組織、決策權限與 Agent 行為邊界。",
     "cta1": "看看研究方向 ▸",
-    "cta2": "聯絡我 ▸"
+    "cta2": "聯絡我 ▸",
+    "terminalLabel": "開啟終端：$ whoami"
   },
-  "directions": {
+  "research": {
     "title": "研究方向",
-    "subtitle": "三個持續探索的方向，以及從做過的工具有累積下來的典型經驗。",
+    "subtitle": "三個持續探索的問題，每個都附一條去識別化的典型經驗和一個小演示。",
     "items": [
       {
         "n": "01",
@@ -52,17 +110,59 @@
       }
     ]
   },
+  "demos": {
+    "hint": "本機示例資料，不會離開這個頁面。",
+    "reset": "重設",
+    "writing": {
+      "label": "迷你寫作工作台",
+      "reading": "閱讀",
+      "writing": "寫作",
+      "source": "原始碼",
+      "docLabel": "文件",
+      "saved": "已儲存",
+      "dirty": "有未儲存的修改",
+      "sample": "一個想法，從這裡開始。\n好的工具應該讓思路自然地延續，即使檢視切換了。"
+    },
+    "collection": {
+      "label": "迷你收藏集",
+      "all": "全部",
+      "favorites": "已收藏",
+      "favorite": "收藏",
+      "favorited": "已收藏",
+      "prev": "上一張",
+      "next": "下一張",
+      "counter": "{n} / {total}",
+      "items": [
+        "櫻花",
+        "月亮",
+        "星芒",
+        "雲朵",
+        "愛心",
+        "花朵"
+      ],
+      "empty": "還沒有收藏"
+    },
+    "agent": {
+      "label": "迷你 Agent 工作流",
+      "ready": "就緒",
+      "gather": "收集資料",
+      "draft": "準備草稿",
+      "write": "寫入紀錄",
+      "paused": "寫入前已暫停",
+      "waiting": "等待你的確認",
+      "approve": "批准寫入",
+      "reject": "拒絕",
+      "approved": "已批准。草稿已寫入本機示例。",
+      "rejected": "已拒絕。沒有寫入任何內容。",
+      "step": "第 {n} / 3 步",
+      "run": "執行工作流"
+    }
+  },
   "about": {
     "title": "關於我",
     "subtitle": "住在上海。喜歡琢磨事情是怎麼運轉的，也想讓它們變得更好用。",
     "p1": "我是花雨琦（BerryUIKI），獨立研究者與開發者。我喜歡做工具，因為一點小改進，就能改變做一件事的心情：少幾次重複操作，更容易找到一個檔案，讓上次的想法能順著繼續——這些都值得認真做成一個產品。我也喜歡順著一個想法往下走，從介面上的一個按鈕，一直做到背後的程式碼。",
     "p2": "我會對一些不起眼的細節較真：儲存有沒有明確回饋，快速鍵會不會打斷思路，AI 給出的結果能不能找到依據。最近在琢磨兩件事：介面怎樣跟著人的注意力走，以及 Agent 的行動邊界應該畫在哪裡。",
-    "statsLabels": [
-      "公開倉庫",
-      "非 Fork 倉庫",
-      "過去一年貢獻"
-    ],
-    "statsNote": "GitHub 快照 · {date}。包含 {forks} 個 Fork，以及封存、空倉庫；倉庫數量不等於已完成產品數，貢獻數來自公開的 GitHub 活動。",
     "chips": [
       "牡羊座",
       "ENFP · 快樂小狗",
@@ -73,98 +173,115 @@
     "avatarAlt": "花雨琦的粉髮虛擬形象",
     "portraitAlt": "花雨琦的頭像"
   },
-  "heatmap": {
-    "heading": "GitHub 貢獻",
-    "summary": "過去一年 · {total} 次貢獻",
-    "source": "查看 GitHub",
-    "scrollAria": "GitHub 貢獻熱力圖，可橫向捲動",
-    "hint": "左右滑動查看全年",
-    "synced": "同步於 {date} UTC · 隨網站發布更新",
-    "less": "少",
-    "more": "多",
-    "months": [
-      "1月",
-      "2月",
-      "3月",
-      "4月",
-      "5月",
-      "6月",
-      "7月",
-      "8月",
-      "9月",
-      "10月",
-      "11月",
-      "12月"
+  "github": {
+    "title": "GitHub",
+    "subtitle": "公開倉庫、貢獻紀錄與一年的活動，隨網站發布更新。",
+    "statsLabels": [
+      "公開倉庫",
+      "非 Fork 倉庫",
+      "過去一年貢獻"
     ],
-    "weekdays": [
-      "一",
-      "三",
-      "五"
-    ],
-    "dayLabel": "{date} · {count} 次貢獻",
-    "chartDesc": "{range}。色階表示每日貢獻次數。"
+    "statsNote": "GitHub 快照 · {date}。包含 {forks} 個 Fork，以及封存、空倉庫；倉庫數量不等於已完成產品數，貢獻數來自公開的 GitHub 活動。",
+    "activeDaysLabel": "活躍天數",
+    "peakLabel": "最高一天",
+    "peakValue": "{date} · {count}",
+    "heatmap": {
+      "heading": "貢獻日曆",
+      "summary": "過去一年 · {total} 次貢獻",
+      "source": "查看 GitHub",
+      "scrollAria": "GitHub 貢獻熱力圖，可橫向捲動",
+      "hint": "左右滑動查看全年",
+      "synced": "同步於 {date} UTC · 隨網站發布更新",
+      "less": "少",
+      "more": "多",
+      "months": [
+        "1月",
+        "2月",
+        "3月",
+        "4月",
+        "5月",
+        "6月",
+        "7月",
+        "8月",
+        "9月",
+        "10月",
+        "11月",
+        "12月"
+      ],
+      "weekdays": [
+        "一",
+        "三",
+        "五"
+      ],
+      "dayLabel": "{date} · {count} 次貢獻",
+      "chartDesc": "{range}。色階表示每日貢獻次數。",
+      "keys": "使用方向鍵查看每日詳情。",
+      "monthsLabel": "月度合計",
+      "allYear": "全年",
+      "monthTotal": "{month} · {count} 次貢獻"
+    }
   },
-  "skills": {
-    "title": "用什麼來做",
-    "subtitle": "不只列工具名，也說清楚它們用在哪裡。",
+  "toolbox": {
+    "title": "工具箱",
+    "subtitle": "常用工具清單。選擇一件物品，看看我用它做什麼。",
+    "hint": "選擇物品查看實際用途。",
+    "close": "關閉物品詳情",
     "cols": [
       {
         "title": "桌面與本機檔案",
         "items": [
-          "Tauri 2 · Rust",
-          "原子寫入與本機檔案儲存",
-          "SQLite 本機索引"
+          {
+            "name": "Tauri 2 · Rust",
+            "use": "本機優先桌面工具的外殼：直接讀寫本機檔案，安裝包小，啟動穩定。"
+          },
+          {
+            "name": "SQLite 本機索引",
+            "use": "讓大量本機內容不依靠伺服器也能搜尋，篩選和歷史在離線時照常運作。"
+          }
         ]
       },
       {
         "title": "編輯與互動",
         "items": [
-          "SolidJS · Milkdown / ProseMirror",
-          "Vue 3 · 虛擬網格",
-          "閱讀、寫作與原始碼檢視"
+          {
+            "name": "SolidJS · Milkdown / ProseMirror",
+            "use": "閱讀、寫作與原始碼檢視共用同一份文件和未儲存狀態。"
+          },
+          {
+            "name": "Vue 3 · 虛擬網格",
+            "use": "流暢瀏覽成千上萬張生成圖，搭配鍵盤預覽與收藏。"
+          }
         ]
       },
       {
         "title": "Agent 與服務",
         "items": [
-          "Python · FastAPI · LangGraph",
-          "資料分層與寫入權限",
-          "工作流程編排與檢查"
+          {
+            "name": "Python · FastAPI · LangGraph",
+            "use": "讓 Agent 工作流收集資料、準備草稿，同時記錄每一步。"
+          },
+          {
+            "name": "資料分層與寫入權限",
+            "use": "把正式底稿、歷史資料和建議分層，Agent 不能悄悄改動正式紀錄。"
+          }
         ]
       },
       {
         "title": "輕量網頁工具",
         "items": [
-          "HTML · CSS · JavaScript",
-          "Canvas · 座標與標註",
-          "JSON 與 SVG 匯出"
+          {
+            "name": "HTML · CSS · JavaScript",
+            "use": "零依賴的頁面與小工具，包括這個七語網站。"
+          },
+          {
+            "name": "Canvas · JSON / SVG 匯出",
+            "use": "以座標為基礎的標註工具，輸出可移植、可檢查的檔案。"
+          }
         ]
       }
     ]
   },
-  "experience": {
-    "title": "最近在琢磨什麼",
-    "subtitle": "幾個還沒有標準答案的問題，也是上面三個方向的來源。",
-    "items": [
-      {
-        "area": "寫作",
-        "title": "介面能不能跟著注意力走？",
-        "desc": "通讀、起草和檢查語法，需要的專注不太一樣。我想讓這些切換仍然像在處理同一篇文件，而不是來回操作三套工具。"
-      },
-      {
-        "area": "創作",
-        "title": "同一組嘗試，怎樣回看？",
-        "desc": "一個提示詞可以產出很多張圖。我想讓這些相關的嘗試更容易被重新找到，方便連續查看不同版本，也能記住哪些值得接著往下做。"
-      },
-      {
-        "area": "人機協作",
-        "title": "Agent 應該在哪一步停下來？",
-        "desc": "收集資訊、輔助報價是一回事，決定什麼能成為正式價格是另一回事。我在探索怎樣把這條邊界寫清楚，也落實到工具權限裡。"
-      }
-    ]
-  },
   "principles": {
-    "kicker": "// 05 原則",
     "title": "做工具時，我在意這些",
     "subtitle": "一些小偏好，也是一件東西值得繼續打磨的理由。",
     "items": [

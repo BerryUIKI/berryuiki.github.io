@@ -1,13 +1,14 @@
 {
   "meta": {
     "title": "BerryUIKI — 글쓰기 인터페이스와 에이전트의 경계",
-    "description": "BerryUIKI의 개인 사이트. 글쓰기와 사람–AI 협업 인터페이스, 그리고 에이전트가 멈춰야 할 지점을 탐구하는 독립 연구자이자 개발자."
+    "description": "BerryUIKI의 개인 사이트. 독립 연구자이자 개발자로서 글쓰기와 창작 도구의 인터랙션 디자인, 정보 구조화, 의사결정 권한, 에이전트 행동의 경계를 연구합니다."
   },
   "nav": {
-    "directions": "연구 방향",
+    "research": "연구",
     "about": "소개",
-    "skills": "역량",
-    "experience": "탐구",
+    "github": "GitHub",
+    "toolbox": "도구함",
+    "principles": "원칙",
     "notes": "노트",
     "contact": "연락",
     "language": "언어",
@@ -17,17 +18,74 @@
     "home": "홈",
     "skip": "본문으로 건너뛰기"
   },
+  "ui": {
+    "theme": {
+      "group": "테마",
+      "toLight": "라이트 테마로 전환",
+      "toDark": "다크 테마로 전환"
+    },
+    "progress": {
+      "label": "읽기 진행률"
+    },
+    "backToTop": "맨 위로",
+    "palette": {
+      "open": "명령 팔레트 열기",
+      "title": "명령 팔레트",
+      "placeholder": "명령어 입력…",
+      "empty": "일치하는 명령이 없습니다",
+      "close": "명령 팔레트 닫기",
+      "navigate": "이동",
+      "actions": "작업",
+      "shortcut": "Ctrl / ⌘ K"
+    },
+    "clock": {
+      "label": "상하이 시간"
+    },
+    "sound": {
+      "label": "인터페이스 소리",
+      "on": "인터페이스 소리 켜기",
+      "off": "인터페이스 소리 끄기"
+    },
+    "pet": {
+      "label": "픽셀 펫",
+      "show": "픽셀 펫 보기",
+      "hide": "픽셀 펫 숨기기"
+    },
+    "copy": {
+      "label": "이메일 복사",
+      "done": "복사됨",
+      "failed": "복사 실패"
+    },
+    "terminal": {
+      "open": "터미널 열기",
+      "close": "터미널 닫기",
+      "title": "guest@berryuiki: ~",
+      "input": "터미널 명령",
+      "hint": "help를 입력해 명령 목록 보기",
+      "unknown": "명령을 찾을 수 없습니다: {cmd}. help로 목록을 확인하세요.",
+      "help": "명령: whoami, help, about, research, stack, github, contact, love, clear",
+      "whoami": "BerryUIKI — 독립 연구자이자 개발자.",
+      "about": "상하이에 거주하며 글쓰기, 창작, 사람과 AI의 협업을 위한 도구를 만듭니다.",
+      "research": "01 글쓰기 인터페이스 · 02 같은 시도 묶음으로 돌아가기 · 03 에이전트가 멈춰야 할 지점",
+      "stack": "Rust · Tauri · SQLite · SolidJS · Vue · Python · FastAPI · LangGraph · HTML · CSS · JavaScript",
+      "github": "github.com/BerryUIKI — 공개 저장소와 기여 기록은 이 페이지에 있습니다.",
+      "contact": "berrywahlberg@gmail.com · 중국 · 상하이",
+      "love": "들러 주셔서 감사합니다. 픽셀 하나 받아 가세요. ✦"
+    }
+  },
   "hero": {
     "eyebrow": "$ whoami",
-    "title1": "글쓰기 인터페이스,",
-    "title2": "에이전트의 경계.",
-    "subtitle": "BerryUIKI. 독립 연구자이자 개발자. 사람과 AI의 협업을 살피며, 주의를 따라가는 인터페이스와 에이전트가 멈춰야 할 지점을 탐구합니다.",
+    "title1": "글쓰기 인터페이스",
+    "title2": "와 에이전트의 경계",
+    "subtitle": "BerryUIKI, 독립 연구자이자 개발자.",
+    "subtitle2": "글쓰기와 창작 도구의 인터랙션 디자인에 관심을 두고, 사람과 AI의 협업에서 정보 구조화, 의사결정 권한, 에이전트 행동의 경계를 연구합니다.",
     "cta1": "연구 방향 보기 ▸",
-    "cta2": "연락하기 ▸"
+    "cta2": "연락하기 ▸",
+    "terminalLabel": "터미널 열기: $ whoami"
   },
-  "directions": {
+  "research": {
     "title": "연구 방향",
-    "subtitle": "계속 되돌아오는 세 가지 방향, 그리고 직접 만든 도구에서 얻은 실전 경험.",
+    "subtitle": "계속 되돌아오는 세 가지 질문. 각각 익명화한 실전 메모와 직접 해 볼 수 있는 작은 데모를 곁들였습니다.",
     "items": [
       {
         "n": "01",
@@ -52,17 +110,59 @@
       }
     ]
   },
+  "demos": {
+    "hint": "로컬 샘플 데이터입니다. 이 페이지 밖으로 아무것도 전송되지 않습니다.",
+    "reset": "초기화",
+    "writing": {
+      "label": "미니 글쓰기 작업 공간",
+      "reading": "읽기",
+      "writing": "쓰기",
+      "source": "소스",
+      "docLabel": "문서",
+      "saved": "저장됨",
+      "dirty": "저장되지 않은 변경 있음",
+      "sample": "하나의 생각은 여기에서 시작됩니다.\n좋은 도구는 화면이 바뀌어도 생각의 흐름을 이어 줍니다."
+    },
+    "collection": {
+      "label": "미니 컬렉션",
+      "all": "전체",
+      "favorites": "즐겨찾기",
+      "favorite": "즐겨찾기",
+      "favorited": "즐겨찾기됨",
+      "prev": "이전",
+      "next": "다음",
+      "counter": "{n} / {total}",
+      "items": [
+        "벚꽃",
+        "달",
+        "별",
+        "구름",
+        "하트",
+        "꽃"
+      ],
+      "empty": "아직 즐겨찾기가 없습니다"
+    },
+    "agent": {
+      "label": "미니 에이전트 워크플로",
+      "ready": "준비됨",
+      "gather": "자료 수집",
+      "draft": "초안 준비",
+      "write": "기록에 쓰기",
+      "paused": "쓰기 직전 일시 중지",
+      "waiting": "승인을 기다리는 중",
+      "approve": "쓰기 승인",
+      "reject": "거절",
+      "approved": "승인되었습니다. 초안이 로컬 샘플에 추가되었습니다.",
+      "rejected": "거절되었습니다. 아무것도 쓰이지 않았습니다.",
+      "step": "{n} / 3 단계",
+      "run": "워크플로 실행"
+    }
+  },
   "about": {
     "title": "소개",
     "subtitle": "상하이에 거주합니다. 일이 어떻게 돌아가는지, 어떻게 하면 더 쓰기 좋아질지 궁금해합니다.",
     "p1": "저는 BerryUIKI입니다. 독립 연구자이자 개발자입니다. 작은 개선 하나가 일 전체의 기분을 바꿀 수 있어서 도구를 만드는 것을 좋아합니다. 반복이 줄고, 파일을 더 쉽게 찾고, 지난 생각을 이어서 다시 꺼낼 수 있는 것—모두 제대로 제품으로 만들 가치가 있습니다. 인터페이스의 버튼 하나에서 그 아래 코드까지, 한 아이디어를 끝까지 따라가는 것도 좋아합니다.",
     "p2": "눈에 잘 띄지 않는 디테일에 까다롭습니다. 저장에 확실한 피드백이 있는지, 단축키가 생각의 흐름을 끊지 않는지, AI의 결과가 근거를 보여 주는지. 요즘은 두 가지를 자주 생각합니다. 인터페이스가 사람의 주의를 어떻게 따라갈 수 있는지, 그리고 에이전트가 행동할 수 있는 범위가 어디에서 끝나야 하는지.",
-    "statsLabels": [
-      "공개 저장소",
-      "포크 아닌 저장소",
-      "지난 1년 기여"
-    ],
-    "statsNote": "GitHub 스냅샷 · {date}. 포크 {forks}개와 보관·빈 저장소를 포함합니다. 저장소 수는 완성된 제품 수가 아니며, 기여는 공개 GitHub 활동 기준입니다.",
     "chips": [
       "양자리",
       "ENFP · 해피 퍼피",
@@ -73,98 +173,115 @@
     "avatarAlt": "BerryUIKI의 분홍 머리 아바타",
     "portraitAlt": "BerryUIKI의 프로필 사진"
   },
-  "heatmap": {
-    "heading": "GitHub 활동",
-    "summary": "지난 1년 · 기여 {total}회",
-    "source": "GitHub에서 보기",
-    "scrollAria": "GitHub 기여 달력, 가로로 스크롤할 수 있습니다",
-    "hint": "가로로 밀어 1년 보기",
-    "synced": "{date} UTC 동기화 · 게시 시 갱신",
-    "less": "적음",
-    "more": "많음",
-    "months": [
-      "1월",
-      "2월",
-      "3월",
-      "4월",
-      "5월",
-      "6월",
-      "7월",
-      "8월",
-      "9월",
-      "10월",
-      "11월",
-      "12월"
+  "github": {
+    "title": "GitHub",
+    "subtitle": "공개 저장소, 기여 기록, 1년간의 활동. 사이트 게시 시 갱신됩니다.",
+    "statsLabels": [
+      "공개 저장소",
+      "포크 아닌 저장소",
+      "지난 1년 기여"
     ],
-    "weekdays": [
-      "월",
-      "수",
-      "금"
-    ],
-    "dayLabel": "{date} · 기여 {count}회",
-    "chartDesc": "{range}. 색 농도는 하루 기여 횟수를 나타냅니다."
+    "statsNote": "GitHub 스냅샷 · {date}. 포크 {forks}개와 보관·빈 저장소를 포함합니다. 저장소 수는 완성된 제품 수가 아니며, 기여는 공개 GitHub 활동 기준입니다.",
+    "activeDaysLabel": "활동한 날",
+    "peakLabel": "최다 기여일",
+    "peakValue": "{date} · {count}",
+    "heatmap": {
+      "heading": "기여 달력",
+      "summary": "지난 1년 · 기여 {total}회",
+      "source": "GitHub에서 보기",
+      "scrollAria": "GitHub 기여 달력, 가로로 스크롤할 수 있습니다",
+      "hint": "가로로 밀어 1년 보기",
+      "synced": "{date} UTC 동기화 · 게시 시 갱신",
+      "less": "적음",
+      "more": "많음",
+      "months": [
+        "1월",
+        "2월",
+        "3월",
+        "4월",
+        "5월",
+        "6월",
+        "7월",
+        "8월",
+        "9월",
+        "10월",
+        "11월",
+        "12월"
+      ],
+      "weekdays": [
+        "월",
+        "수",
+        "금"
+      ],
+      "dayLabel": "{date} · 기여 {count}회",
+      "chartDesc": "{range}. 색 농도는 하루 기여 횟수를 나타냅니다.",
+      "keys": "방향키로 날짜별 정보를 확인하세요.",
+      "monthsLabel": "월별 합계",
+      "allYear": "연간",
+      "monthTotal": "{month} · 기여 {count}회"
+    }
   },
-  "skills": {
-    "title": "쓰는 기술",
-    "subtitle": "도구 이름만이 아니라 어디에 쓰는지도 적었습니다.",
+  "toolbox": {
+    "title": "도구함",
+    "subtitle": "자주 쓰는 도구 목록입니다. 항목을 선택하면 어디에 쓰는지 볼 수 있습니다.",
+    "hint": "항목을 선택해 실제 용도를 확인하세요.",
+    "close": "항목 상세 닫기",
     "cols": [
       {
         "title": "데스크톱과 로컬 파일",
         "items": [
-          "Tauri 2 · Rust",
-          "원자적 쓰기와 로컬 파일 저장",
-          "SQLite 로컬 인덱스"
+          {
+            "name": "Tauri 2 · Rust",
+            "use": "로컬 우선 데스크톱 도구의 껍데기. 파일을 직접 읽고 쓰며 설치 파일이 작고 시작이 안정적입니다."
+          },
+          {
+            "name": "SQLite 로컬 색인",
+            "use": "서버 없이도 대용량 로컬 컬렉션을 검색할 수 있어 필터와 기록이 오프라인에서도 작동합니다."
+          }
         ]
       },
       {
-        "title": "편집과 상호작용",
+        "title": "편집과 인터랙션",
         "items": [
-          "SolidJS · Milkdown / ProseMirror",
-          "Vue 3 · 가상화 그리드",
-          "읽기·쓰기·소스 보기"
+          {
+            "name": "SolidJS · Milkdown / ProseMirror",
+            "use": "읽기·쓰기·소스 보기가 하나의 문서와 저장되지 않은 상태를 공유합니다."
+          },
+          {
+            "name": "Vue 3 · 가상 그리드",
+            "use": "수천 장의 생성 이미지를 부드럽게 탐색하며 키보드 미리 보기와 즐겨찾기를 제공합니다."
+          }
         ]
       },
       {
         "title": "에이전트와 서비스",
         "items": [
-          "Python · FastAPI · LangGraph",
-          "데이터 계층과 쓰기 권한",
-          "워크플로 오케스트레이션과 검사"
+          {
+            "name": "Python · FastAPI · LangGraph",
+            "use": "자료를 모으고 초안을 준비하면서 각 단계를 기록하는 에이전트 워크플로."
+          },
+          {
+            "name": "데이터 계층과 쓰기 권한",
+            "use": "기준 데이터, 기록, 제안을 분리해 에이전트가 공식 기록을 조용히 바꾸지 못하게 합니다."
+          }
         ]
       },
       {
         "title": "작은 웹 유틸리티",
         "items": [
-          "HTML · CSS · JavaScript",
-          "Canvas · 좌표와 주석",
-          "JSON과 SVG 내보내기"
+          {
+            "name": "HTML · CSS · JavaScript",
+            "use": "의존성 없는 페이지와 도구. 이 7개 언어 사이트도 포함합니다."
+          },
+          {
+            "name": "Canvas · JSON / SVG 내보내기",
+            "use": "좌표 기반 주석 도구로, 옮길 수 있고 검사 가능한 파일을 출력합니다."
+          }
         ]
       }
     ]
   },
-  "experience": {
-    "title": "요즘 고민하는 것",
-    "subtitle": "아직 정해진 답이 없는 질문들, 그리고 위 세 방향의 출발점.",
-    "items": [
-      {
-        "area": "글쓰기",
-        "title": "인터페이스가 주의를 따라갈 수 있을까?",
-        "desc": "읽고, 초안을 쓰고, 문법을 확인하는 데 필요한 집중은 서로 다릅니다. 그 전환이 도구 세 개를 오가는 대신 한 문서를 다루는 느낌이기를 바랍니다."
-      },
-      {
-        "area": "창작",
-        "title": "같은 시도 묶음을 어떻게 다시 볼까?",
-        "desc": "하나의 프롬프트로 많은 이미지가 나옵니다. 관련된 시도로 돌아가 다른 버전을 보고, 이어 갈 가치가 있는 것을 기억하기 쉽게 하고 싶습니다."
-      },
-      {
-        "area": "AI와 협업",
-        "title": "에이전트는 어디에서 멈춰야 할까?",
-        "desc": "정보를 모아 견적을 돕는 일과 공식 가격을 정하는 일은 다릅니다. 그 경계를 분명히 하고 도구 권한으로 구현하는 방법을 탐구합니다."
-      }
-    ]
-  },
   "principles": {
-    "kicker": "// 05 원칙",
     "title": "도구를 만들 때 신경 쓰는 것",
     "subtitle": "도구를 계속 다듬는 이유가 되는 몇 가지 작은 선호.",
     "items": [

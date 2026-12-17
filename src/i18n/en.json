@@ -1,13 +1,14 @@
 {
   "meta": {
     "title": "BerryUIKI — Writing interfaces and agent boundaries",
-    "description": "Personal site of BerryUIKI, an independent researcher and developer exploring writing and human–AI collaboration interfaces, and where agents should stop."
+    "description": "Personal site of BerryUIKI, an independent researcher and developer studying interaction design for writing and creative tools, information organization, decision authority and agent boundaries."
   },
   "nav": {
-    "directions": "Directions",
+    "research": "Research",
     "about": "About",
-    "skills": "Capabilities",
-    "experience": "Questions",
+    "github": "GitHub",
+    "toolbox": "Toolbox",
+    "principles": "Principles",
     "notes": "Notes",
     "contact": "Contact",
     "language": "Language",
@@ -17,52 +18,151 @@
     "home": "Home",
     "skip": "Skip to main content"
   },
+  "ui": {
+    "theme": {
+      "group": "Theme",
+      "toLight": "Switch to light theme",
+      "toDark": "Switch to dark theme"
+    },
+    "progress": {
+      "label": "Reading progress"
+    },
+    "backToTop": "Back to top",
+    "palette": {
+      "open": "Open command palette",
+      "title": "Command palette",
+      "placeholder": "Type a command…",
+      "empty": "No matching commands",
+      "close": "Close command palette",
+      "navigate": "Navigate",
+      "actions": "Actions",
+      "shortcut": "Ctrl / ⌘ K"
+    },
+    "clock": {
+      "label": "Shanghai time"
+    },
+    "sound": {
+      "label": "Interface sounds",
+      "on": "Turn interface sounds on",
+      "off": "Turn interface sounds off"
+    },
+    "pet": {
+      "label": "Pixel pet",
+      "show": "Show pixel pet",
+      "hide": "Hide pixel pet"
+    },
+    "copy": {
+      "label": "Copy email",
+      "done": "Copied",
+      "failed": "Copy failed"
+    },
+    "terminal": {
+      "open": "Open terminal",
+      "close": "Close terminal",
+      "title": "guest@berryuiki: ~",
+      "input": "Terminal command",
+      "hint": "Type help",
+      "unknown": "command not found: {cmd}. Type help for the list.",
+      "help": "Commands: whoami, help, about, research, stack, github, contact, love, clear",
+      "whoami": "BerryUIKI — independent researcher and developer.",
+      "about": "Based in Shanghai. I make tools for writing, creative work and human–AI collaboration.",
+      "research": "01 writing interfaces · 02 returning to a set of attempts · 03 where an agent should stop",
+      "stack": "Rust · Tauri · SQLite · SolidJS · Vue · Python · FastAPI · LangGraph · HTML · CSS · JavaScript",
+      "github": "github.com/BerryUIKI — public repositories and contributions are shown on this page.",
+      "contact": "berrywahlberg@gmail.com · Shanghai, CN",
+      "love": "Thanks for stopping by. Have a pixel. ✦"
+    }
+  },
   "hero": {
     "eyebrow": "$ whoami",
     "title1": "Writing interfaces,",
     "title2": "and agent boundaries.",
-    "subtitle": "BerryUIKI. Independent researcher and developer exploring human–AI collaboration: interfaces that follow attention, and where an agent should stop.",
-    "cta1": "Research directions ▸",
-    "cta2": "Get in touch ▸"
+    "subtitle": "BerryUIKI, independent researcher and developer.",
+    "subtitle2": "I focus on interaction design for writing and creative tools, and study information organization, decision authority and agent behavior boundaries in human–AI collaboration.",
+    "cta1": "Explore research ▸",
+    "cta2": "Get in touch ▸",
+    "terminalLabel": "Open terminal: $ whoami"
   },
-  "directions": {
+  "research": {
     "title": "Research directions",
-    "subtitle": "Three directions I keep returning to, and the practical lessons from tools I have built along the way.",
+    "subtitle": "Three questions I keep returning to, each with a desensitized field note and a small demo you can try.",
     "items": [
       {
         "n": "01",
         "title": "Can an interface follow your attention?",
         "desc": "Reading through, drafting, and checking syntax each ask for a different kind of focus. I want those shifts to feel like working on one document, not operating three separate tools.",
-        "notesLabel": "Field notes",
+        "notesLabel": "Field note",
         "notes": "I built a local-first desktop writing tool where reading, writing, and source views shared one document and one unsaved state; saving wrote to a temporary file before replacing the original. The lesson: getting back to your sentence after switching views matters more than another mode button."
       },
       {
         "n": "02",
         "title": "How do you return to a set of attempts?",
         "desc": "One prompt produces a set of attempts, not a single image. I want related variations to be easy to find again, compare, and keep track of.",
-        "notesLabel": "Field notes",
+        "notesLabel": "Field note",
         "notes": "I built a local workspace for reviewing AI-generated images: filter by prompt content, browse in a grid or table, use Quick Look with arrow-key navigation, and record choices with favorites and ratings. The lesson: finding one image is the starting point; getting back to the set of attempts is the hard part. Filtering narrows a collection — it is not automatic grouping."
       },
       {
         "n": "03",
         "title": "Where should an agent stop?",
         "desc": "Gathering information and helping with a quote is one job; deciding what counts as an official price is another. I want that boundary written down and enforced in data permissions.",
-        "notesLabel": "Field notes",
+        "notesLabel": "Field note",
         "notes": "I built an agent workspace for costing and quotations that separated official baselines, historical references, and market information into three layers with distinct write permissions. The agent can gather and check; it cannot silently rewrite an official price. The lesson: traceable results and a clear human decision point are worth more than full automation."
       }
     ]
+  },
+  "demos": {
+    "hint": "Local sample data. Nothing leaves this page.",
+    "reset": "Reset",
+    "writing": {
+      "label": "Mini writing workspace",
+      "reading": "Reading",
+      "writing": "Writing",
+      "source": "Source",
+      "docLabel": "Document",
+      "saved": "Saved",
+      "dirty": "Unsaved changes",
+      "sample": "An idea starts here.\nA good tool lets the thought continue, even when the view changes."
+    },
+    "collection": {
+      "label": "Mini collection",
+      "all": "All",
+      "favorites": "Favorites",
+      "favorite": "Favorite",
+      "favorited": "Favorited",
+      "prev": "Previous",
+      "next": "Next",
+      "counter": "{n} / {total}",
+      "items": [
+        "Cherry blossom",
+        "Moon",
+        "Spark",
+        "Cloud",
+        "Heart",
+        "Flower"
+      ],
+      "empty": "No favorites yet"
+    },
+    "agent": {
+      "label": "Mini agent workflow",
+      "ready": "Ready",
+      "gather": "Gather sources",
+      "draft": "Prepare draft",
+      "write": "Write to records",
+      "paused": "Paused before writing",
+      "waiting": "Waiting for your approval",
+      "approve": "Approve writing",
+      "reject": "Reject",
+      "approved": "Approved. The draft was added to the local sample.",
+      "rejected": "Rejected. Nothing was written.",
+      "step": "Step {n} of 3",
+      "run": "Run workflow"
+    }
   },
   "about": {
     "title": "About",
     "subtitle": "Based in Shanghai. Curious about how things work, and how they could work better.",
     "p1": "I'm BerryUIKI, an independent researcher and developer. I like making tools because a small improvement can change the feel of an entire task: fewer repeated steps, a file that is easy to find, an idea you can pick up again. I also like following an idea all the way down, from a button on the interface to the code underneath.",
     "p2": "I get particular about quiet details: whether a save feels certain, whether a shortcut keeps your train of thought, and whether an AI result shows where it came from. Lately I keep coming back to two questions: how an interface can follow a person's attention, and where an agent's room to act should end.",
-    "statsLabels": [
-      "Public repositories",
-      "Non-fork repositories",
-      "Contributions in the last year"
-    ],
-    "statsNote": "GitHub snapshot · {date}. Includes {forks} forks, plus archived and empty repositories. Repository counts are not shipped-product counts; contributions are public GitHub activity.",
     "chips": [
       "Aries",
       "ENFP · Happy Pup",
@@ -73,108 +173,125 @@
     "avatarAlt": "BerryUIKI’s pink-haired avatar",
     "portraitAlt": "Portrait of BerryUIKI"
   },
-  "heatmap": {
-    "heading": "Building on GitHub",
-    "summary": "{total} contributions in the last year",
-    "source": "View on GitHub",
-    "scrollAria": "GitHub contribution calendar, scroll horizontally",
-    "hint": "Scroll to explore the year",
-    "synced": "Synced {date} UTC · Refreshed on publication",
-    "less": "Less",
-    "more": "More",
-    "months": [
-      "Jan",
-      "Feb",
-      "Mar",
-      "Apr",
-      "May",
-      "Jun",
-      "Jul",
-      "Aug",
-      "Sep",
-      "Oct",
-      "Nov",
-      "Dec"
+  "github": {
+    "title": "GitHub",
+    "subtitle": "Public repositories, contributions and a year of activity — refreshed when the site is published.",
+    "statsLabels": [
+      "Public repositories",
+      "Non-fork repositories",
+      "Contributions in the last year"
     ],
-    "weekdays": [
-      "Mon",
-      "Wed",
-      "Fri"
-    ],
-    "dayLabel": "{date} · {count} contributions",
-    "chartDesc": "{range}. Color levels represent daily contributions."
+    "statsNote": "GitHub snapshot · {date}. Includes {forks} forks, plus archived and empty repositories. Repository counts are not shipped-product counts; contributions are public GitHub activity.",
+    "activeDaysLabel": "Active days",
+    "peakLabel": "Peak day",
+    "peakValue": "{date} · {count}",
+    "heatmap": {
+      "heading": "Contribution calendar",
+      "summary": "{total} contributions in the last year",
+      "source": "View on GitHub",
+      "scrollAria": "GitHub contribution calendar, scroll horizontally",
+      "hint": "Scroll to explore the year",
+      "synced": "Synced {date} UTC · Refreshed on publication",
+      "less": "Less",
+      "more": "More",
+      "months": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+      ],
+      "weekdays": [
+        "Mon",
+        "Wed",
+        "Fri"
+      ],
+      "dayLabel": "{date} · {count} contributions",
+      "chartDesc": "{range}. Color levels represent daily contributions.",
+      "keys": "Use the arrow keys to inspect days.",
+      "monthsLabel": "Monthly totals",
+      "allYear": "All year",
+      "monthTotal": "{month} · {total} contributions"
+    }
   },
-  "skills": {
-    "title": "Capabilities",
-    "subtitle": "The tools I reach for, and what I use them for.",
+  "toolbox": {
+    "title": "Toolbox",
+    "subtitle": "An inventory of the tools I reach for. Select an item to see where I use it.",
+    "hint": "Select an item to view a practical use.",
+    "close": "Close item details",
     "cols": [
       {
         "title": "Desktop & local files",
         "items": [
-          "Tauri 2 · Rust",
-          "Atomic writes and local file storage",
-          "SQLite local indexes"
+          {
+            "name": "Tauri 2 · Rust",
+            "use": "Shell for local-first desktop tools: direct file access, small installers and predictable startup."
+          },
+          {
+            "name": "SQLite local indexes",
+            "use": "Keeps large local collections searchable without a server, so filters and history work offline."
+          }
         ]
       },
       {
         "title": "Editing & interaction",
         "items": [
-          "SolidJS · Milkdown / ProseMirror",
-          "Vue 3 · virtualized grids",
-          "Reading, writing, and source views"
+          {
+            "name": "SolidJS · Milkdown / ProseMirror",
+            "use": "Reading, writing and source views that share one document and one unsaved state."
+          },
+          {
+            "name": "Vue 3 · virtualized grids",
+            "use": "Browsing thousands of generated images smoothly, with keyboard preview and favorites."
+          }
         ]
       },
       {
         "title": "Agents & services",
         "items": [
-          "Python · FastAPI · LangGraph",
-          "Data layers and write permissions",
-          "Workflow orchestration and checks"
+          {
+            "name": "Python · FastAPI · LangGraph",
+            "use": "Agent workflows that gather sources and prepare drafts while recording each step."
+          },
+          {
+            "name": "Data layers & write permissions",
+            "use": "Separates baselines, history and suggestions so an agent cannot silently change official records."
+          }
         ]
       },
       {
         "title": "Small web utilities",
         "items": [
-          "HTML · CSS · JavaScript",
-          "Canvas · coordinates and annotations",
-          "JSON and SVG exports"
+          {
+            "name": "HTML · CSS · JavaScript",
+            "use": "Dependency-free pages and tools, including this seven-language site."
+          },
+          {
+            "name": "Canvas · JSON / SVG exports",
+            "use": "Coordinate-based annotation tools with portable, inspectable output files."
+          }
         ]
       }
     ]
   },
-  "experience": {
-    "title": "What I'm exploring",
-    "subtitle": "A few questions without settled answers — and the source of the directions above.",
-    "items": [
-      {
-        "area": "Writing",
-        "title": "Can the interface follow your attention?",
-        "desc": "Reading, drafting, and checking syntax need different kinds of focus. I'm interested in making those transitions feel like working on one document, not operating three separate tools."
-      },
-      {
-        "area": "Creating",
-        "title": "How do you revisit a set of attempts?",
-        "desc": "One prompt can produce many images. I want to make it easier to return to related attempts, look through the different versions, and keep track of the ones worth continuing."
-      },
-      {
-        "area": "Working with AI",
-        "title": "Where should an agent stop?",
-        "desc": "Gathering information and helping prepare a quote is one thing; deciding what counts as an official price is another. I'm exploring how to make that boundary explicit, and enforce it in tool permissions."
-      }
-    ]
-  },
   "principles": {
-    "kicker": "// 05 Principles",
-    "title": "The details I care about",
+    "title": "Principles",
     "subtitle": "A few preferences that shape the tools I want to make.",
     "items": [
       {
         "title": "Your work should stay yours.",
-        "desc": "I like ordinary files, understandable exports, and ways to move on without starting over. A tool should be useful enough that you choose to stay."
+        "desc": "Ordinary files, understandable exports, and ways to move on without starting over. A tool should be useful enough that you choose to stay."
       },
       {
         "title": "Small interactions deserve care.",
-        "desc": "Saving, switching views, finding something again — these happen all day. I want the interface to make their state clear without repeatedly asking for your attention."
+        "desc": "Saving, switching views, finding something again — these happen all day. Their state should be clear without demanding attention."
       },
       {
         "title": "Keep the depth. Clear the path.",

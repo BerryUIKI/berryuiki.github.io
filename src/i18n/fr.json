@@ -1,13 +1,14 @@
 {
   "meta": {
     "title": "BerryUIKI — Interfaces d'écriture et frontières des agents",
-    "description": "Site personnel de BerryUIKI, chercheur et développeur indépendant : interfaces d'écriture et de collaboration humain–IA, et la question de savoir où un agent doit s'arrêter."
+    "description": "Site personnel de BerryUIKI, chercheur et développeur indépendant : design d'interaction pour les outils d'écriture et de création, organisation de l'information, droits de décision et frontières des agents."
   },
   "nav": {
-    "directions": "Directions",
+    "research": "Recherche",
     "about": "À propos",
-    "skills": "Compétences",
-    "experience": "Questions",
+    "github": "GitHub",
+    "toolbox": "Boîte à outils",
+    "principles": "Principes",
     "notes": "Notes",
     "contact": "Contact",
     "language": "Langue",
@@ -17,17 +18,74 @@
     "home": "Accueil",
     "skip": "Aller au contenu principal"
   },
+  "ui": {
+    "theme": {
+      "group": "Thème",
+      "toLight": "Passer au thème clair",
+      "toDark": "Passer au thème sombre"
+    },
+    "progress": {
+      "label": "Progression de lecture"
+    },
+    "backToTop": "Retour en haut",
+    "palette": {
+      "open": "Ouvrir la palette de commandes",
+      "title": "Palette de commandes",
+      "placeholder": "Tapez une commande…",
+      "empty": "Aucune commande correspondante",
+      "close": "Fermer la palette de commandes",
+      "navigate": "Naviguer",
+      "actions": "Actions",
+      "shortcut": "Ctrl / ⌘ K"
+    },
+    "clock": {
+      "label": "Heure de Shanghai"
+    },
+    "sound": {
+      "label": "Sons de l'interface",
+      "on": "Activer les sons de l'interface",
+      "off": "Couper les sons de l'interface"
+    },
+    "pet": {
+      "label": "Pixel compagnon",
+      "show": "Afficher le pixel compagnon",
+      "hide": "Masquer le pixel compagnon"
+    },
+    "copy": {
+      "label": "Copier l'e-mail",
+      "done": "Copié",
+      "failed": "Échec de la copie"
+    },
+    "terminal": {
+      "open": "Ouvrir le terminal",
+      "close": "Fermer le terminal",
+      "title": "guest@berryuiki: ~",
+      "input": "Commande du terminal",
+      "hint": "Tapez help pour la liste",
+      "unknown": "commande introuvable : {cmd}. Tapez help pour la liste.",
+      "help": "Commandes : whoami, help, about, research, stack, github, contact, love, clear",
+      "whoami": "BerryUIKI — chercheur et développeur indépendant.",
+      "about": "Basé à Shanghai. Je fabrique des outils pour l'écriture, la création et la collaboration humain–IA.",
+      "research": "01 interfaces d'écriture · 02 revenir à une série d'essais · 03 où un agent devrait s'arrêter",
+      "stack": "Rust · Tauri · SQLite · SolidJS · Vue · Python · FastAPI · LangGraph · HTML · CSS · JavaScript",
+      "github": "github.com/BerryUIKI — les dépôts publics et les contributions sont présentés sur cette page.",
+      "contact": "berrywahlberg@gmail.com · Shanghai, CN",
+      "love": "Merci de votre visite. Un pixel pour la route. ✦"
+    }
+  },
   "hero": {
     "eyebrow": "$ whoami",
-    "title1": "Interfaces d'écriture,",
-    "title2": "et frontières des agents.",
-    "subtitle": "BerryUIKI. Chercheur et développeur indépendant, j'explore la collaboration humain–IA : des interfaces qui suivent l'attention, et le moment où un agent devrait s'arrêter.",
-    "cta1": "Voir les axes de recherche ▸",
-    "cta2": "Me contacter ▸"
+    "title1": "Interfaces d'écriture",
+    "title2": "et frontières des agents",
+    "subtitle": "BerryUIKI, chercheur et développeur indépendant.",
+    "subtitle2": "Je m'intéresse au design d'interaction pour les outils d'écriture et de création, et j'étudie l'organisation de l'information, les droits de décision et les limites d'action des agents dans la collaboration humain–IA.",
+    "cta1": "Explorer la recherche ▸",
+    "cta2": "Me contacter ▸",
+    "terminalLabel": "Ouvrir le terminal : $ whoami"
   },
-  "directions": {
+  "research": {
     "title": "Axes de recherche",
-    "subtitle": "Trois axes vers lesquels je reviens sans cesse, et les leçons pratiques tirées d'outils que j'ai construits.",
+    "subtitle": "Trois questions vers lesquelles je reviens sans cesse, chacune accompagnée d'une note de terrain anonymisée et d'une petite démo à essayer.",
     "items": [
       {
         "n": "01",
@@ -52,17 +110,59 @@
       }
     ]
   },
+  "demos": {
+    "hint": "Données d'exemple locales. Rien ne quitte cette page.",
+    "reset": "Réinitialiser",
+    "writing": {
+      "label": "Mini espace d'écriture",
+      "reading": "Lecture",
+      "writing": "Écriture",
+      "source": "Source",
+      "docLabel": "Document",
+      "saved": "Enregistré",
+      "dirty": "Modifications non enregistrées",
+      "sample": "Une idée commence ici.\nUn bon outil laisse la pensée se poursuivre, même quand la vue change."
+    },
+    "collection": {
+      "label": "Mini collection",
+      "all": "Tout",
+      "favorites": "Favoris",
+      "favorite": "Favori",
+      "favorited": "Ajouté aux favoris",
+      "prev": "Précédent",
+      "next": "Suivant",
+      "counter": "{n} / {total}",
+      "items": [
+        "Cerisier",
+        "Lune",
+        "Étincelle",
+        "Nuage",
+        "Cœur",
+        "Fleur"
+      ],
+      "empty": "Aucun favori pour l'instant"
+    },
+    "agent": {
+      "label": "Mini workflow d'agent",
+      "ready": "Prêt",
+      "gather": "Rassembler les sources",
+      "draft": "Préparer un brouillon",
+      "write": "Écrire dans les registres",
+      "paused": "En pause avant l'écriture",
+      "waiting": "En attente de votre accord",
+      "approve": "Approuver l'écriture",
+      "reject": "Refuser",
+      "approved": "Approuvé. Le brouillon a été ajouté à l'exemple local.",
+      "rejected": "Refusé. Rien n'a été écrit.",
+      "step": "Étape {n} sur 3",
+      "run": "Lancer le workflow"
+    }
+  },
   "about": {
     "title": "À propos",
     "subtitle": "Basé à Shanghai. Curieux de comprendre comment les choses fonctionnent — et comment elles pourraient mieux fonctionner.",
     "p1": "Je suis BerryUIKI, chercheur et développeur indépendant. J'aime fabriquer des outils parce qu'une petite amélioration peut changer le ressenti de toute une tâche : moins de répétitions, un fichier facile à retrouver, une idée qu'on peut reprendre. J'aime aussi suivre une idée jusqu'au bout, d'un bouton de l'interface au code qui se trouve dessous.",
     "p2": "Je suis attentif aux détails discrets : un enregistrement donne-t-il une sensation sûre, un raccourci préserve-t-il le fil de la pensée, un résultat d'IA montre-t-il d'où il vient ? Ces temps-ci, je reviens sans cesse à deux questions : comment une interface peut suivre l'attention d'une personne, et où doit s'arrêter la marge d'action d'un agent.",
-    "statsLabels": [
-      "Dépôts publics",
-      "Dépôts non fork",
-      "Contributions sur un an"
-    ],
-    "statsNote": "Instantané GitHub · {date}. Comprend {forks} forks, ainsi que des dépôts archivés et vides. Le nombre de dépôts n'est pas un nombre de produits livrés ; les contributions sont l'activité publique sur GitHub.",
     "chips": [
       "Bélier",
       "ENFP · Happy Pup",
@@ -73,98 +173,115 @@
     "avatarAlt": "Avatar de BerryUIKI aux cheveux roses",
     "portraitAlt": "Portrait de BerryUIKI"
   },
-  "heatmap": {
-    "heading": "Activité sur GitHub",
-    "summary": "Cette année · {total} contributions",
-    "source": "Voir sur GitHub",
-    "scrollAria": "Calendrier des contributions GitHub, défilement horizontal",
-    "hint": "Faites défiler pour voir l'année",
-    "synced": "Synchronisé le {date} UTC · Mis à jour à la publication",
-    "less": "Moins",
-    "more": "Plus",
-    "months": [
-      "janv.",
-      "févr.",
-      "mars",
-      "avr.",
-      "mai",
-      "juin",
-      "juil.",
-      "août",
-      "sept.",
-      "oct.",
-      "nov.",
-      "déc."
+  "github": {
+    "title": "GitHub",
+    "subtitle": "Dépôts publics, contributions et une année d'activité — mis à jour lors de la publication du site.",
+    "statsLabels": [
+      "Dépôts publics",
+      "Dépôts non fork",
+      "Contributions sur un an"
     ],
-    "weekdays": [
-      "lun",
-      "mer",
-      "ven"
-    ],
-    "dayLabel": "{date} · {count} contributions",
-    "chartDesc": "{range}. Les niveaux de couleur représentent les contributions quotidiennes."
+    "statsNote": "Instantané GitHub · {date}. Comprend {forks} forks, ainsi que des dépôts archivés et vides. Le nombre de dépôts n'est pas un nombre de produits livrés ; les contributions sont l'activité publique sur GitHub.",
+    "activeDaysLabel": "Jours actifs",
+    "peakLabel": "Jour le plus actif",
+    "peakValue": "{date} · {count}",
+    "heatmap": {
+      "heading": "Calendrier des contributions",
+      "summary": "Cette année · {total} contributions",
+      "source": "Voir sur GitHub",
+      "scrollAria": "Calendrier des contributions GitHub, défilement horizontal",
+      "hint": "Faites défiler pour voir l'année",
+      "synced": "Synchronisé le {date} UTC · Mis à jour à la publication",
+      "less": "Moins",
+      "more": "Plus",
+      "months": [
+        "janv.",
+        "févr.",
+        "mars",
+        "avr.",
+        "mai",
+        "juin",
+        "juil.",
+        "août",
+        "sept.",
+        "oct.",
+        "nov.",
+        "déc."
+      ],
+      "weekdays": [
+        "lun",
+        "mer",
+        "ven"
+      ],
+      "dayLabel": "{date} · {count} contributions",
+      "chartDesc": "{range}. Les niveaux de couleur représentent les contributions quotidiennes.",
+      "keys": "Utilisez les flèches pour inspecter les jours.",
+      "monthsLabel": "Totaux mensuels",
+      "allYear": "Toute l'année",
+      "monthTotal": "{month} · {count} contributions"
+    }
   },
-  "skills": {
-    "title": "Compétences",
-    "subtitle": "Les outils que j'utilise, et ce à quoi ils me servent.",
+  "toolbox": {
+    "title": "Boîte à outils",
+    "subtitle": "Un inventaire des outils que j'utilise. Sélectionnez un élément pour voir à quoi il me sert.",
+    "hint": "Sélectionnez un élément pour voir un usage concret.",
+    "close": "Fermer le détail de l'élément",
     "cols": [
       {
         "title": "Bureau et fichiers locaux",
         "items": [
-          "Tauri 2 · Rust",
-          "Écritures atomiques et stockage local",
-          "Index locaux SQLite"
+          {
+            "name": "Tauri 2 · Rust",
+            "use": "Coque d'outils de bureau local-first : accès direct aux fichiers, installeurs légers et démarrage prévisible."
+          },
+          {
+            "name": "Index locaux SQLite",
+            "use": "Garde de grandes collections locales interrogeables sans serveur, pour que filtres et historique fonctionnent hors ligne."
+          }
         ]
       },
       {
         "title": "Édition et interaction",
         "items": [
-          "SolidJS · Milkdown / ProseMirror",
-          "Vue 3 · grilles virtualisées",
-          "Vues lecture, écriture et source"
+          {
+            "name": "SolidJS · Milkdown / ProseMirror",
+            "use": "Vues lecture, écriture et source qui partagent un même document et un même état non enregistré."
+          },
+          {
+            "name": "Vue 3 · grilles virtualisées",
+            "use": "Parcourir fluidement des milliers d'images générées, avec aperçu au clavier et favoris."
+          }
         ]
       },
       {
         "title": "Agents et services",
         "items": [
-          "Python · FastAPI · LangGraph",
-          "Couches de données et droits d'écriture",
-          "Orchestration de flux et vérifications"
+          {
+            "name": "Python · FastAPI · LangGraph",
+            "use": "Des workflows d'agent qui rassemblent les sources et préparent des brouillons en consignant chaque étape."
+          },
+          {
+            "name": "Couches de données et droits d'écriture",
+            "use": "Sépare références, historique et suggestions pour qu'un agent ne puisse pas modifier en silence les données officielles."
+          }
         ]
       },
       {
-        "title": "Petits outils web",
+        "title": "Petits utilitaires web",
         "items": [
-          "HTML · CSS · JavaScript",
-          "Canvas · coordonnées et annotations",
-          "Exports JSON et SVG"
+          {
+            "name": "HTML · CSS · JavaScript",
+            "use": "Des pages et outils sans dépendance, y compris ce site en sept langues."
+          },
+          {
+            "name": "Canvas · export JSON / SVG",
+            "use": "Outils d'annotation fondés sur des coordonnées, avec des fichiers de sortie portables et vérifiables."
+          }
         ]
-      }
-    ]
-  },
-  "experience": {
-    "title": "Ce que j'explore",
-    "subtitle": "Quelques questions sans réponse toute faite — et l'origine des axes ci-dessus.",
-    "items": [
-      {
-        "area": "Écriture",
-        "title": "L'interface peut-elle suivre l'attention ?",
-        "desc": "Lire, rédiger et vérifier la syntaxe demandent des concentrations différentes. J'aimerais que ces transitions ressemblent à un seul document plutôt qu'à trois outils séparés."
-      },
-      {
-        "area": "Création",
-        "title": "Comment revenir à une série d'essais ?",
-        "desc": "Un prompt peut produire beaucoup d'images. J'aimerais faciliter le retour aux essais liés, la comparaison des versions et le suivi de celles qui valent d'être continuées."
-      },
-      {
-        "area": "Travailler avec l'IA",
-        "title": "Où un agent devrait-il s'arrêter ?",
-        "desc": "Rassembler des informations et aider à préparer un devis, c'est une chose ; décider ce qui compte comme prix officiel en est une autre. J'explore comment rendre cette frontière explicite et l'appliquer dans les permissions des outils."
       }
     ]
   },
   "principles": {
-    "kicker": "// 05 Principes",
     "title": "Ce qui compte pour moi quand je fabrique un outil",
     "subtitle": "Quelques préférences qui façonnent les outils que je veux créer.",
     "items": [

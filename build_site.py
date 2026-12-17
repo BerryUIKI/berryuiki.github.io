@@ -4,7 +4,7 @@ BerryUIKI — 个人网站静态生成器（纯 Python 标准库，无依赖）
 
 - 7 语 i18n：locales.json + 每语言一个键值文件（src/i18n/<code>.json）
 - 每种语言独立 URL / 独立页面与 hreflang；根路径按浏览器语言检测跳转
-- 暗色 IDE + 像素字体；个人介绍站，面向同行与开源社区
+- Pixel Lab 视觉：暗色默认 + 可切换浅色主题、像素点缀、微型研究演示
 - 博客：Markdown 预渲染为 HTML（src/content/posts/*.md 可留空）
 
 用法: python build_site.py  （输出到 dist/）
@@ -46,11 +46,32 @@ T = {code: json.loads((I18N_SRC / f"{code}.json").read_text(encoding="utf-8")) f
 GITHUB_SNAPSHOT = json.loads((SRC / "content" / "github-public.json").read_text(encoding="utf-8"))
 CONTRIBUTIONS = load_snapshot()
 
-ANCHORS = ["directions", "about", "skills", "experience", "notes", "contact"]
+# Section order: Hero, Research, About, GitHub, Toolbox, Principles, Notes, Contact.
+# Notes is hidden (and removed from navigation) until posts exist.
+ANCHORS = ["research", "about", "github", "toolbox", "principles", "notes", "contact"]
+SECTION_INDEX = {"research": 1, "about": 2, "github": 3, "toolbox": 4, "principles": 5, "notes": 6, "contact": 7}
 
 # Brand guide chart standard: heatmap on a 24px pitch, square corners.
 HEAT_X0, HEAT_Y0 = 36, 30
 HEAT_PITCH, HEAT_CELL = 24, 18
+
+# Original pixel-art glyphs for the collection demo (8x8 grids).
+PIXEL_COLORS = {"P": "#FF5FA2", "p": "#FF9BC6", "C": "#49E0C2", "W": "#CDD6E8", "D": "#6E7A93"}
+COLLECTION_ICONS = [
+    ["..P..P..", "..PPPP..", ".PPYpPP.", "PPPYYPPP", ".PPYpPP.", "..PPPP..", "..P..P..", "........"],
+    ["..CCCC..", ".CCC....", "CCC.....", "CCC.....", "CCC.....", "CCC.....", ".CCC....", "..CCCC.."],
+    ["....C...", "....C...", "...CCC..", "CCCCCCCC", "...CCC..", "....C...", "....C...", "........"],
+    ["........", "..WWWW..", ".WWWWWW.", "WWWWWWWW", "WWWWWWWW", ".WWWWWW.", "........", "........"],
+    ["........", ".PP..PP.", "PPPPPPPP", "PPPPPPPP", ".PPPPPP.", "..PPPP..", "...PP...", "........"],
+    ["..P.P...", ".PPPPP..", "..P.P...", "...C....", "...C....", "..CC....", "...C....", "........"],
+]
+SLOT_ICONS = {
+    "desktop": ["..CCC...", ".C...C..", "C.CCC.C.", "C.CCC.C.", "C.....C.", ".C...C..", "..CCC...", "........"],
+    "editing": ["....P...", "...P....", "..P.....", ".PPPPPP.", "....P...", "...P....", "..P....P", "........"],
+    "agents": ["..CCCC..", ".C....C.", "C..PP..C", "C.P..P.C", "C.P..P.C", "C..PP..C", ".C....C.", "..CCCC.."],
+    "web": ["CCCCCCCC", "C......C", "C.CCCC.C", "C.C..C.C", "C.CCCC.C", "C......C", "CCCCCCCC", "........"],
+}
+PIXEL_COLORS["Y"] = "#FFE3EC"
 
 
 def esc(s: str) -> str:
@@ -66,12 +87,48 @@ def locale_path(code: str, suffix: str = "/") -> str:
 
 
 def kicker(index: int, key: str, t: dict) -> str:
-    """Section label like // 01 Directions, in the page's own language."""
+    """Section label like // 01 Research, in the page's own language."""
     return f"// {index:02d} {t['nav'][key]}"
 
 
 def switch_paths(suffix: str = "/") -> dict:
     return {code: locale_path(code, suffix) for code in LOCALE_CODES}
+
+
+def active_anchors(posts: list, locale: str) -> list:
+    """Section navigation for a home page; Notes appears only when that locale has posts."""
+    has_notes = any(p["lang"] == locale for p in posts)
+    return [a for a in ANCHORS if a != "notes" or has_notes]
+
+
+def cta_label(text: str) -> str:
+    """Render a CTA string ending in NBSP + arrow as a text span and an animated arrow."""
+    label = text.replace(" ▸", "").replace("▸", "").strip()
+    return f'<span class="btn__text">{esc(label)}</span><span class="arrow" aria-hidden="true">▸</span>'
+
+
+def pixel_icon(rows, label="") -> str:
+    rects = []
+    for y, row in enumerate(rows):
+        for x, ch in enumerate(row):
+            if ch in PIXEL_COLORS:
+                rects.append(f'<rect x="{x}" y="{y}" width="1" height="1" fill="{PIXEL_COLORS[ch]}"/>')
+    return f'<svg class="pixel-icon" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true" focusable="false">{"".join(rects)}</svg>'
+
+
+def pixel_pet() -> str:
+    return pixel_icon([
+        "..W...W.", ".WWWWWWW", ".WPWWPW.", ".WWWWWWW", "..WWWWW.", "..WWWWW.", "..W...W.", "........",
+    ])
+
+
+def slot_icon(name: str) -> str:
+    rows = SLOT_ICONS[name]
+    if name == "desktop":
+        rows = [r.replace("C", "W") for r in rows]
+    elif name == "agents":
+        rows = [r.replace("C", "W") for r in rows]
+    return pixel_icon(rows)
 
 
 # ============================================================
@@ -98,21 +155,23 @@ def lang_switch(locale: str, locale_paths: dict) -> str:
     )
 
 
-def render_nav(locale: str, locale_paths=None) -> str:
+def render_nav(locale: str, locale_paths=None, anchors=None) -> str:
     t = T[locale]
     path = LOCALE_BY_CODE[locale]["path"]
-    locale_paths = locale_paths or switch_paths("/")
+    locale_paths = {**switch_paths("/"), **(locale_paths or {})}
+    anchors = anchors or ANCHORS
     section_links = "".join(
-        f'<li><a href="{BASE}/{path}/#{a}">{esc(t["nav"][a])}</a></li>' for a in ANCHORS
+        f'<li><a href="{BASE}/{path}/#{a}">{esc(t["nav"][a])}</a></li>' for a in anchors
     )
     mobile_links = "".join(
-        f'<a href="{BASE}/{path}/#{a}">{esc(t["nav"][a])}</a>' for a in ANCHORS
+        f'<a href="{BASE}/{path}/#{a}">{esc(t["nav"][a])}</a>' for a in anchors
     )
     return f"""
 <nav class="global-nav" aria-label="{esc_attr(t["nav"]["primary"])}">
-  <a class="global-nav__logo" href="{BASE}/{path}/" aria-label="BerryUIKI — {esc_attr(t["nav"]["home"])}">BerryUIKI</a>
+  <a class="global-nav__logo" href="{BASE}/{path}/" aria-label="BerryUIKI — {esc_attr(t["nav"]["home"])}">BerryUIKI<span class="logo-heart" aria-hidden="true"></span></a>
   <ul class="global-nav__links">{section_links}</ul>
   <div class="global-nav__actions">
+    <button class="nav-icon" type="button" data-open-palette aria-label="{esc_attr(t["ui"]["palette"]["open"])}" title="{esc_attr(t["ui"]["palette"]["shortcut"])}">⌘</button>
     {lang_switch(locale, locale_paths)}
     <button class="nav-menu-toggle" id="nav-menu-toggle" type="button" aria-label="{esc_attr(t["nav"]["openMenu"])}" data-open-label="{esc_attr(t["nav"]["openMenu"])}" data-close-label="{esc_attr(t["nav"]["closeMenu"])}" aria-controls="mobile-nav" aria-expanded="false">
       <span></span><span></span>
@@ -131,90 +190,135 @@ def render_hero(locale: str) -> str:
   <div class="container">
     <div class="hero__main">
       <div class="hero__copy">
-        <p class="hero__eyebrow">{esc(hero["eyebrow"])}<span class="cursor" aria-hidden="true"></span></p>
-        <h1 class="hero__title"><span>{esc(hero["title1"])}</span><br><span class="hero__title-line">{esc(hero["title2"])}</span></h1>
+        <p class="hero__eyebrow">
+          <button class="hero__prompt" type="button" data-open-terminal aria-label="{esc_attr(hero["terminalLabel"])}" title="{esc_attr(t["ui"]["terminal"]["open"])}">
+            <span class="hero__prompt-text">{esc(hero["eyebrow"])}</span><span class="cursor" aria-hidden="true"></span>
+          </button>
+        </p>
+        <h1 class="hero__title" tabindex="-1"><span class="hero__title-a">{esc(hero["title1"])}</span> <span class="hero__title-b">{esc(hero["title2"])}</span></h1>
         <p class="hero__subtitle">{esc(hero["subtitle"])}</p>
+        <p class="hero__subtitle2">{esc(hero["subtitle2"])}</p>
         <div class="hero__ctas">
-          <a class="btn btn-primary" href="{BASE}/{path}/#directions">{esc(hero["cta1"])}</a>
-          <a class="btn btn-secondary" href="{BASE}/{path}/#contact">{esc(hero["cta2"])}</a>
+          <a class="btn btn-primary" href="{BASE}/{path}/#research">{cta_label(hero["cta1"])}</a>
+          <a class="btn btn-secondary" href="{BASE}/{path}/#contact">{cta_label(hero["cta2"])}</a>
         </div>
+        <p class="hero__meta">
+          <span class="clock" data-clock><span class="clock__label">{esc(t["ui"]["clock"]["label"])}</span> <time data-clock-time>--:--</time></span>
+          <span class="hero__meta-sep" aria-hidden="true">·</span>
+          <span>{esc(t["contact"]["location"])}</span>
+        </p>
       </div>
-      <figure class="hero__portrait">
-        <img src="{BASE}/assets/avatar.webp" alt="{esc_attr(T[locale]["about"]["portraitAlt"])}" width="720" height="720" decoding="async" />
+      <figure class="hero__portrait" data-tilt>
+        <span class="frame-corner frame-corner--tl" aria-hidden="true"></span>
+        <span class="frame-corner frame-corner--tr" aria-hidden="true"></span>
+        <span class="frame-corner frame-corner--bl" aria-hidden="true"></span>
+        <span class="frame-corner frame-corner--br" aria-hidden="true"></span>
+        <img src="{BASE}/assets/avatar.webp" alt="{esc_attr(t["about"]["portraitAlt"])}" width="720" height="720" decoding="async" />
       </figure>
     </div>
   </div>
 </section>"""
 
 
-def render_contributions(locale: str) -> str:
-    t = T[locale]["heatmap"]
-    days = CONTRIBUTIONS["days"]
-    first = date.fromisoformat(days[0]["date"])
-    last = date.fromisoformat(days[-1]["date"])
-    start = first - timedelta(days=(first.weekday() + 1) % 7)
-    weeks = (last - start).days // 7 + 1
-    total = sum(day["count"] for day in days)
-    updated = CONTRIBUTIONS["updated_at"][:10]
-    labels, cells = [], []
-    for day in days:
-        current = date.fromisoformat(day["date"])
-        week, weekday = divmod((current - start).days, 7)
-        x, y = HEAT_X0 + week * HEAT_PITCH, HEAT_Y0 + weekday * HEAT_PITCH
-        if (current.day == 1 or (current == first and current.day < 15)) and week < weeks - 2:
-            labels.append(f'<text x="{x}" y="15" aria-hidden="true">{esc(t["months"][current.month - 1])}</text>')
-        label = t["dayLabel"].format(date=day["date"], count=day["count"])
-        cells.append(
-            f'<rect class="github-activity__day" data-date="{day["date"]}" data-level="{day["level"]}" '
-            f'x="{x}" y="{y}" width="{HEAT_CELL}" height="{HEAT_CELL}"><title>{esc(label)}</title></rect>'
-        )
-    for i, row in enumerate((1, 3, 5)):
-        labels.append(f'<text x="0" y="{HEAT_Y0 + 9 + row * HEAT_PITCH}" aria-hidden="true">{esc(t["weekdays"][i])}</text>')
-    legend = "".join(f'<span class="github-activity__level" data-level="{level}"></span>' for level in range(5))
-    date_range = f"{first.isoformat()} — {last.isoformat()}"
-    chart_width = HEAT_X0 + weeks * HEAT_PITCH
-    chart_height = HEAT_Y0 + 7 * HEAT_PITCH + 8
-    summary = t["summary"].format(total=f"{total:,}")
-    return f'''
-<figure class="github-activity" aria-labelledby="github-activity-heading">
-  <div class="github-activity__header">
-    <div><h3 id="github-activity-heading">{esc(t["heading"])}</h3><p>{esc(summary)}</p></div>
-    <a href="https://github.com/{CONTRIBUTIONS['username']}?tab=overview">{esc(t["source"])} ↗</a>
-  </div>
-  <div class="github-activity__scroll" tabindex="0" role="region" aria-label="{esc_attr(t["scrollAria"])}">
-    <svg class="github-activity__chart" style="--calendar-width:{chart_width}px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {chart_width} {chart_height}" role="img" aria-labelledby="github-chart-title github-chart-desc">
-      <title id="github-chart-title">{esc(summary)}</title><desc id="github-chart-desc">{esc(t["chartDesc"].format(range=date_range))}</desc>
-      {"".join(labels)}{"".join(cells)}
-    </svg>
-  </div>
-  <figcaption class="github-activity__footer">
-    <span>{date_range}<br>{esc(t["synced"].format(date=updated))}</span>
-    <span class="github-activity__legend" aria-hidden="true">{esc(t["less"])}{legend}{esc(t["more"])}</span>
-    <span class="github-activity__hint">{esc(t["hint"])} →</span>
-  </figcaption>
-</figure>'''
-
-
-def render_directions(locale: str) -> str:
+def render_demo_writing(locale: str) -> str:
     t = T[locale]
-    d = t["directions"]
+    d = t["demos"]
+    w = d["writing"]
+    return f"""
+<div class="demo demo--writing" data-demo="writing" data-sample="{esc_attr(w["sample"])}" data-doc-label="{esc_attr(w["docLabel"])}" data-dirty-label="{esc_attr(w["dirty"])}" data-saved-label="{esc_attr(w["saved"])}">
+  <div class="demo__bar"><span class="demo__title">{esc(w["docLabel"])}</span><span class="demo__status" data-writing-state role="status">{esc(w["saved"])}</span></div>
+  <div class="demo__tabs" role="tablist" aria-label="{esc_attr(w["label"])}">
+    <button type="button" role="tab" id="demo-w-tab-0" aria-selected="true" aria-controls="demo-w-pane-0" data-writing-view="reading" tabindex="0">{esc(w["reading"])}</button>
+    <button type="button" role="tab" id="demo-w-tab-1" aria-selected="false" aria-controls="demo-w-pane-1" data-writing-view="writing" tabindex="-1">{esc(w["writing"])}</button>
+    <button type="button" role="tab" id="demo-w-tab-2" aria-selected="false" aria-controls="demo-w-pane-2" data-writing-view="source" tabindex="-1">{esc(w["source"])}</button>
+  </div>
+  <div class="demo__pane" id="demo-w-pane-0" role="tabpanel" aria-labelledby="demo-w-tab-0" data-writing-pane="reading"><div class="demo__doc" data-writing-render></div></div>
+  <div class="demo__pane" id="demo-w-pane-1" role="tabpanel" aria-labelledby="demo-w-tab-1" data-writing-pane="writing" hidden><textarea class="demo__editor" data-writing-input aria-label="{esc_attr(w["docLabel"])}" spellcheck="false" rows="4"></textarea></div>
+  <div class="demo__pane" id="demo-w-pane-2" role="tabpanel" aria-labelledby="demo-w-tab-2" data-writing-pane="source" hidden><pre class="demo__code"><code data-writing-source></code></pre></div>
+  <div class="demo__foot"><span class="demo__hint">{esc(d["hint"])}</span><button type="button" class="demo__reset" data-demo-reset>{esc(d["reset"])}</button></div>
+</div>"""
+
+
+def render_demo_collection(locale: str) -> str:
+    t = T[locale]
+    d = t["demos"]
+    c = d["collection"]
+    figures = "".join(
+        f'<figure class="collection__item" data-collection-item="{i}" data-favorite="false" hidden>'
+        f'<div class="collection__art">{pixel_icon(COLLECTION_ICONS[i])}</div>'
+        f'<figcaption>{esc(name)}</figcaption></figure>'
+        for i, name in enumerate(c["items"])
+    )
+    return f"""
+<div class="demo demo--collection" data-demo="collection" data-counter="{esc_attr(c["counter"])}" data-favorite-label="{esc_attr(c["favorite"])}" data-favorited-label="{esc_attr(c["favorited"])}" data-empty-label="{esc_attr(c["empty"])}">
+  <div class="demo__bar"><span class="demo__title">{esc(c["label"])}</span><span class="demo__status" data-collection-counter role="status"></span></div>
+  <div class="demo__filters" role="group" aria-label="{esc_attr(c["label"])}">
+    <button type="button" data-collection-filter="all" aria-pressed="true">{esc(c["all"])}</button>
+    <button type="button" data-collection-filter="favorites" aria-pressed="false">{esc(c["favorites"])}</button>
+  </div>
+  <div class="collection__stage" data-collection-stage tabindex="0" role="group" aria-label="{esc_attr(c["label"])}">
+    <button type="button" class="demo__nav" data-collection-prev aria-label="{esc_attr(c["prev"])}">◂</button>
+    <div class="collection__viewport">{figures}<p class="collection__empty" data-collection-empty hidden>{esc(c["empty"])}</p></div>
+    <button type="button" class="demo__nav" data-collection-next aria-label="{esc_attr(c["next"])}">▸</button>
+  </div>
+  <div class="demo__foot">
+    <button type="button" class="collection__fav" data-collection-fav aria-pressed="false"><span class="collection__heart" aria-hidden="true">♡</span> <span data-collection-fav-label>{esc(c["favorite"])}</span></button>
+    <span class="demo__hint">{esc(d["hint"])}</span>
+    <button type="button" class="demo__reset" data-demo-reset>{esc(d["reset"])}</button>
+  </div>
+</div>"""
+
+
+def render_demo_agent(locale: str) -> str:
+    t = T[locale]
+    d = t["demos"]
+    a = d["agent"]
+    steps = [(a["gather"], ""), (a["draft"], ""), (a["write"], "")]
+    step_html = "".join(
+        f'<li class="agent-step" data-agent-step="{i}">'
+        f'<span class="agent-step__n">{i + 1:02d}</span>'
+        f'<span class="agent-step__label">{esc(label)}</span>'
+        f'<span class="agent-step__mark" aria-hidden="true"></span></li>'
+        for i, (label, _) in enumerate(steps)
+    )
+    return f"""
+<div class="demo demo--agent" data-demo="agent" data-ready-label="{esc_attr(a["ready"])}" data-paused-label="{esc_attr(a["paused"])}" data-waiting-label="{esc_attr(a["waiting"])}" data-approved-label="{esc_attr(a["approved"])}" data-rejected-label="{esc_attr(a["rejected"])}" data-step-template="{esc_attr(a["step"])}">
+  <div class="demo__bar"><span class="demo__title">{esc(a["label"])}</span><span class="demo__status" data-agent-status role="status">{esc(a["ready"])}</span></div>
+  <ol class="agent-steps">{step_html}</ol>
+  <p class="agent-note" data-agent-note aria-live="polite"></p>
+  <div class="demo__foot">
+    <button type="button" class="btn-small btn-small--primary" data-agent-run>{esc(a["run"])}</button>
+    <button type="button" class="btn-small" data-agent-approve disabled>{esc(a["approve"])}</button>
+    <button type="button" class="btn-small" data-agent-reject disabled>{esc(a["reject"])}</button>
+    <button type="button" class="demo__reset" data-demo-reset>{esc(d["reset"])}</button>
+  </div>
+</div>"""
+
+
+def render_research(locale: str) -> str:
+    t = T[locale]
+    r = t["research"]
+    demos = [render_demo_writing(locale), render_demo_collection(locale), render_demo_agent(locale)]
     cards = "".join(
-        f'<article class="direction-card">'
-        f'<span class="direction-card__n">{esc(item["n"])}</span>'
+        f'<article class="direction-card card" data-reveal>'
+        f'<div class="direction-card__text">'
+        f'<div class="direction-card__head"><span class="direction-card__n">{esc(item["n"])}</span></div>'
         f'<h3 class="direction-card__title">{esc(item["title"])}</h3>'
         f'<p class="direction-card__desc">{esc(item["desc"])}</p>'
         f'<div class="direction-card__notes"><p class="direction-card__label">{esc(item["notesLabel"])}</p>'
         f'<p class="direction-card__note">{esc(item["notes"])}</p></div>'
+        f'</div>'
+        f'<div class="direction-card__demo">{demos[i]}</div>'
         f"</article>"
-        for item in d["items"]
+        for i, item in enumerate(r["items"])
     )
     return f"""
-<section class="section" id="directions">
+<section class="section" id="research">
   <div class="container">
-    <div class="section-head">
-      <p class="section-kicker">{esc(kicker(1, "directions", t))}</p>
-      <h2 class="section-title">{esc(d["title"])}</h2>
-      <p class="section-sub">{esc(d["subtitle"])}</p>
+    <div class="section-head" data-reveal>
+      <p class="section-kicker">{esc(kicker(SECTION_INDEX["research"], "research", t))}</p>
+      <h2 class="section-title">{esc(r["title"])}</h2>
+      <p class="section-sub">{esc(r["subtitle"])}</p>
     </div>
     <div class="directions-grid">{cards}</div>
   </div>
@@ -224,34 +328,23 @@ def render_directions(locale: str) -> str:
 def render_about(locale: str) -> str:
     t = T[locale]
     a = t["about"]
-    repositories = GITHUB_SNAPSHOT["repositories"]
-    forks = sum(repo["isFork"] for repo in repositories)
-    contributions = sum(day["count"] for day in CONTRIBUTIONS["days"])
-    values = (len(repositories), len(repositories) - forks, f"{contributions:,}")
-    stats_note = a["statsNote"].format(date=GITHUB_SNAPSHOT["checked_on"], forks=forks)
-    stats = "".join(
-        f'<div><div class="about-stats__num">{esc(v)}</div><div class="about-stats__label">{esc(l)}</div></div>'
-        for v, l in zip(values, a["statsLabels"])
-    )
     chips = "".join(f'<span class="chip">{esc(c)}</span>' for c in a["chips"])
     return f"""
 <section class="section" id="about">
   <div class="container">
-    <div class="section-head">
-      <p class="section-kicker">{esc(kicker(2, "about", t))}</p>
+    <div class="section-head" data-reveal>
+      <p class="section-kicker">{esc(kicker(SECTION_INDEX["about"], "about", t))}</p>
       <h2 class="section-title">{esc(a["title"])}</h2>
       <p class="section-sub">{esc(a["subtitle"])}</p>
     </div>
     <div class="about-grid">
-      <div class="about-text">
+      <div class="about-text" data-reveal>
         <p>{esc(a["p1"])}</p>
         <p>{esc(a["p2"])}</p>
-        <div class="about-stats">{stats}</div>
-        <p class="content-status">{esc(stats_note)} <a href="{esc_attr(GITHUB_SNAPSHOT['source'])}">GitHub ↗</a></p>
         <div class="about-chips">{chips}</div>
       </div>
-      <figure class="about-portrait">
-        <div class="portrait-stage">
+      <figure class="about-portrait card" data-reveal>
+        <div class="portrait-stage" data-tilt>
           <img src="{BASE}/assets/portrait.webp" alt="{esc_attr(a["portraitAlt"])}" width="960" height="1200" loading="lazy" />
           <img src="{BASE}/assets/illustration.webp" alt="{esc_attr(a["avatarAlt"])}" width="960" height="1280" loading="lazy" hidden />
           <canvas aria-hidden="true" hidden></canvas>
@@ -262,53 +355,145 @@ def render_about(locale: str) -> str:
         </figcaption>
       </figure>
     </div>
+  </div>
+</section>"""
+
+
+def render_contributions(locale: str) -> str:
+    t = T[locale]["github"]["heatmap"]
+    days = CONTRIBUTIONS["days"]
+    first = date.fromisoformat(days[0]["date"])
+    last = date.fromisoformat(days[-1]["date"])
+    start = first - timedelta(days=(first.weekday() + 1) % 7)
+    weeks = (last - start).days // 7 + 1
+    total = sum(day["count"] for day in days)
+    active_days = sum(1 for day in days if day["count"] > 0)
+    peak = max(days, key=lambda d: d["count"])
+    month_totals = [0] * 12
+    updated = CONTRIBUTIONS["updated_at"][:10]
+    labels, cells = [], []
+    for day in days:
+        current = date.fromisoformat(day["date"])
+        month_totals[current.month - 1] += day["count"]
+        week, weekday = divmod((current - start).days, 7)
+        x, y = HEAT_X0 + week * HEAT_PITCH, HEAT_Y0 + weekday * HEAT_PITCH
+        if (current.day == 1 or (current == first and current.day < 15)) and week < weeks - 2:
+            labels.append(f'<text x="{x}" y="15" aria-hidden="true">{esc(t["months"][current.month - 1])}</text>')
+        label = t["dayLabel"].format(date=day["date"], count=day["count"])
+        cells.append(
+            f'<rect class="github-activity__day" data-date="{day["date"]}" data-level="{day["level"]}" '
+            f'data-count="{day["count"]}" x="{x}" y="{y}" width="{HEAT_CELL}" height="{HEAT_CELL}">'
+            f"<title>{esc(label)}</title></rect>"
+        )
+    for i, row in enumerate((1, 3, 5)):
+        labels.append(f'<text x="0" y="{HEAT_Y0 + 9 + row * HEAT_PITCH}" aria-hidden="true">{esc(t["weekdays"][i])}</text>')
+    legend = "".join(f'<span class="github-activity__level" data-level="{level}"></span>' for level in range(5))
+    date_range = f"{first.isoformat()} — {last.isoformat()}"
+    chart_width = HEAT_X0 + weeks * HEAT_PITCH
+    chart_height = HEAT_Y0 + 7 * HEAT_PITCH + 8
+    summary = t["summary"].format(total=f"{total:,}")
+    month_buttons = f'<button type="button" data-month="0" data-total="{total}" aria-pressed="true">{esc(t["allYear"])}</button>' + "".join(
+        f'<button type="button" data-month="{i + 1}" data-total="{month_totals[i]}" aria-pressed="false">{esc(name)}</button>'
+        for i, name in enumerate(t["months"])
+    )
+    return f'''
+<figure class="github-activity card" data-reveal>
+  <div class="github-activity__header">
+    <div><h3 id="github-activity-heading">{esc(t["heading"])}</h3><p>{esc(summary)}</p></div>
+    <a href="https://github.com/{CONTRIBUTIONS['username']}?tab=overview">{esc(t["source"])} ↗</a>
+  </div>
+  <div class="github-activity__chart-wrap" data-heatmap data-day-template="{esc_attr(t["dayLabel"])}">
+    <div class="github-activity__scroll" tabindex="0" role="region" aria-label="{esc_attr(t["scrollAria"])}" aria-describedby="github-chart-keys">
+      <svg class="github-activity__chart" style="--calendar-width:{chart_width}px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {chart_width} {chart_height}" role="img" aria-labelledby="github-chart-title github-chart-desc">
+        <title id="github-chart-title">{esc(summary)}</title><desc id="github-chart-desc">{esc(t["chartDesc"].format(range=date_range))}</desc>
+        {"".join(labels)}{"".join(cells)}
+      </svg>
+    </div>
+    <div class="github-activity__tooltip" role="status" aria-live="polite" hidden></div>
+  </div>
+  <p id="github-chart-keys" class="sr-only">{esc(t["keys"])}</p>
+  <div class="github-activity__filters" role="group" aria-label="{esc_attr(t["monthsLabel"])}">{month_buttons}</div>
+  <p class="github-activity__month-status" data-month-status role="status" aria-live="polite" hidden></p>
+  <figcaption class="github-activity__footer">
+    <span>{date_range}<br>{esc(t["synced"].format(date=updated))}</span>
+    <span class="github-activity__legend" aria-hidden="true">{esc(t["less"])}{legend}{esc(t["more"])}</span>
+    <span class="github-activity__hint">{esc(t["hint"])} →</span>
+  </figcaption>
+</figure>
+<script type="application/json" id="heatmap-data">{json.dumps({
+    "peak": {"date": peak["date"], "count": peak["count"]},
+    "activeDays": active_days,
+    "total": total,
+    "peakLabel": T[locale]["github"]["peakValue"].replace("{date}", peak["date"]).replace("{count}", str(peak["count"])),
+})}</script>'''
+
+
+def render_github(locale: str) -> str:
+    t = T[locale]
+    g = t["github"]
+    repositories = GITHUB_SNAPSHOT["repositories"]
+    forks = sum(repo["isFork"] for repo in repositories)
+    contributions = sum(day["count"] for day in CONTRIBUTIONS["days"])
+    active_days = sum(1 for day in CONTRIBUTIONS["days"] if day["count"] > 0)
+    peak = max(CONTRIBUTIONS["days"], key=lambda d: d["count"])
+    values = (len(repositories), len(repositories) - forks, contributions)
+    stats = "".join(
+        f'<div class="stat"><div class="stat__num" data-count="{v}" aria-hidden="true">{v:,}</div>'
+        f'<div class="stat__label">{esc(label)}</div><span class="sr-only">{v:,}</span></div>'
+        for v, label in zip(values, g["statsLabels"])
+    )
+    stats_note = g["statsNote"].format(date=GITHUB_SNAPSHOT["checked_on"], forks=forks)
+    extra = (
+        f'<div class="github-summary">'
+        f'<div class="stat stat--small"><div class="stat__num" data-count="{active_days}" aria-hidden="true">{active_days:,}</div>'
+        f'<div class="stat__label">{esc(g["activeDaysLabel"])}</div><span class="sr-only">{active_days:,}</span></div>'
+        f'<div class="stat stat--small"><div class="stat__num stat__num--text">{esc(g["peakValue"].format(date=peak["date"], count=peak["count"]))}</div>'
+        f'<div class="stat__label">{esc(g["peakLabel"])}</div></div>'
+        f"</div>"
+    )
+    return f"""
+<section class="section" id="github">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="section-kicker">{esc(kicker(SECTION_INDEX["github"], "github", t))}</p>
+      <h2 class="section-title">{esc(g["title"])}</h2>
+      <p class="section-sub">{esc(g["subtitle"])}</p>
+    </div>
+    <div class="stats-row" data-reveal>{stats}</div>
+    <p class="content-status" data-reveal>{esc(stats_note)} <a href="{esc_attr(GITHUB_SNAPSHOT['source'])}">GitHub ↗</a></p>
     {render_contributions(locale)}
+    {extra}
   </div>
 </section>"""
 
 
-def render_skills(locale: str) -> str:
+def render_toolbox(locale: str) -> str:
     t = T[locale]
-    s = t["skills"]
-    cols = "".join(
-        f'<div class="skills-card"><span class="skills-card__index">0{i + 1}</span>'
-        f'<h3>{esc(col["title"])}</h3><ul>'
-        + "".join(f"<li>{esc(item)}</li>" for item in col["items"])
-        + "</ul></div>"
-        for i, col in enumerate(s["cols"])
-    )
+    tb = t["toolbox"]
+    slot_names = ["desktop", "editing", "agents", "web"]
+    cols = ""
+    for i, col in enumerate(tb["cols"]):
+        items = "".join(
+            f'<details class="item">'
+            f'<summary><span class="item__icon">{slot_icon(slot_names[i])}</span><span class="item__name">{esc(item["name"])}</span></summary>'
+            f'<p class="item__use">{esc(item["use"])}</p></details>'
+            for item in col["items"]
+        )
+        cols += (
+            f'<div class="slot card" data-reveal>'
+            f'<div class="slot__head"><span class="slot__n">{i + 1:02d}</span><h3 class="slot__title">{esc(col["title"])}</h3></div>'
+            f'<div class="slot__items">{items}</div></div>'
+        )
     return f"""
-<section class="section" id="skills">
+<section class="section" id="toolbox">
   <div class="container">
-    <div class="section-head">
-      <p class="section-kicker">{esc(kicker(3, "skills", t))}</p>
-      <h2 class="section-title">{esc(s["title"])}</h2>
-      <p class="section-sub">{esc(s["subtitle"])}</p>
+    <div class="section-head" data-reveal>
+      <p class="section-kicker">{esc(kicker(SECTION_INDEX["toolbox"], "toolbox", t))}</p>
+      <h2 class="section-title">{esc(tb["title"])}</h2>
+      <p class="section-sub">{esc(tb["subtitle"])}</p>
     </div>
-    <div class="skills-grid">{cols}</div>
-  </div>
-</section>"""
-
-
-def render_experience(locale: str) -> str:
-    t = T[locale]
-    e = t["experience"]
-    items = "".join(
-        f'<div class="timeline__item"><span class="timeline__index">0{i + 1}</span>'
-        f'<div class="timeline__period">{esc(item["area"])}</div>'
-        f'<div><h3 class="timeline__role">{esc(item["title"])}</h3>'
-        f'<p class="timeline__desc">{esc(item["desc"])}</p></div></div>'
-        for i, item in enumerate(e["items"])
-    )
-    return f"""
-<section class="section" id="experience">
-  <div class="container">
-    <div class="section-head">
-      <p class="section-kicker">{esc(kicker(4, "experience", t))}</p>
-      <h2 class="section-title">{esc(e["title"])}</h2>
-      <p class="section-sub">{esc(e["subtitle"])}</p>
-    </div>
-    <div class="timeline">{items}</div>
+    <div class="toolbox-grid">{cols}</div>
+    <p class="toolbox-hint">{esc(tb["hint"])}</p>
   </div>
 </section>"""
 
@@ -316,76 +501,96 @@ def render_experience(locale: str) -> str:
 def render_principles(locale: str) -> str:
     t = T[locale]
     p = t["principles"]
-    cards = "".join(
-        f'<div class="principle-card"><span class="principle-card__index">0{i + 1}</span>'
-        f'<h3>{esc(item["title"])}</h3><p>{esc(item["desc"])}</p></div>'
+    rows = "".join(
+        f'<div class="principle" data-reveal>'
+        f'<span class="principle__n">{i + 1:02d}</span>'
+        f'<div><h3>{esc(item["title"])}</h3><p>{esc(item["desc"])}</p></div></div>'
         for i, item in enumerate(p["items"])
     )
     return f"""
 <section class="section" id="principles">
   <div class="container">
-    <div class="section-head">
-      <p class="section-kicker">{esc(p["kicker"])}</p>
+    <div class="section-head" data-reveal>
+      <p class="section-kicker">{esc(kicker(SECTION_INDEX["principles"], "principles", t))}</p>
       <h2 class="section-title">{esc(p["title"])}</h2>
       <p class="section-sub">{esc(p["subtitle"])}</p>
     </div>
-    <div class="testi-grid">{cards}</div>
+    <div class="principles-list">{rows}</div>
   </div>
 </section>"""
 
 
-def render_blog_teaser(locale: str, posts: list) -> str:
+def render_notes_preview(locale: str, posts: list) -> str:
+    """Notes section, rendered only when this locale has posts."""
     t = T[locale]
     path = LOCALE_BY_CODE[locale]["path"]
     mine = [p for p in posts if p["lang"] == locale][:3]
+    if not mine:
+        return ""
     cards = ""
     for post in mine:
         cards += (
-            f'<article class="blog-teaser__card"><div class="post-date">{render_post_date(post)}</div>'
+            f'<article class="blog-teaser__card card"><div class="post-date">{render_post_date(post)}</div>'
             f'<h3><a href="{BASE}/{path}/blog/{post["slug"]}/">{esc(post["title"])}</a></h3>'
             f'<p>{esc(post["description"])}</p><a class="blog-teaser__read" href="{BASE}/{path}/blog/{post["slug"]}/">'
             f'{esc(t["blog"]["read"])} →</a></article>'
         )
-    content = f'<div class="blog-teaser__grid">{cards}</div>' if cards else f'<p class="empty-state">{esc(t["blog"]["empty"])}</p>'
     return f"""
-<section class="section blog-teaser" id="notes">
+<section class="section" id="notes">
   <div class="container">
-    <div class="section-head"><p class="section-kicker">{esc(kicker(6, "notes", t))}</p><h2 class="section-title">{esc(t["blog"]["latest"])}</h2><p class="section-sub">{esc(t["blog"]["sub"])}</p></div>
-    {content}
+    <div class="section-head" data-reveal>
+      <p class="section-kicker">{esc(kicker(SECTION_INDEX["notes"], "notes", t))}</p>
+      <h2 class="section-title">{esc(t["blog"]["latest"])}</h2>
+      <p class="section-sub">{esc(t["blog"]["sub"])}</p>
+    </div>
+    <div class="blog-teaser__grid">{cards}</div>
     <a class="blog-teaser__all" href="{BASE}/{path}/blog/">{esc(t["blog"]["all"])} →</a>
   </div>
 </section>"""
 
 
-def render_contact(locale: str) -> str:
+def render_contact(locale: str, posts: list) -> str:
     t = T[locale]
     c = t["contact"]
+    index = SECTION_INDEX["contact"] if any(p["lang"] == locale for p in posts) else SECTION_INDEX["contact"] - 1
     return f"""
 <section class="section contact" id="contact">
   <div class="container">
-    <div class="section-head">
-      <p class="section-kicker">{esc(kicker(7, "contact", t))}</p>
+    <div class="section-head" data-reveal>
+      <p class="section-kicker">{esc(kicker(index, "contact", t))}</p>
       <h2 class="section-title">{esc(c["title"])}</h2>
       <p class="section-sub">{esc(c["subtitle"])}</p>
     </div>
-    <a class="btn btn-primary" href="mailto:{esc_attr(c["email"])}">{esc(c["cta"])}</a>
-    <div class="contact__socials">
-      <a href="https://github.com/BerryUIKI">GitHub @BerryUIKI</a>
-      <a href="https://x.com/BerryUIKI">X @BerryUIKI</a>
-      <a href="mailto:{esc_attr(c["email"])}">{esc(c["emailLabel"])}</a>
+    <div class="contact-terminal card" data-reveal>
+      <div class="contact-terminal__bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="contact-terminal__title">contact</span></div>
+      <div class="contact-terminal__body">
+        <div class="contact__actions">
+          <a class="btn btn-primary" href="mailto:{esc_attr(c["email"])}">{cta_label(c["cta"])}</a>
+          <button class="btn btn-secondary" type="button" data-copy-email="{esc_attr(c["email"])}" data-copy-done="{esc_attr(t["ui"]["copy"]["done"])}" data-copy-failed="{esc_attr(t["ui"]["copy"]["failed"])}">{esc(t["ui"]["copy"]["label"])}</button>
+          <span class="copy-status" role="status" aria-live="polite" data-copy-status></span>
+        </div>
+        <dl class="contact__meta">
+          <div><dt>{esc(c["emailLabel"])}</dt><dd><a href="mailto:{esc_attr(c["email"])}">{esc(c["email"])}</a></dd></div>
+          <div><dt>GitHub</dt><dd><a href="https://github.com/BerryUIKI">@BerryUIKI ↗</a></dd></div>
+          <div><dt>X</dt><dd><a href="https://x.com/BerryUIKI">@BerryUIKI ↗</a></dd></div>
+          <div><dt>{esc(t["footer"]["contactTitle"])}</dt><dd>{esc(c["location"])}</dd></div>
+        </dl>
+      </div>
     </div>
   </div>
 </section>"""
 
 
-def render_footer(locale: str) -> str:
+def render_footer(locale: str, anchors=None) -> str:
     t = T[locale]
     path = LOCALE_BY_CODE[locale]["path"]
-    nav_links = "".join(f'<a href="{BASE}/{path}/#{a}">{esc(t["nav"][a])}</a>' for a in ANCHORS)
+    anchors = anchors or ANCHORS
+    nav_links = "".join(f'<a href="{BASE}/{path}/#{a}">{esc(t["nav"][a])}</a>' for a in anchors)
     contact_col = (
         f'<a href="mailto:{esc_attr(t["contact"]["email"])}">{esc(t["contact"]["email"])}</a>'
         f'<span>{esc(t["contact"]["location"])}</span>'
     )
+    ui = t["ui"]
     return f"""
 <footer class="footer">
   <div class="container">
@@ -397,16 +602,74 @@ def render_footer(locale: str) -> str:
         <div class="footer__col"><h4>{esc(t["footer"]["contactTitle"])}</h4>{contact_col}</div>
       </div>
     </div>
+    <div class="footer__tools" role="group" aria-label="{esc_attr(ui["palette"]["title"])}">
+      <button type="button" class="tool-button" data-theme-toggle aria-label="{esc_attr(ui["theme"]["toLight"])}">{esc(ui["theme"]["group"])}</button>
+      <button type="button" class="tool-button" data-sound-toggle aria-pressed="false" aria-label="{esc_attr(ui["sound"]["on"])}">{esc(ui["sound"]["label"])}</button>
+      <button type="button" class="tool-button" data-pet-toggle aria-pressed="true" aria-label="{esc_attr(ui["pet"]["hide"])}">{esc(ui["pet"]["label"])}</button>
+      <button type="button" class="tool-button" data-open-palette aria-label="{esc_attr(ui["palette"]["open"])}">{esc(ui["palette"]["title"])} <kbd>{esc(ui["palette"]["shortcut"])}</kbd></button>
+    </div>
+    <div class="footer__pet"><div class="pet" data-pet aria-hidden="true">{pixel_pet()}</div></div>
     <div class="footer__bottom"><span>{esc(t["footer"]["copyright"])}</span><span>{esc(t["footer"]["signature"])}</span></div>
   </div>
 </footer>"""
 
 
+def render_widgets(locale: str, anchors=None, has_hero: bool = True) -> str:
+    """Overlays and persistent controls shared by every page."""
+    t = T[locale]
+    ui = t["ui"]
+    anchors = anchors or ANCHORS
+    terminal_outputs = {k: ui["terminal"][k] for k in ("whoami", "help", "about", "research", "stack", "github", "contact", "love")}
+    payload = {
+        "lang": LOCALE_BY_CODE[locale]["htmlLang"],
+        "anchors": [{"id": a, "label": t["nav"][a]} for a in anchors],
+        "theme": ui["theme"],
+        "copy": ui["copy"],
+        "sound": ui["sound"],
+        "pet": ui["pet"],
+        "palette": ui["palette"],
+        "terminal": {
+            "open": ui["terminal"]["open"],
+            "close": ui["terminal"]["close"],
+            "hint": ui["terminal"]["hint"],
+            "unknown": ui["terminal"]["unknown"],
+            "outputs": terminal_outputs,
+        },
+        "heatmap": {
+            "monthTotal": t["github"]["heatmap"]["monthTotal"],
+            "months": t["github"]["heatmap"]["months"],
+        },
+        "title": f"{t['hero']['title1']} {t['hero']['title2']}",
+    }
+    data = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
+    return f"""
+<div class="scroll-progress" role="progressbar" aria-label="{esc_attr(ui["progress"]["label"])}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+<button class="back-to-top" type="button" aria-label="{esc_attr(ui["backToTop"])}" data-back-to-top hidden><span aria-hidden="true">▲</span></button>
+<div class="overlay" data-palette hidden>
+  <div class="palette card" role="dialog" aria-modal="true" aria-label="{esc_attr(ui["palette"]["title"])}">
+    <input class="palette__input" type="text" data-palette-input role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" placeholder="{esc_attr(ui["palette"]["placeholder"])}" aria-label="{esc_attr(ui["palette"]["title"])}" autocomplete="off" spellcheck="false" />
+    <ul class="palette__list" id="palette-list" data-palette-list role="listbox" aria-label="{esc_attr(ui["palette"]["title"])}"></ul>
+    <p class="palette__empty" data-palette-empty hidden>{esc(ui["palette"]["empty"])}</p>
+  </div>
+</div>
+<div class="overlay" data-terminal hidden>
+  <div class="terminal" role="dialog" aria-modal="true" aria-label="{esc_attr(ui["terminal"]["title"])}">
+    <div class="terminal__bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="terminal__title">{esc(ui["terminal"]["title"])}</span><button type="button" class="terminal__close" data-terminal-close aria-label="{esc_attr(ui["terminal"]["close"])}">×</button></div>
+    <div class="terminal__log" data-terminal-log role="log" aria-live="polite"></div>
+    <form class="terminal__form" data-terminal-form>
+      <label class="sr-only" for="terminal-input">{esc(ui["terminal"]["input"])}</label>
+      <span class="terminal__prompt" aria-hidden="true">$</span>
+      <input id="terminal-input" class="terminal__input" data-terminal-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="{esc_attr(ui["terminal"]["hint"])}" aria-label="{esc_attr(ui["terminal"]["input"])}" />
+    </form>
+  </div>
+</div>
+<script type="application/json" id="site-i18n">{data}</script>"""
+
+
 # ============================================================
-# 页面壳 + 交互脚本
+# 页面壳 + 核心交互脚本
 # ============================================================
-SCRIPT_JS = """// BerryUIKI — 交互脚本
-// 唯一允许的动效是 CSS 里的光标闪烁；脚本不做入场动画、视差或滚动效果。
+SCRIPT_JS = """// BerryUIKI — 导航、菜单与语言切换
 document.addEventListener('DOMContentLoaded', function () {
   var nav = document.querySelector('.global-nav');
   var menuToggle = document.getElementById('nav-menu-toggle');
@@ -431,10 +694,18 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
+  window.berryCloseMenus = function () {
+    closeMenu(false);
+    closeLang(false);
+  };
+
   if (menuToggle && nav) {
     menuToggle.addEventListener('click', function () {
       var open = !nav.classList.contains('is-menu-open');
-      if (open) closeLang(false);
+      if (open) {
+        closeLang(false);
+        if (window.berryCloseOverlays) window.berryCloseOverlays();
+      }
       nav.classList.toggle('is-menu-open', open);
       menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       menuToggle.setAttribute('aria-label', menuToggle.getAttribute(open ? 'data-close-label' : 'data-open-label'));
@@ -469,6 +740,7 @@ document.addEventListener('DOMContentLoaded', function () {
     langSwitch.addEventListener('toggle', function () {
       if (langSwitch.open) {
         closeMenu(false);
+        if (window.berryCloseOverlays) window.berryCloseOverlays();
         syncLangHash();
       }
     });
@@ -554,7 +826,8 @@ INDEX_REDIRECT = f"""<!doctype html>
 
 def page_shell(locale: str, title: str, desc: str, body: str, suffix: str = "/",
                alternate_paths=None, schema=None, og_type: str = "website",
-               robots: str = "index,follow,max-image-preview:large") -> str:
+               robots: str = "index,follow,max-image-preview:large", anchors=None,
+               include_widgets: bool = True) -> str:
     loc = LOCALE_BY_CODE[locale]
     t = T[locale]
     meta = t["meta"]
@@ -593,6 +866,15 @@ def page_shell(locale: str, title: str, desc: str, body: str, suffix: str = "/",
 <html lang="{esc_attr(loc["htmlLang"])}">
 <head>
 <meta charset="UTF-8" />
+<script>
+(function () {{
+  var d = document.documentElement;
+  try {{
+    var t = localStorage.getItem('berry-theme');
+    if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+  }} catch (e) {{}}
+}})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>{esc(full_title)}</title>
 <meta name="description" content="{esc(description)}" />
@@ -625,27 +907,29 @@ def page_shell(locale: str, title: str, desc: str, body: str, suffix: str = "/",
 <body>
 <a class="skip-link" href="#main-content">{esc(t["nav"]["skip"])}</a>
 {body}
+{render_widgets(locale, anchors) if include_widgets else ""}
 <script src="{BASE}/script.js?v={JS_V}"></script>
 </body>
 </html>"""
 
 
 def render_home(locale: str, posts: list) -> str:
+    anchors = active_anchors(posts, locale)
     body = (
-        render_nav(locale)
+        render_nav(locale, anchors=anchors)
         + '<main id="main-content">'
         + render_hero(locale)
-        + render_directions(locale)
+        + render_research(locale)
         + render_about(locale)
-        + render_skills(locale)
-        + render_experience(locale)
+        + render_github(locale)
+        + render_toolbox(locale)
         + render_principles(locale)
-        + render_blog_teaser(locale, posts)
-        + render_contact(locale)
+        + render_notes_preview(locale, posts)
+        + render_contact(locale, posts)
         + "</main>"
-        + render_footer(locale)
+        + render_footer(locale, anchors)
     )
-    return page_shell(locale, "", "", body, "/")
+    return page_shell(locale, "", "", body, "/", anchors=anchors)
 
 
 # ============================================================
@@ -762,6 +1046,7 @@ def render_post_date(post: dict, include_published: bool = False) -> str:
 def render_blog_index(locale: str, posts: list) -> str:
     t = T[locale]
     path = LOCALE_BY_CODE[locale]["path"]
+    anchors = active_anchors(posts, locale)
     mine = [p for p in posts if p["lang"] == locale]
     items = ""
     for p in mine:
@@ -773,22 +1058,23 @@ def render_blog_index(locale: str, posts: list) -> str:
     if not items:
         items = f'<p class="empty-state">{esc(t["blog"]["empty"])}</p>'
     body = (
-        render_nav(locale, switch_paths("/blog/"))
+        render_nav(locale, switch_paths("/blog/"), anchors)
         + '<main id="main-content"><section class="section page-intro"><div class="container"><div class="section-head">'
         + f'<p class="section-kicker">{esc(t["nav"]["notes"])}</p>'
         + f'<h1 class="section-title">{esc(t["blog"]["title"])}</h1>'
         + f'<p class="section-sub">{esc(t["blog"]["sub"])}</p></div>'
         + f'<div class="blog-list">{items}</div></div></section></main>'
-        + render_footer(locale)
+        + render_footer(locale, anchors)
     )
     schema = {"@context": "https://schema.org", "@type": "Blog", "name": t["blog"]["title"],
               "description": t["blog"]["sub"], "url": f"{SITE_URL}{locale_path(locale, '/blog/')}"}
-    return page_shell(locale, t["blog"]["title"], t["blog"]["sub"], body, "/blog/", schema=schema)
+    return page_shell(locale, t["blog"]["title"], t["blog"]["sub"], body, "/blog/", schema=schema, anchors=anchors)
 
 
 def render_blog_post(locale: str, post: dict, posts: list) -> str:
     t = T[locale]
     path = LOCALE_BY_CODE[locale]["path"]
+    anchors = active_anchors(posts, locale)
     translations = {
         p["lang"]: locale_path(p["lang"], f'/blog/{p["slug"]}/')
         for p in posts
@@ -796,7 +1082,7 @@ def render_blog_post(locale: str, post: dict, posts: list) -> str:
     }
     translations[locale] = locale_path(locale, f'/blog/{post["slug"]}/')
     body = (
-        render_nav(locale, translations)
+        render_nav(locale, translations, anchors)
         + '<main id="main-content"><section class="section page-intro"><div class="container">'
         + f'<div style="margin-bottom:16px"><a href="{BASE}/{path}/blog/" style="font-size:14px">← {esc(t["blog"]["back"])}</a></div>'
         + '<article class="blog-post">'
@@ -804,7 +1090,7 @@ def render_blog_post(locale: str, post: dict, posts: list) -> str:
         + f'<div class="post-date">{render_post_date(post, include_published=True)}</div>'
         + f'<div class="blog-post__body">{post["body"]}</div></article>'
         + "</div></section></main>"
-        + render_footer(locale)
+        + render_footer(locale, anchors)
     )
     post_url = f"{SITE_URL}{locale_path(locale, '/blog/' + post['slug'] + '/')}"
     schema = {
@@ -817,7 +1103,7 @@ def render_blog_post(locale: str, post: dict, posts: list) -> str:
     }
     return page_shell(locale, post["title"], post.get("description", ""), body,
                       f'/blog/{post["slug"]}/', alternate_paths=translations,
-                      schema=schema, og_type="article")
+                      schema=schema, og_type="article", anchors=anchors)
 
 
 def minify_css(css: str) -> str:
@@ -847,8 +1133,17 @@ def build_sitemap(posts: list) -> str:
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + entries + '</urlset>\n'
 
 
+NOT_FOUND_ART = """<svg class="not-found__art" viewBox="0 0 32 16" shape-rendering="crispEdges" role="img" aria-hidden="true" focusable="false">
+  <rect x="1" y="1" width="4" height="14" fill="#FF5FA2"/><rect x="2" y="3" width="2" height="10" fill="#07080C"/>
+  <rect x="8" y="1" width="4" height="4" fill="#49E0C2"/><rect x="8" y="11" width="4" height="4" fill="#49E0C2"/><rect x="8" y="6" width="4" height="4" fill="#49E0C2"/>
+  <rect x="15" y="1" width="4" height="4" fill="#FF5FA2"/><rect x="15" y="11" width="4" height="4" fill="#FF5FA2"/><rect x="15" y="6" width="4" height="4" fill="#FF5FA2"/>
+  <rect x="22" y="1" width="4" height="14" fill="#49E0C2"/><rect x="24" y="3" width="2" height="10" fill="#07080C"/>
+  <rect x="28" y="7" width="2" height="2" fill="#FF5FA2"/><rect x="27" y="10" width="2" height="2" fill="#FF5FA2"/>
+</svg>"""
+
+
 def render_not_found() -> str:
-    # 静态 7 语 404：每种语言都给出自己的标题与返回首页链接。
+    # 静态 7 语 404：像素画 + 每种语言都给出自己的标题与返回首页链接。
     items = "".join(
         f'<li lang="{esc_attr(loc["htmlLang"])}"><a href="{BASE}/{loc["path"]}/">'
         f'{esc(T[code]["notFound"]["title"])} {esc(T[code]["notFound"]["home"])} →</a></li>'
@@ -858,6 +1153,15 @@ def render_not_found() -> str:
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
+<script>
+(function () {{
+  var d = document.documentElement;
+  try {{
+    var t = localStorage.getItem('berry-theme');
+    if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+  }} catch (e) {{}}
+}})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>404 — BerryUIKI</title>
 <meta name="robots" content="noindex,follow" />
@@ -872,8 +1176,10 @@ def render_not_found() -> str:
 </nav>
 <main id="main-content"><section class="section page-intro"><div class="container not-found">
 <p class="section-kicker">404 / NOT FOUND</p>
+{NOT_FOUND_ART}
 <h1>{esc(T[DEFAULT_LOCALE]["notFound"]["title"])}</h1>
 <p>{esc(T[DEFAULT_LOCALE]["notFound"]["body"])}</p>
+<p class="not-found__home"><a class="btn btn-primary" href="{BASE}/en/">{esc(T[DEFAULT_LOCALE]["notFound"]["home"])} <span class="arrow" aria-hidden="true">▸</span></a></p>
 <ul class="not-found__langs">{items}</ul>
 </div></section></main>
 </body>
@@ -890,7 +1196,11 @@ def main():
     # 静态资源（CSS/JS 压缩，图片仅发布 WebP）
     shutil.copytree(ROOT / "public", DIST, dirs_exist_ok=True)
     css = minify_css((SRC / "styles" / "global.css").read_text(encoding="utf-8"))
-    js = minify_js(SCRIPT_JS + "\n" + (SRC / "portrait.js").read_text(encoding="utf-8"))
+    js = minify_js(
+        SCRIPT_JS
+        + "\n" + (SRC / "portrait.js").read_text(encoding="utf-8")
+        + "\n" + (SRC / "site.js").read_text(encoding="utf-8")
+    )
     (DIST / "styles.css").write_text(css, encoding="utf-8")
     (DIST / "script.js").write_text(js, encoding="utf-8")
     CSS_V = hashlib.md5(css.encode("utf-8")).hexdigest()[:8]

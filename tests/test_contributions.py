@@ -87,24 +87,38 @@ class ContributionTests(unittest.TestCase):
         total = sum(day["count"] for day in snapshot["days"])
         for locale in site.LOCALE_CODES:
             result = site.render_contributions(locale)
-            t = site.T[locale]["heatmap"]
+            t = site.T[locale]["github"]["heatmap"]
             self.assertEqual(result.count('class="github-activity__day"'), len(snapshot["days"]))
             self.assertIn(t["summary"].format(total=f"{total:,}"), result)
             self.assertIn(t["heading"], result)
             self.assertIn('role="img" aria-labelledby="github-chart-title github-chart-desc"', result)
             self.assertIn('tabindex="0" role="region"', result)
             for day in snapshot["days"]:
-                self.assertIn(f'data-date="{day["date"]}" data-level="{day["level"]}"', result)
+                self.assertIn(f'data-date="{day["date"]}" data-level="{day["level"]}" data-count="{day["count"]}"', result)
             self.assertNotIn("<iframe", result)
             self.assertNotIn("<img", result)
-            points = re.findall(r'data-date="([\d-]+)" data-level="\d" x="(\d+)" y="(\d+)"', result)
+            points = re.findall(r'data-date="([\d-]+)" data-level="\d" data-count="\d+" x="(\d+)" y="(\d+)"', result)
             self.assertEqual(len(points), len(snapshot["days"]))
             for iso_date, x, y in points:
                 weekday = (date.fromisoformat(iso_date).weekday() + 1) % 7
                 self.assertEqual(int(y), site.HEAT_Y0 + weekday * site.HEAT_PITCH)
                 self.assertGreaterEqual(int(x), site.HEAT_X0)
-            self.assertIn(f'width="{site.HEAT_CELL}" height="{site.HEAT_CELL}"', result)
+            self.assertIn(f'x="{site.HEAT_X0}" y="{site.HEAT_Y0}" width="{site.HEAT_CELL}" height="{site.HEAT_CELL}"', result)
             self.assertNotIn('rx="', result)
+            self.assertIn('data-heatmap data-day-template="', result)
+            self.assertIn('class="github-activity__tooltip"', result)
+            self.assertEqual(result.count('data-month="'), 13)
+            self.assertIn(f'data-month="0" data-total="{total}"', result)
+            months = result.count('data-month="') - 1
+            self.assertEqual(months, 12)
+            self.assertIn(t["keys"], result)
+            self.assertIn(site.esc(t["allYear"]), result)
+            payload = json.loads(re.search(r'id="heatmap-data">(.*?)</script>', result, re.S).group(1))
+            peak = max(snapshot["days"], key=lambda d: d["count"])
+            self.assertEqual(payload["peak"], {"date": peak["date"], "count": peak["count"]})
+            self.assertEqual(payload["activeDays"], sum(1 for d in snapshot["days"] if d["count"] > 0))
+            self.assertEqual(payload["total"], total)
+            self.assertEqual(payload["peakLabel"], site.T[locale]["github"]["peakValue"].format(date=peak["date"], count=peak["count"]))
 
 
 if __name__ == "__main__":
