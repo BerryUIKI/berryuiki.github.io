@@ -239,6 +239,12 @@ class SiteTests(unittest.TestCase):
             for key in ("whoami", "help", "about", "research", "stack", "github", "contact", "love"):
                 self.assertTrue(data["terminal"]["outputs"][key].strip(), (code, key))
             self.assertEqual(data["copy"]["done"], t["ui"]["copy"]["done"], code)
+            self.assertIn('aria-controls="terminal-list"', source)
+            self.assertIn('id="terminal-list"', source)
+            self.assertIn("/", data["palette"]["placeholder"])
+            self.assertIn("/", data["terminal"]["hint"])
+            for name in [*data["terminal"]["outputs"], "clear"]:
+                self.assertIn("/" + name, data["terminal"]["outputs"]["help"])
             self.assertEqual(data["palette"]["navigate"], t["ui"]["palette"]["navigate"], code)
             self.assertEqual(data["theme"]["toLight"], t["ui"]["theme"]["toLight"], code)
             self.assertIn(site.esc(t["ui"]["backToTop"]), source, code)
@@ -363,6 +369,8 @@ class SiteTests(unittest.TestCase):
         for snippet in ('prefers-reduced-motion: reduce', '[data-theme="light"]',
                         "@media (hover: hover) and (pointer: fine)", "scaleX(0)", "translateY"):
             self.assertIn(snippet, self.css)
+        self.assertEqual(self.css.count("cursor: url("), 1)
+        self.assertIn(".item summary,[data-pet-toggle]{cursor:url(", site.minify_css(self.css))
         self.assertNotIn("[data-reveal]", self.css)
         for snippet in ("data-theme-toggle", "IntersectionObserver", "requestAnimationFrame",
                         "el.animate", "prefers-reduced-motion: reduce", "berry-theme",

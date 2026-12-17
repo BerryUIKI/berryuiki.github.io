@@ -622,6 +622,7 @@ def render_widgets(locale: str, anchors=None, has_hero: bool = True) -> str:
     terminal_outputs = {k: ui["terminal"][k] for k in ("whoami", "help", "about", "research", "stack", "github", "contact", "love")}
     payload = {
         "lang": LOCALE_BY_CODE[locale]["htmlLang"],
+        "home": BASE + locale_path(locale),
         "anchors": [{"id": a, "label": t["nav"][a]} for a in anchors],
         "theme": ui["theme"],
         "copy": ui["copy"],
@@ -632,6 +633,7 @@ def render_widgets(locale: str, anchors=None, has_hero: bool = True) -> str:
             "open": ui["terminal"]["open"],
             "close": ui["terminal"]["close"],
             "hint": ui["terminal"]["hint"],
+            "clear": ui["terminal"]["clear"],
             "unknown": ui["terminal"]["unknown"],
             "outputs": terminal_outputs,
         },
@@ -647,7 +649,7 @@ def render_widgets(locale: str, anchors=None, has_hero: bool = True) -> str:
 <button class="back-to-top" type="button" aria-label="{esc_attr(ui["backToTop"])}" data-back-to-top hidden><span aria-hidden="true">▲</span></button>
 <div class="overlay" data-palette hidden>
   <div class="palette card" role="dialog" aria-modal="true" aria-label="{esc_attr(ui["palette"]["title"])}">
-    <input class="palette__input" type="text" data-palette-input role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" placeholder="{esc_attr(ui["palette"]["placeholder"])}" aria-label="{esc_attr(ui["palette"]["title"])}" autocomplete="off" spellcheck="false" />
+    <input class="palette__input" type="text" data-palette-input autocapitalize="off" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" placeholder="{esc_attr(ui["palette"]["placeholder"])}" aria-label="{esc_attr(ui["palette"]["title"])}" autocomplete="off" spellcheck="false" />
     <ul class="palette__list" id="palette-list" data-palette-list role="listbox" aria-label="{esc_attr(ui["palette"]["title"])}"></ul>
     <p class="palette__empty" data-palette-empty hidden>{esc(ui["palette"]["empty"])}</p>
   </div>
@@ -656,10 +658,12 @@ def render_widgets(locale: str, anchors=None, has_hero: bool = True) -> str:
   <div class="terminal" role="dialog" aria-modal="true" aria-label="{esc_attr(ui["terminal"]["title"])}">
     <div class="terminal__bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="terminal__title">{esc(ui["terminal"]["title"])}</span><button type="button" class="terminal__close" data-terminal-close aria-label="{esc_attr(ui["terminal"]["close"])}">×</button></div>
     <div class="terminal__log" data-terminal-log role="log" aria-live="polite"></div>
+    <ul class="palette__list" id="terminal-list" role="listbox" aria-label="{esc_attr(ui["terminal"]["input"])}" hidden></ul>
+    <p class="palette__empty" data-terminal-empty role="status" hidden>{esc(ui["palette"]["empty"])}</p>
     <form class="terminal__form" data-terminal-form>
       <label class="sr-only" for="terminal-input">{esc(ui["terminal"]["input"])}</label>
       <span class="terminal__prompt" aria-hidden="true">$</span>
-      <input id="terminal-input" class="terminal__input" data-terminal-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="{esc_attr(ui["terminal"]["hint"])}" aria-label="{esc_attr(ui["terminal"]["input"])}" />
+      <input id="terminal-input" class="terminal__input" data-terminal-input type="text" role="combobox" aria-expanded="false" aria-controls="terminal-list" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="{esc_attr(ui["terminal"]["hint"])}" aria-label="{esc_attr(ui["terminal"]["input"])}" />
     </form>
   </div>
 </div>

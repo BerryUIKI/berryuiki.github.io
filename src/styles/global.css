@@ -2042,7 +2042,7 @@ html:lang(ko) .hero__title {
 }
 
 .palette__group {
-  flex: 0 0 82px;
+  flex: 0 0 90px;
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--dim);
@@ -2064,10 +2064,22 @@ html:lang(ko) .hero__title {
   display: flex;
   flex-direction: column;
   width: min(640px, 100%);
+  max-height: 90dvh;
   border: 1px solid var(--line);
   background: var(--bg-sunken);
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
   font-family: var(--font-mono);
+}
+
+.terminal .palette__list {
+  max-height: min(28dvh, 200px);
+  margin: 0;
+}
+
+.terminal .palette__label {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .terminal__bar {
@@ -2253,17 +2265,8 @@ html:lang(ko) .hero__title {
 
 /* ---------- Pixel cursor on fine pointers (E7) ---------- */
 @media (hover: hover) and (pointer: fine) {
-  body {
-    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath d='M1 1h1v1h1v1h1v1h1v1h1v1h1v1h1v1H6v2H5v2H4v-2H3V8H2V1z' fill='%23FF5FA2' stroke='%2307080C' stroke-width='0.5'/%3E%3C/svg%3E") 1 1, auto;
-  }
-
-  a,
-  button,
-  summary,
-  [role="option"],
-  [role="tab"],
-  select,
-  label {
+  .item summary,
+  [data-pet-toggle] {
     cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath d='M4 1h1v5h1V3h1v4h1V4h1v5h1v2H4V9H3V6H2V4h1v1h1z' fill='%2349E0C2' stroke='%2307080C' stroke-width='0.5'/%3E%3C/svg%3E") 4 1, pointer;
   }
 
