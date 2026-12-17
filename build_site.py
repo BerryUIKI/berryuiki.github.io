@@ -90,7 +90,9 @@ def lang_switch(locale: str, locale_paths: dict) -> str:
         )
     return (
         f'<details class="lang-switch">'
-        f'<summary aria-label="{esc_attr(t["nav"]["language"])}: {esc_attr(loc["label"])}">{esc(loc["label"])}</summary>'
+        f'<summary aria-label="{esc_attr(t["nav"]["language"])}: {esc_attr(loc["label"])}">'
+        f'<span class="lang-switch__full">{esc(loc["label"])}</span>'
+        f'<span class="lang-switch__short" aria-hidden="true">{esc(loc["short"])}</span></summary>'
         f'<div class="lang-switch__menu" role="group" aria-label="{esc_attr(t["nav"]["language"])}">{"".join(links)}</div>'
         f"</details>"
     )
@@ -409,16 +411,30 @@ document.addEventListener('DOMContentLoaded', function () {
   var nav = document.querySelector('.global-nav');
   var menuToggle = document.getElementById('nav-menu-toggle');
   var mobileNav = document.getElementById('mobile-nav');
+  var langSwitch = document.querySelector('.lang-switch');
 
-  function closeMenu() {
+  function closeMenu(restoreFocus) {
     if (!nav || !menuToggle) return;
+    var wasOpen = nav.classList.contains('is-menu-open');
     nav.classList.remove('is-menu-open');
     menuToggle.setAttribute('aria-expanded', 'false');
     menuToggle.setAttribute('aria-label', menuToggle.getAttribute('data-open-label'));
+    if (wasOpen && restoreFocus) menuToggle.focus();
   }
+
+  function closeLang(restoreFocus) {
+    if (!langSwitch || !langSwitch.open) return;
+    langSwitch.open = false;
+    if (restoreFocus) {
+      var summary = langSwitch.querySelector('summary');
+      if (summary) summary.focus();
+    }
+  }
+
   if (menuToggle && nav) {
     menuToggle.addEventListener('click', function () {
       var open = !nav.classList.contains('is-menu-open');
+      if (open) closeLang(false);
       nav.classList.toggle('is-menu-open', open);
       menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       menuToggle.setAttribute('aria-label', menuToggle.getAttribute(open ? 'data-close-label' : 'data-open-label'));
@@ -430,32 +446,59 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   if (mobileNav) {
     mobileNav.addEventListener('click', function (event) {
-      if (event.target.closest('a')) closeMenu();
+      if (event.target.closest('a')) closeMenu(false);
     });
   }
-  document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape' && nav && nav.classList.contains('is-menu-open')) {
-      closeMenu();
-      if (menuToggle) menuToggle.focus();
-    }
-  });
 
-  // 语言切换（details）与选择记忆
-  var langSwitch = document.querySelector('.lang-switch');
+  // 语言切换（details）与选择记忆：与导航菜单互斥，只保留一个展开。
   if (langSwitch) {
-    document.addEventListener('click', function (event) {
-      if (langSwitch.open && !langSwitch.contains(event.target)) langSwitch.open = false;
-    });
-    document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && langSwitch.open) langSwitch.open = false;
-    });
     var langLinks = langSwitch.querySelectorAll('a[data-lang]');
+
+    // 切换语言时保留当前章节：首页各语言页面共用同一组 section id。
+    function syncLangHash() {
+      var hash = location.hash;
+      if (!hash || !document.querySelector('.hero')) return;
+      for (var j = 0; j < langLinks.length; j++) {
+        var href = (langLinks[j].getAttribute('href') || '').split('#')[0];
+        if (href.charAt(href.length - 1) === '/') langLinks[j].setAttribute('href', href + hash);
+      }
+    }
+    syncLangHash();
+    window.addEventListener('hashchange', syncLangHash);
+
+    langSwitch.addEventListener('toggle', function () {
+      if (langSwitch.open) {
+        closeMenu(false);
+        syncLangHash();
+      }
+    });
     for (var i = 0; i < langLinks.length; i++) {
-      langLinks[i].addEventListener('click', function () {
+      langLinks[i].addEventListener('click', function (event) {
         try { localStorage.setItem('berry-lang', this.getAttribute('data-lang')); } catch (e) {}
+        syncLangHash();
+        if (location.hash && document.querySelector('.hero')) {
+          var href = this.getAttribute('href');
+          if (href && href.charAt(href.length - 1) === '/' && href.indexOf('#') === -1) {
+            event.preventDefault();
+            location.href = href + location.hash;
+          }
+        }
       });
     }
   }
+
+  document.addEventListener('click', function (event) {
+    if (nav && nav.classList.contains('is-menu-open') && !nav.contains(event.target)) closeMenu(false);
+    if (langSwitch && langSwitch.open && !langSwitch.contains(event.target)) langSwitch.open = false;
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape') return;
+    if (nav && nav.classList.contains('is-menu-open')) closeMenu(true);
+    closeLang(true);
+  });
+  document.addEventListener('focusin', function (event) {
+    if (langSwitch && langSwitch.open && !langSwitch.contains(event.target)) langSwitch.open = false;
+  });
 
   // On small screens start the contribution calendar at the most recent weeks.
   var contributionScroll = document.querySelector('.github-activity__scroll');

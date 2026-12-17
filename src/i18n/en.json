@@ -22,8 +22,8 @@
     "title1": "Writing interfaces,",
     "title2": "and agent boundaries.",
     "subtitle": "BerryUIKI. Independent researcher and developer exploring human–AI collaboration: interfaces that follow attention, and where an agent should stop.",
-    "cta1": "Research directions ▸",
-    "cta2": "Get in touch ▸"
+    "cta1": "Research directions ▸",
+    "cta2": "Get in touch ▸"
   },
   "directions": {
     "title": "Research directions",
@@ -194,7 +194,7 @@
   "contact": {
     "title": "Get in touch",
     "subtitle": "Happy to talk about research directions, open-source collaboration, or just say hello.",
-    "cta": "Send an email ▸",
+    "cta": "Send an email ▸",
     "email": "berrywahlberg@gmail.com",
     "emailLabel": "Email",
     "location": "Shanghai, CN"

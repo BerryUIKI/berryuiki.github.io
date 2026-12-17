@@ -22,8 +22,8 @@
     "title1": "Interfaces d'écriture,",
     "title2": "et frontières des agents.",
     "subtitle": "BerryUIKI. Chercheur et développeur indépendant, j'explore la collaboration humain–IA : des interfaces qui suivent l'attention, et le moment où un agent devrait s'arrêter.",
-    "cta1": "Voir les axes de recherche ▸",
-    "cta2": "Me contacter ▸"
+    "cta1": "Voir les axes de recherche ▸",
+    "cta2": "Me contacter ▸"
   },
   "directions": {
     "title": "Axes de recherche",
@@ -194,7 +194,7 @@
   "contact": {
     "title": "Contact",
     "subtitle": "Pour parler d'axes de recherche, de collaboration open source, ou simplement dire bonjour.",
-    "cta": "Envoyer un e-mail ▸",
+    "cta": "Envoyer un e-mail ▸",
     "email": "berrywahlberg@gmail.com",
     "emailLabel": "E-mail",
     "location": "Shanghai, CN"

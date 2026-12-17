@@ -22,8 +22,8 @@
     "title1": "글쓰기 인터페이스,",
     "title2": "에이전트의 경계.",
     "subtitle": "BerryUIKI. 독립 연구자이자 개발자. 사람과 AI의 협업을 살피며, 주의를 따라가는 인터페이스와 에이전트가 멈춰야 할 지점을 탐구합니다.",
-    "cta1": "연구 방향 보기 ▸",
-    "cta2": "연락하기 ▸"
+    "cta1": "연구 방향 보기 ▸",
+    "cta2": "연락하기 ▸"
   },
   "directions": {
     "title": "연구 방향",
@@ -194,7 +194,7 @@
   "contact": {
     "title": "연락하기",
     "subtitle": "연구 방향, 오픈소스 협업, 혹은 그냥 인사도 환영합니다.",
-    "cta": "이메일 보내기 ▸",
+    "cta": "이메일 보내기 ▸",
     "email": "berrywahlberg@gmail.com",
     "emailLabel": "이메일",
     "location": "중국 · 상하이"

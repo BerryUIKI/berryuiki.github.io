@@ -272,6 +272,63 @@ class SiteTests(unittest.TestCase):
         self.assertIn(".github-activity__scroll::-webkit-scrollbar", css)
         self.assertIn("scrollbar-width: none;", css)
 
+    def test_language_switcher_offers_compact_labels(self):
+        for loc in site.LOCALES:
+            self.assertTrue(loc.get("short", "").strip(), loc["code"])
+            self.assertLessEqual(len(loc["short"]), 3, loc["code"])
+        for code in self.codes:
+            source = self.sources[self.home(code)]
+            current = next(loc for loc in site.LOCALES if loc["code"] == code)
+            self.assertIn(
+                f'<span class="lang-switch__full">{site.esc(current["label"])}</span>'
+                f'<span class="lang-switch__short" aria-hidden="true">{site.esc(current["short"])}</span>',
+                source,
+            )
+            for loc in site.LOCALES:
+                self.assertIn(f'data-lang="{loc["code"]}"', source)
+
+    def test_menus_are_mutually_exclusive_and_close_on_escape_or_outside_click(self):
+        js = site.SCRIPT_JS
+        self.assertIn("function closeMenu", js)
+        self.assertIn("function closeLang", js)
+        self.assertIn("if (open) closeLang(false);", js)
+        self.assertIn("if (langSwitch.open)", js)
+        self.assertIn("closeMenu(false);", js)
+        self.assertIn("nav.contains(event.target)", js)
+        self.assertIn("langSwitch.contains(event.target)", js)
+        self.assertIn("event.key !== 'Escape'", js)
+        self.assertIn("menuToggle.focus()", js)
+        self.assertIn("summary.focus()", js)
+
+    def test_language_switch_preserves_section_fragment_on_home_pages(self):
+        js = site.SCRIPT_JS
+        self.assertIn("function syncLangHash", js)
+        self.assertIn("location.hash", js)
+        self.assertIn("document.querySelector('.hero')", js)
+        self.assertIn("split('#')[0]", js)
+        self.assertIn("href + hash", js)
+        self.assertIn("location.href = href + location.hash", js)
+
+    def test_layout_does_not_hide_overflow_and_wraps_long_words(self):
+        css = (site.SRC / "styles" / "global.css").read_text(encoding="utf-8")
+        body_start = css.index("body {")
+        body_block = css[body_start:css.index("}", body_start)]
+        self.assertNotIn("overflow-x: hidden", body_block)
+        for selector in (".hero__title {", ".section-title {", ".direction-card__title {"):
+            start = css.index(selector)
+            block = css[start:css.index("}", start)]
+            self.assertIn("overflow-wrap: break-word;", block, selector)
+        for snippet in (".footer__col a,", "overflow-wrap: anywhere;", ".lang-switch__short",
+                        "@media (max-width: 960px)", "@media (max-width: 380px)",
+                        "html:lang(de) .hero__title"):
+            self.assertIn(snippet, css)
+
+    def test_cta_arrows_stay_with_their_label(self):
+        for code in self.codes:
+            raw = (site.I18N_SRC / f"{code}.json").read_text(encoding="utf-8")
+            self.assertNotIn(" ▸", raw, code)
+            self.assertIn(" ▸", raw, code)
+
     def test_markdown_mixed_link_types(self):
         result = site.inline("[Story](/en/blog/) and [Source](https://github.com/BerryUIKI)")
         self.assertEqual(result, '<a href="/en/blog/">Story</a> and '

@@ -22,8 +22,8 @@
     "title1": "写作界面，",
     "title2": "与 Agent 的边界。",
     "subtitle": "花雨琦 @BerryUIKI。独立研究者与开发者，关注人机协作：界面能不能跟着注意力走，Agent 又该在哪一步停下来。",
-    "cta1": "看看研究方向 ▸",
-    "cta2": "联系我 ▸"
+    "cta1": "看看研究方向 ▸",
+    "cta2": "联系我 ▸"
   },
   "directions": {
     "title": "研究方向",
@@ -194,7 +194,7 @@
   "contact": {
     "title": "联系我",
     "subtitle": "欢迎交流研究方向、开源协作，或者只是打个招呼。",
-    "cta": "写邮件 ▸",
+    "cta": "写邮件 ▸",
     "email": "berrywahlberg@gmail.com",
     "emailLabel": "邮箱",
     "location": "中国 · 上海"

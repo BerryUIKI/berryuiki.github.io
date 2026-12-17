@@ -80,7 +80,6 @@ body {
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
 }
 
 a {
@@ -172,6 +171,7 @@ ol {
 .global-nav__links a {
   font-size: 14px;
   color: var(--dim);
+  white-space: nowrap;
 }
 
 .global-nav__links a:hover {
@@ -205,6 +205,10 @@ ol {
 }
 
 .lang-switch summary::-webkit-details-marker {
+  display: none;
+}
+
+.lang-switch__short {
   display: none;
 }
 
@@ -288,8 +292,9 @@ ol {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  max-width: 100%;
   min-height: 48px;
-  padding: 0 20px;
+  padding: 8px 20px;
   border: 1px solid var(--line);
   background: transparent;
   color: var(--ink);
@@ -297,6 +302,7 @@ ol {
   font-size: 16px;
   line-height: 1.5;
   text-align: center;
+  overflow-wrap: break-word;
   cursor: pointer;
   transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
@@ -416,10 +422,12 @@ html:lang(ko) .btn {
 
 .hero__title {
   font-family: var(--font-pixel);
-  font-size: 40px;
+  font-size: 34px;
   font-weight: 400;
   line-height: 1.45;
   color: var(--ink);
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 .hero__title-line {
@@ -491,6 +499,8 @@ html:lang(ko) .hero__title {
   font-weight: 400;
   line-height: 1.5;
   color: var(--ink);
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 html:lang(zh) .section-title {
@@ -558,6 +568,8 @@ html:lang(ko) .section-title {
   line-height: 1.4;
   color: var(--ink);
   margin-bottom: 10px;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 html:lang(zh) .direction-card__title,
@@ -1098,6 +1110,7 @@ html:lang(ko) .direction-card__title {
   font-size: 14px;
   line-height: 1.6;
   color: var(--dim);
+  overflow-wrap: anywhere;
 }
 
 .footer__col a:hover {
@@ -1298,7 +1311,7 @@ html:lang(ko) .direction-card__title {
 /* ---------- Responsive: 重排，但不把字号缩到网格下限以下 ---------- */
 @media (max-width: 1160px) {
   .hero__title {
-    font-size: 32px;
+    font-size: 30px;
   }
 
   .hero__main {
@@ -1329,6 +1342,11 @@ html:lang(ko) .direction-card__title {
     grid-template-columns: 48px 130px minmax(0, 1fr);
     gap: 16px;
   }
+
+  .footer__top {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
 }
 
 @media (max-width: 900px) {
@@ -1342,7 +1360,7 @@ html:lang(ko) .direction-card__title {
   }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 960px) {
   .hero__main {
     grid-template-columns: 1fr;
     gap: 24px;
@@ -1438,11 +1456,6 @@ html:lang(ko) .direction-card__title {
     grid-template-columns: 1fr;
   }
 
-  .footer__top {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-
   .footer__cols {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1499,12 +1512,39 @@ html:lang(ko) .direction-card__title {
     line-height: 1.5;
   }
 
+  html:lang(de) .hero__title {
+    font-size: clamp(15px, 4.8vw, 20px);
+    line-height: 1.5;
+  }
+
+  .section-title {
+    font-size: 20px;
+  }
+
   .hero__subtitle {
     font-size: 16px;
   }
 
   .btn {
-    padding: 0 14px;
+    padding: 10px 14px;
+  }
+
+  .btn,
+  html:lang(zh) .btn,
+  html:lang(ja) .btn,
+  html:lang(ko) .btn {
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  .lang-switch__full {
+    display: none;
+  }
+
+  .lang-switch__short {
+    display: inline;
   }
 
   .about-stats {
@@ -1520,6 +1560,16 @@ html:lang(ko) .direction-card__title {
 
   .footer__cols {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 380px) {
+  .btn,
+  html:lang(zh) .btn,
+  html:lang(ja) .btn,
+  html:lang(ko) .btn {
+    padding: 10px 10px;
+    font-size: 14px;
   }
 }
 
