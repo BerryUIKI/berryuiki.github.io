@@ -1,9 +1,9 @@
-"""Offline checks for the production build (no browser or third-party packages)."""
+"""Offline checks for the 7-locale production build (no browser or third-party packages)."""
 import contextlib
+import html as html_mod
 import io
 import json
 from collections import Counter
-from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
 import sys
@@ -51,6 +51,18 @@ class Page(HTMLParser):
             self.schema_text.append(data)
 
 
+def flatten(value, prefix=""):
+    """Yield (dotted key, leaf) for recursive JSON structure comparison."""
+    if isinstance(value, dict):
+        for key in sorted(value):
+            yield from flatten(value[key], f"{prefix}.{key}" if prefix else key)
+    elif isinstance(value, list):
+        for item in value:
+            yield from flatten(item, prefix + "[]")
+    else:
+        yield prefix, value
+
+
 class SiteTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -67,72 +79,112 @@ class SiteTests(unittest.TestCase):
                 route = route[:-10]
             cls.sources[route] = path.read_text(encoding="utf-8")
             cls.pages[route] = Page(cls.sources[route])
+        cls.codes = site.LOCALE_CODES
 
-    def test_home_has_no_placeholder_credentials(self):
-        for locale in site.LANGS:
-            source = self.sources[f"/{locale}/"]
-            for term in ("Acme", "Nova Labs", "Pixel Works", "Sarah Kim", "Daniel Chen",
-                         "Mia Zhou", "Placeholder", "占位", "2,000+", "34%", "60%"):
-                self.assertNotIn(term, source)
-            self.assertIn(site.T[locale]["principles"]["title"], source)
-            self.assertIn(site.T[locale]["hero"]["subtitle"], source)
-        self.assertIn("温柔受", self.sources["/zh/"])
+    def home(self, code):
+        return f"/{site.LOCALE_BY_CODE[code]['path']}/"
 
-    def test_repository_counts_are_derived_and_labelled(self):
-        snapshot = site.GITHUB_SNAPSHOT
-        repos = snapshot["repositories"]
-        self.assertEqual(len(repos), len({r["name"] for r in repos}))
-        date.fromisoformat(snapshot["checked_on"])
-        for repo in repos:
-            self.assertEqual(repo["url"], "https://github.com/BerryUIKI/" + repo["name"])
-        counts = [len(repos), sum(not r["isFork"] for r in repos), len(site.CASES)]
-        for locale in site.LANGS:
-            source = self.sources[f"/{locale}/"]
-            for count in counts:
-                self.assertIn(f'class="about-stats__num">{count}</div>', source)
-            self.assertIn(snapshot["checked_on"], source)
-            for label in site.T[locale]["about"]["statsLabels"]:
-                self.assertIn(label, source)
+    def test_seven_locales_with_dedicated_home_and_blog(self):
+        self.assertEqual(self.codes, ["en", "zh", "zh-hant", "ja", "ko", "de", "fr"])
+        for code in self.codes:
+            self.assertIn(self.home(code), self.pages)
+            self.assertIn(f"/{site.LOCALE_BY_CODE[code]['path']}/blog/", self.pages)
 
-    def test_every_story_has_sources_and_bilingual_sections(self):
-        slugs = {case["slug"] for case in site.CASES}
-        self.assertEqual(len(slugs), len(site.CASES))
-        for case in site.CASES:
-            date.fromisoformat(case["checked_on"])
-            self.assertTrue(case["sources"])
-            for locale in site.LANGS:
-                self.assertGreaterEqual(len(case[locale]["story"]), 4)
-                route = f'/{locale}/work/{case["slug"]}/'
-                self.assertIn(route, self.pages)
-                self.assertIn(f'/{locale}/blog/{case[locale]["post"]}/', self.pages)
-                for section in case[locale]["story"]:
-                    self.assertTrue(section["title"])
-                    self.assertTrue(section["paragraphs"])
-        for locale in site.LANGS:
-            for col in site.T[locale]["skills"]["cols"]:
-                self.assertTrue(col["projects"])
-                for project in col["projects"]:
-                    if "slug" in project:
-                        self.assertIn(project["slug"], slugs)
+    def test_every_locale_file_has_the_same_keys_and_placeholders(self):
+        shapes = {}
+        for code in self.codes:
+            data = json.loads((site.I18N_SRC / f"{code}.json").read_text(encoding="utf-8"))
+            shapes[code] = [key for key, _ in flatten(data)]
+            for key, leaf in flatten(data):
+                self.assertIsInstance(leaf, str, (code, key))
+                self.assertTrue(leaf.strip(), (code, key))
+                self.assertNotIn("�", leaf, (code, key))
+        expected = shapes["en"]
+        for code in self.codes:
+            self.assertEqual(shapes[code], expected, code)
+            for placeholder in ("{date}", "{forks}"):
+                raw = (site.I18N_SRC / f"{code}.json").read_text(encoding="utf-8")
+                self.assertIn(placeholder, raw, code)
+            self.assertIn("{total}", (site.I18N_SRC / f"{code}.json").read_text(encoding="utf-8"))
 
-    def test_legacy_case_redirects(self):
-        sitemap = (self.dist / "sitemap.xml").read_text(encoding="utf-8")
-        for case in site.CASES:
-            for alias in case.get("aliases", []):
-                for locale in site.LANGS:
-                    old = f"/{locale}/work/{alias}/"
-                    new = f'/{locale}/work/{case["slug"]}/'
-                    self.assertIn('content="noindex,follow"', self.sources[old])
-                    self.assertIn(f'content="0;url={new}"', self.sources[old])
-                    self.assertIn(f'href="{site.SITE_URL}{new}"', self.sources[old])
-                    self.assertNotIn(old, sitemap)
+    def test_language_switcher_and_hreflang_cover_all_locales(self):
+        for code in self.codes:
+            route = self.home(code)
+            source = self.sources[route]
+            page = self.pages[route]
+            for other in site.LOCALES:
+                target = f'/{other["path"]}/'
+                self.assertIn(f'href="{target}"', source, (route, other["code"]))
+                self.assertIn(f'hreflang="{other["hreflang"]}"', source, (route, other["code"]))
+            alternates = [
+                attrs["href"] for tag, attrs in page.elements
+                if tag == "link" and attrs.get("rel") == "alternate" and attrs.get("hreflang") != "x-default"
+            ]
+            self.assertEqual(len(alternates), len(site.LOCALES), route)
+            self.assertIn('hreflang="x-default"', source, route)
+
+    def test_home_first_screen_is_localized_and_imageless(self):
+        def esc(text):
+            return html_mod.escape(text, quote=True)
+
+        for code in self.codes:
+            t = site.T[code]
+            hero_copy = t["hero"]
+            source = self.sources[self.home(code)]
+            hero = source.split('<section class="hero"', 1)[1].split("</section>", 1)[0]
+            self.assertNotIn("<img", hero, code)
+            self.assertIn(esc(hero_copy["eyebrow"]), hero, code)
+            self.assertIn(esc(hero_copy["title1"]), hero, code)
+            self.assertIn(esc(hero_copy["title2"]), hero, code)
+            self.assertIn(esc(hero_copy["subtitle"]), hero, code)
+            self.assertIn(esc(hero_copy["cta1"]), hero, code)
+            self.assertIn(esc(hero_copy["cta2"]), hero, code)
+            self.assertIn(f'href="/{site.LOCALE_BY_CODE[code]["path"]}/#directions"', hero)
+            self.assertIn(f'href="/{site.LOCALE_BY_CODE[code]["path"]}/#contact"', hero)
+
+    def test_home_sections_and_avatar(self):
+        for code in self.codes:
+            route = self.home(code)
+            page = self.pages[route]
+            source = self.sources[route]
+            for section in ("directions", "about", "skills", "experience", "principles", "notes", "contact"):
+                self.assertIn(section, page.ids, (route, section))
+            about = source.split('<section class="section" id="about">', 1)[1].split("</section>", 1)[0]
+            self.assertIn('/assets/avatar.webp', about, code)
+            self.assertIn(site.T[code]["about"]["portraitAlt"], about, code)
+            self.assertTrue((self.dist / "assets" / "avatar.webp").is_file())
+            self.assertNotIn("<img", source.split("</section>", 1)[0], code)
+
+    def test_old_freelance_and_old_projects_are_gone(self):
+        forbidden = ("SEND IDEA", "I SHIP CODE", "END TO END", "Taleno", "Berry AI Studio", "Axiara",
+                     "OPEN FOR NEW", "过程不黑箱", "先方案后报价", "方案先行", "分期付款", "源码归你")
+        for route, source in self.sources.items():
+            for term in forbidden:
+                self.assertNotIn(term, source, (route, term))
+        for stale in ("/en/work/taleno/", "/zh/work/taleno/", "/en/blog/hello-world/", "/en/blog/local-first-writing/"):
+            self.assertNotIn(stale, self.sources)
+            self.assertNotIn(stale, (self.dist / "sitemap.xml").read_text(encoding="utf-8"))
+        self.assertEqual([p for p in self.pages if "/work/" in p], [])
+
+    def test_contact_is_the_only_call_to_action_beyond_directions(self):
+        for code in self.codes:
+            source = self.sources[self.home(code)]
+            self.assertIn('href="mailto:berrywahlberg@gmail.com"', source)
+            self.assertIn('href="https://github.com/BerryUIKI"', source)
+            self.assertIn('href="https://x.com/BerryUIKI"', source)
+            self.assertIn(site.T[code]["contact"]["cta"], source)
+
+    def test_blog_is_empty_in_every_locale(self):
+        self.assertEqual(site.load_posts(), [])
+        for code in self.codes:
+            route = f"/{site.LOCALE_BY_CODE[code]['path']}/blog/"
+            self.assertIn(site.T[code]["blog"]["empty"], self.sources[route], code)
+            self.assertIn(site.T[code]["blog"]["empty"], self.sources[self.home(code)], code)
 
     def test_internal_links_fragments_and_assets(self):
         for route, page in self.pages.items():
             self.assertFalse([key for key, n in Counter(page.ids).items() if n > 1], route)
             for href in page.links + page.assets:
-                # Absolute project websites share the GitHub Pages origin but live
-                # in other repositories, outside this site's build.
                 if not href.startswith(("/", "#")) or href.startswith("//"):
                     continue
                 target = urlsplit(urljoin(site.SITE_URL + route, href))
@@ -146,7 +198,7 @@ class SiteTests(unittest.TestCase):
     def test_indexable_pages_have_complete_metadata(self):
         for route, page in self.pages.items():
             source = self.sources[route]
-            if route in ("/", "/m/") or 'content="noindex,follow"' in source:
+            if route in ("/", "/m/") or 'content="noindex' in source:
                 continue
             self.assertEqual(sum(tag == "h1" for tag, _ in page.elements), 1, route)
             self.assertIn(f'rel="canonical" href="{site.SITE_URL}{route}"', source)
@@ -154,41 +206,51 @@ class SiteTests(unittest.TestCase):
             self.assertIn('property="og:image"', source)
             schema = json.loads("".join(page.schema_text))
             expected_url = site.SITE_URL if schema["@type"] == "Person" else site.SITE_URL + route
-            self.assertEqual(schema["url"], expected_url)
+            self.assertEqual(schema["url"], expected_url, route)
             self.assertIn("main-content", page.ids)
             for tag, attrs in page.elements:
                 if tag == "link" and attrs.get("rel") == "alternate":
                     self.assertIn(urlsplit(attrs["href"]).path, self.pages, route)
 
-    def test_blog_pairs_and_revision_dates(self):
-        posts = site.load_posts()
-        pairs = Counter((p["translation"], p["lang"]) for p in posts)
-        self.assertTrue(all(n == 1 for n in pairs.values()))
-        for post in posts:
-            source = self.sources[f'/{post["lang"]}/blog/{post["slug"]}/']
-            self.assertGreaterEqual(post["updated"], post["date"])
-            schema = json.loads("".join(Page(source).schema_text))
-            self.assertEqual(schema["datePublished"], post["date"].isoformat())
-            self.assertEqual(schema["dateModified"], post["updated"].isoformat())
-            self.assertNotRegex(post["body"], r"\[[^\]]+\]\((?:https?://|/)")
-            for other in posts:
-                if other["translation"] == post["translation"]:
-                    path = f'/{other["lang"]}/blog/{other["slug"]}/'
-                    self.assertIn(f'href="{path}" lang="{other["lang"]}"', source)
-                    self.assertIn(site.SITE_URL + path, source)
-            self.assertEqual(sum(p["translation"] == post["translation"] for p in posts), len(site.LANGS))
-
-    def test_sitemap_only_lists_current_pages(self):
+    def test_sitemap_lists_all_locales_and_only_current_pages(self):
         tree = ET.fromstring((self.dist / "sitemap.xml").read_text(encoding="utf-8"))
         urls = [node.text for node in tree.findall(".//{*}loc")]
         self.assertEqual(len(urls), len(set(urls)))
-        for url in urls:
-            self.assertIn(urlsplit(url).path, self.pages)
+        paths = [urlsplit(url).path for url in urls]
+        self.assertEqual(len(paths), len(self.codes) * 2)
+        for code in self.codes:
+            self.assertIn(self.home(code), paths)
+            self.assertIn(f"/{site.LOCALE_BY_CODE[code]['path']}/blog/", paths)
+        for path in paths:
+            self.assertIn(path, self.pages)
+
+    def test_multilingual_404(self):
+        source = self.sources["/404.html"]
+        self.assertIn('name="robots" content="noindex,follow"', source)
+        for loc in site.LOCALES:
+            self.assertIn(f'href="/{loc["path"]}/"', source)
+        self.assertIn("main-content", self.pages["/404.html"].ids)
+
+    def test_home_has_no_motion_or_theme_switcher(self):
+        js = (self.dist / "script.js").read_text(encoding="utf-8")
+        for forbidden in ("theme-toggle", "scroll-progress", "startViewTransition", "IntersectionObserver",
+                          "requestAnimationFrame", "data-tilt", "addEventListener('scroll'"):
+            self.assertNotIn(forbidden, js)
+        for code in self.codes:
+            source = self.sources[self.home(code)]
+            self.assertNotIn("theme-toggle", source)
+            self.assertNotIn("scroll-progress", source)
+            self.assertNotIn("hero__img", source)
+
+    def test_fonts_are_ofl_and_no_zpix_is_published(self):
+        self.assertTrue((self.dist / "fonts" / "PressStart2P.ttf").is_file())
+        self.assertTrue((self.dist / "fonts" / "OFL-PressStart2P.txt").is_file())
+        self.assertFalse([p for p in self.dist.rglob("*") if "zpix" in p.name.lower()])
 
     def test_markdown_mixed_link_types(self):
-        result = site.inline("[Story](/en/work/taleno/) and [Source](https://github.com/BerryUIKI/Taleno)")
-        self.assertEqual(result, '<a href="/en/work/taleno/">Story</a> and '
-                         '<a href="https://github.com/BerryUIKI/Taleno" target="_blank" rel="noopener">Source</a>')
+        result = site.inline("[Story](/en/blog/) and [Source](https://github.com/BerryUIKI)")
+        self.assertEqual(result, '<a href="/en/blog/">Story</a> and '
+                         '<a href="https://github.com/BerryUIKI" target="_blank" rel="noopener">Source</a>')
         for unsafe in ("javascript:alert", "//example.com", "data:text/html,test"):
             self.assertNotIn("<a ", site.inline(f"[Unsafe]({unsafe})"))
 

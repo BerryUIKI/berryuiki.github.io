@@ -1,0 +1,213 @@
+{
+  "meta": {
+    "title": "BerryUIKI — Interfaces d'écriture et frontières des agents",
+    "description": "Site personnel de BerryUIKI, chercheur et développeur indépendant : interfaces d'écriture et de collaboration humain–IA, et la question de savoir où un agent doit s'arrêter."
+  },
+  "nav": {
+    "directions": "Directions",
+    "about": "À propos",
+    "skills": "Compétences",
+    "experience": "Questions",
+    "notes": "Notes",
+    "contact": "Contact",
+    "language": "Langue",
+    "openMenu": "Ouvrir le menu de navigation",
+    "closeMenu": "Fermer le menu de navigation",
+    "primary": "Navigation principale",
+    "home": "Accueil",
+    "skip": "Aller au contenu principal"
+  },
+  "hero": {
+    "eyebrow": "$ whoami",
+    "title1": "Interfaces d'écriture,",
+    "title2": "et frontières des agents.",
+    "subtitle": "BerryUIKI. Chercheur et développeur indépendant, j'explore la collaboration humain–IA : des interfaces qui suivent l'attention, et le moment où un agent devrait s'arrêter.",
+    "cta1": "Voir les axes de recherche ▸",
+    "cta2": "Me contacter ▸"
+  },
+  "directions": {
+    "title": "Axes de recherche",
+    "subtitle": "Trois axes vers lesquels je reviens sans cesse, et les leçons pratiques tirées d'outils que j'ai construits.",
+    "items": [
+      {
+        "n": "01",
+        "title": "Une interface peut-elle suivre l'attention ?",
+        "desc": "Lire un texte, rédiger, vérifier la syntaxe demandent chacun une concentration différente. J'aimerais que ces passages donnent l'impression de travailler sur un seul document, plutôt que de manipuler trois outils séparés.",
+        "notesLabel": "Note de terrain",
+        "notes": "J'ai construit un outil d'écriture de bureau local-first où les vues lecture, écriture et source partageaient un même document et un même état non enregistré ; l'enregistrement écrivait d'abord un fichier temporaire avant de remplacer l'original. La leçon : retrouver sa phrase après avoir changé de vue compte plus qu'un bouton de mode supplémentaire."
+      },
+      {
+        "n": "02",
+        "title": "Comment revenir à une série d'essais ?",
+        "desc": "Un prompt produit une série d'essais, pas une seule image. J'aimerais que les variantes liées soient faciles à retrouver, à comparer et à suivre.",
+        "notesLabel": "Note de terrain",
+        "notes": "J'ai construit un espace de travail local pour examiner des images générées par IA : filtrer par contenu du prompt, parcourir en grille ou en tableau, utiliser Quick Look avec les flèches du clavier et consigner ses choix par favoris et notes. La leçon : trouver une image est le point de départ ; revenir à la série d'essais est le plus difficile. Filtrer réduit une collection — ce n'est pas un regroupement automatique."
+      },
+      {
+        "n": "03",
+        "title": "Où un agent devrait-il s'arrêter ?",
+        "desc": "Rassembler des informations et aider à préparer un devis est un travail ; décider ce qui compte comme prix officiel en est un autre. Je veux écrire cette frontière et l'appliquer dans les permissions des données.",
+        "notesLabel": "Note de terrain",
+        "notes": "J'ai construit un espace de travail agent pour le calcul de coûts et les devis, séparant références officielles, documents historiques et informations de marché en trois couches aux droits d'écriture distincts. L'agent peut rassembler et vérifier, mais il ne peut pas réécrire en silence un prix officiel. La leçon : des résultats traçables et un point de décision humain clair valent plus qu'une automatisation complète."
+      }
+    ]
+  },
+  "about": {
+    "title": "À propos",
+    "subtitle": "Basé à Shanghai. Curieux de comprendre comment les choses fonctionnent — et comment elles pourraient mieux fonctionner.",
+    "p1": "Je suis BerryUIKI, chercheur et développeur indépendant. J'aime fabriquer des outils parce qu'une petite amélioration peut changer le ressenti de toute une tâche : moins de répétitions, un fichier facile à retrouver, une idée qu'on peut reprendre. J'aime aussi suivre une idée jusqu'au bout, d'un bouton de l'interface au code qui se trouve dessous.",
+    "p2": "Je suis attentif aux détails discrets : un enregistrement donne-t-il une sensation sûre, un raccourci préserve-t-il le fil de la pensée, un résultat d'IA montre-t-il d'où il vient ? Ces temps-ci, je reviens sans cesse à deux questions : comment une interface peut suivre l'attention d'une personne, et où doit s'arrêter la marge d'action d'un agent.",
+    "statsLabels": [
+      "Dépôts publics",
+      "Dépôts non fork",
+      "Contributions sur un an"
+    ],
+    "statsNote": "Instantané GitHub · {date}. Comprend {forks} forks, ainsi que des dépôts archivés et vides. Le nombre de dépôts n'est pas un nombre de produits livrés ; les contributions sont l'activité publique sur GitHub.",
+    "chips": [
+      "Bélier",
+      "ENFP · Happy Pup",
+      "Gentle Bottom"
+    ],
+    "portraitLabel": "PORTRAIT / 01",
+    "portraitAlt": "Portrait de BerryUIKI"
+  },
+  "heatmap": {
+    "heading": "Activité sur GitHub",
+    "summary": "Cette année · {total} contributions",
+    "source": "Voir sur GitHub",
+    "scrollAria": "Calendrier des contributions GitHub, défilement horizontal",
+    "hint": "Faites défiler pour voir l'année",
+    "synced": "Synchronisé le {date} UTC · Mis à jour à la publication",
+    "less": "Moins",
+    "more": "Plus",
+    "months": [
+      "janv.",
+      "févr.",
+      "mars",
+      "avr.",
+      "mai",
+      "juin",
+      "juil.",
+      "août",
+      "sept.",
+      "oct.",
+      "nov.",
+      "déc."
+    ],
+    "weekdays": [
+      "lun",
+      "mer",
+      "ven"
+    ],
+    "dayLabel": "{date} · {count} contributions",
+    "chartDesc": "{range}. Les niveaux de couleur représentent les contributions quotidiennes."
+  },
+  "skills": {
+    "title": "Compétences",
+    "subtitle": "Les outils que j'utilise, et ce à quoi ils me servent.",
+    "cols": [
+      {
+        "title": "Bureau et fichiers locaux",
+        "items": [
+          "Tauri 2 · Rust",
+          "Écritures atomiques et stockage local",
+          "Index locaux SQLite"
+        ]
+      },
+      {
+        "title": "Édition et interaction",
+        "items": [
+          "SolidJS · Milkdown / ProseMirror",
+          "Vue 3 · grilles virtualisées",
+          "Vues lecture, écriture et source"
+        ]
+      },
+      {
+        "title": "Agents et services",
+        "items": [
+          "Python · FastAPI · LangGraph",
+          "Couches de données et droits d'écriture",
+          "Orchestration de flux et vérifications"
+        ]
+      },
+      {
+        "title": "Petits outils web",
+        "items": [
+          "HTML · CSS · JavaScript",
+          "Canvas · coordonnées et annotations",
+          "Exports JSON et SVG"
+        ]
+      }
+    ]
+  },
+  "experience": {
+    "title": "Ce que j'explore",
+    "subtitle": "Quelques questions sans réponse toute faite — et l'origine des axes ci-dessus.",
+    "items": [
+      {
+        "area": "Écriture",
+        "title": "L'interface peut-elle suivre l'attention ?",
+        "desc": "Lire, rédiger et vérifier la syntaxe demandent des concentrations différentes. J'aimerais que ces transitions ressemblent à un seul document plutôt qu'à trois outils séparés."
+      },
+      {
+        "area": "Création",
+        "title": "Comment revenir à une série d'essais ?",
+        "desc": "Un prompt peut produire beaucoup d'images. J'aimerais faciliter le retour aux essais liés, la comparaison des versions et le suivi de celles qui valent d'être continuées."
+      },
+      {
+        "area": "Travailler avec l'IA",
+        "title": "Où un agent devrait-il s'arrêter ?",
+        "desc": "Rassembler des informations et aider à préparer un devis, c'est une chose ; décider ce qui compte comme prix officiel en est une autre. J'explore comment rendre cette frontière explicite et l'appliquer dans les permissions des outils."
+      }
+    ]
+  },
+  "principles": {
+    "kicker": "// 05 Principes",
+    "title": "Ce qui compte pour moi quand je fabrique un outil",
+    "subtitle": "Quelques préférences qui façonnent les outils que je veux créer.",
+    "items": [
+      {
+        "title": "Votre travail doit rester le vôtre.",
+        "desc": "J'aime les fichiers ordinaires, les exports compréhensibles et les façons d'avancer sans tout recommencer. Un outil doit être assez utile pour qu'on reste par choix."
+      },
+      {
+        "title": "Les petites interactions méritent du soin.",
+        "desc": "Enregistrer, changer de vue, retrouver quelque chose — cela arrive toute la journée. L'interface doit rendre cet état clair sans réclamer sans cesse votre attention."
+      },
+      {
+        "title": "Garder la profondeur. Dégager le chemin.",
+        "desc": "Simple ne veut pas dire amputé. Une puissance utile peut vivre un cran plus loin, prête au besoin, sans écraser la tâche en cours."
+      }
+    ]
+  },
+  "blog": {
+    "title": "Notes",
+    "sub": "Quelques notes de temps en temps sur les interfaces, les outils et les frontières des agents.",
+    "back": "Retour aux notes",
+    "empty": "Aucune note pour le moment.",
+    "latest": "Carnet de notes",
+    "all": "Lire toutes les notes",
+    "read": "Lire la note"
+  },
+  "contact": {
+    "title": "Contact",
+    "subtitle": "Pour parler d'axes de recherche, de collaboration open source, ou simplement dire bonjour.",
+    "cta": "Envoyer un e-mail ▸",
+    "email": "berrywahlberg@gmail.com",
+    "emailLabel": "E-mail",
+    "location": "Shanghai, CN"
+  },
+  "footer": {
+    "tagline": "Explorer les interfaces d'écriture et les frontières des agents, tout en fabriquant des outils.",
+    "navTitle": "Navigation",
+    "socialTitle": "Réseaux",
+    "contactTitle": "Contact",
+    "copyright": "© 2026 BerryUIKI · Built with pixels & caffeine.",
+    "signature": "BerryUIKI"
+  },
+  "notFound": {
+    "title": "Cette page s'est perdue.",
+    "body": "Revenir à l'accueil.",
+    "home": "Accueil"
+  }
+}

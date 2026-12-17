@@ -1,0 +1,213 @@
+{
+  "meta": {
+    "title": "BerryUIKI — Schreiboberflächen und die Grenzen von Agenten",
+    "description": "Persönliche Website von BerryUIKI, unabhängiger Forscher und Entwickler: Schnittstellen für Schreiben und Mensch-KI-Zusammenarbeit und die Frage, wo ein Agent anhalten sollte."
+  },
+  "nav": {
+    "directions": "Richtungen",
+    "about": "Über mich",
+    "skills": "Fähigkeiten",
+    "experience": "Fragen",
+    "notes": "Notizen",
+    "contact": "Kontakt",
+    "language": "Sprache",
+    "openMenu": "Navigationsmenü öffnen",
+    "closeMenu": "Navigationsmenü schließen",
+    "primary": "Hauptnavigation",
+    "home": "Startseite",
+    "skip": "Zum Hauptinhalt springen"
+  },
+  "hero": {
+    "eyebrow": "$ whoami",
+    "title1": "Schreiboberflächen,",
+    "title2": "und die Grenzen von Agenten.",
+    "subtitle": "BerryUIKI. Unabhängiger Forscher und Entwickler. Ich erforsche Mensch-KI-Zusammenarbeit: Oberflächen, die der Aufmerksamkeit folgen, und die Frage, wo ein Agent anhalten sollte.",
+    "cta1": "Forschungsrichtungen ansehen ▸",
+    "cta2": "Kontakt aufnehmen ▸"
+  },
+  "directions": {
+    "title": "Forschungsrichtungen",
+    "subtitle": "Drei Richtungen, zu denen ich immer wieder zurückkehre – und was ich beim Bauen von Werkzeugen praktisch gelernt habe.",
+    "items": [
+      {
+        "n": "01",
+        "title": "Kann eine Oberfläche der Aufmerksamkeit folgen?",
+        "desc": "Lesen, Entwerfen und Syntaxprüfung verlangen unterschiedliche Konzentration. Ich möchte, dass diese Wechsel sich anfühlen wie die Arbeit an einem Dokument – nicht wie der Wechsel zwischen drei getrennten Werkzeugen.",
+        "notesLabel": "Praxisnotiz",
+        "notes": "Ich habe ein lokal-first Desktop-Schreibwerkzeug gebaut, in dem Lese-, Schreib- und Quellansicht sich ein Dokument und einen ungespeicherten Zustand teilen; beim Speichern wird zuerst in eine temporäre Datei geschrieben und dann das Original ersetzt. Die Lehre: Nach dem Ansichtswechsel wieder beim eigenen Satz anzukommen ist wichtiger als noch eine Modus-Schaltfläche."
+      },
+      {
+        "n": "02",
+        "title": "Wie kehrt man zu einer Gruppe von Versuchen zurück?",
+        "desc": "Ein Prompt erzeugt eine Gruppe von Versuchen, nicht ein einzelnes Bild. Verwandte Varianten sollen wieder auffindbar, vergleichbar und nachverfolgbar sein.",
+        "notesLabel": "Praxisnotiz",
+        "notes": "Ich habe eine lokale Arbeitsumgebung zum Sichten KI-generierter Bilder gebaut: Filtern nach Prompt-Inhalt, Raster- oder Tabellenansicht, Quick Look mit Pfeiltasten und Auswahl über Favoriten und Bewertungen. Die Lehre: Ein Bild zu finden ist der Anfang; zur Gruppe der Versuche zurückzukehren ist der schwierige Teil. Filtern engt eine Sammlung ein – es ist keine automatische Gruppierung."
+      },
+      {
+        "n": "03",
+        "title": "Wo sollte ein Agent anhalten?",
+        "desc": "Informationen sammeln und ein Angebot vorbereiten ist das eine; zu entscheiden, was als offizieller Preis gilt, das andere. Diese Grenze möchte ich aufschreiben und in Datenrechten durchsetzen.",
+        "notesLabel": "Praxisnotiz",
+        "notes": "Ich habe eine Agent-Arbeitsumgebung für Kostenabfragen und Angebote gebaut, die offizielle Grundlagen, historische Referenzen und Marktinformationen in drei Schichten mit unterschiedlichen Schreibrechten trennt. Der Agent darf sammeln und prüfen, aber keinen offiziellen Preis still überschreiben. Die Lehre: Nachvollziehbare Ergebnisse und ein klarer menschlicher Entscheidungspunkt sind mehr wert als volle Automatisierung."
+      }
+    ]
+  },
+  "about": {
+    "title": "Über mich",
+    "subtitle": "In Shanghai zu Hause. Neugierig darauf, wie Dinge funktionieren – und wie sie besser funktionieren könnten.",
+    "p1": "Ich bin BerryUIKI, unabhängiger Forscher und Entwickler. Ich baue gern Werkzeuge, weil eine kleine Verbesserung das Gefühl einer ganzen Aufgabe ändern kann: weniger Wiederholungen, eine Datei, die leicht zu finden ist, ein Gedanke, den man wieder aufnehmen kann. Ich folge einer Idee auch gern bis ganz nach unten – von einer Schaltfläche in der Oberfläche bis zum Code darunter.",
+    "p2": "Bei leisen Details bin ich genau: Fühlt sich ein Speichern verlässlich an, hält eine Tastenkombination den Gedankengang zusammen, zeigt ein KI-Ergebnis, woher es stammt? Zuletzt beschäftigen mich zwei Fragen: Wie kann eine Oberfläche der Aufmerksamkeit eines Menschen folgen – und wo endet der Handlungsspielraum eines Agenten?",
+    "statsLabels": [
+      "Öffentliche Repositories",
+      "Nicht-Fork-Repositories",
+      "Beiträge im letzten Jahr"
+    ],
+    "statsNote": "GitHub-Snapshot · {date}. Enthält {forks} Forks sowie archivierte und leere Repositories. Repository-Zahlen sind keine Anzahl fertiger Produkte; Beiträge sind öffentliche GitHub-Aktivität.",
+    "chips": [
+      "Widder",
+      "ENFP · Happy Pup",
+      "Gentle Bottom"
+    ],
+    "portraitLabel": "PORTRAIT / 01",
+    "portraitAlt": "Porträt von BerryUIKI"
+  },
+  "heatmap": {
+    "heading": "Aktiv auf GitHub",
+    "summary": "Letztes Jahr · {total} Beiträge",
+    "source": "Auf GitHub ansehen",
+    "scrollAria": "GitHub-Beitragskalender, horizontal scrollbar",
+    "hint": "Horizontal scrollen für das ganze Jahr",
+    "synced": "{date} UTC synchronisiert · Wird bei Veröffentlichung aktualisiert",
+    "less": "Weniger",
+    "more": "Mehr",
+    "months": [
+      "Jan",
+      "Feb",
+      "Mär",
+      "Apr",
+      "Mai",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Okt",
+      "Nov",
+      "Dez"
+    ],
+    "weekdays": [
+      "Mo",
+      "Mi",
+      "Fr"
+    ],
+    "dayLabel": "{date} · {count} Beiträge",
+    "chartDesc": "{range}. Farbstufen zeigen die Beiträge pro Tag."
+  },
+  "skills": {
+    "title": "Fähigkeiten",
+    "subtitle": "Die Werkzeuge, zu denen ich greife – und wofür ich sie nutze.",
+    "cols": [
+      {
+        "title": "Desktop & lokale Dateien",
+        "items": [
+          "Tauri 2 · Rust",
+          "Atomares Schreiben und lokale Dateispeicherung",
+          "SQLite-Indizes lokal"
+        ]
+      },
+      {
+        "title": "Bearbeitung & Interaktion",
+        "items": [
+          "SolidJS · Milkdown / ProseMirror",
+          "Vue 3 · virtualisierte Raster",
+          "Lese-, Schreib- und Quellansichten"
+        ]
+      },
+      {
+        "title": "Agenten & Dienste",
+        "items": [
+          "Python · FastAPI · LangGraph",
+          "Datenschichten und Schreibrechte",
+          "Workflow-Orchestrierung und Prüfungen"
+        ]
+      },
+      {
+        "title": "Kleine Web-Werkzeuge",
+        "items": [
+          "HTML · CSS · JavaScript",
+          "Canvas · Koordinaten und Anmerkungen",
+          "JSON- und SVG-Export"
+        ]
+      }
+    ]
+  },
+  "experience": {
+    "title": "Woran ich gerade arbeite",
+    "subtitle": "Ein paar Fragen ohne feste Antworten – und der Ursprung der Richtungen oben.",
+    "items": [
+      {
+        "area": "Schreiben",
+        "title": "Kann die Oberfläche der Aufmerksamkeit folgen?",
+        "desc": "Lesen, Entwerfen und Syntaxprüfung brauchen unterschiedliche Aufmerksamkeit. Ich möchte, dass diese Übergänge sich wie ein Dokument anfühlen und nicht wie drei getrennte Werkzeuge."
+      },
+      {
+        "area": "Gestalten",
+        "title": "Wie kehrt man zu einer Gruppe von Versuchen zurück?",
+        "desc": "Ein Prompt kann viele Bilder erzeugen. Ich möchte es leichter machen, zu verwandten Versuchen zurückzukehren, die Varianten durchzusehen und die weiterzuverfolgen, die sich lohnen."
+      },
+      {
+        "area": "Arbeit mit KI",
+        "title": "Wo sollte ein Agent anhalten?",
+        "desc": "Informationen sammeln und ein Angebot vorbereiten ist das eine; zu entscheiden, was als offizieller Preis gilt, das andere. Ich erforsche, wie man diese Grenze explizit macht und in Werkzeugrechten umsetzt."
+      }
+    ]
+  },
+  "principles": {
+    "kicker": "// 05 Prinzipien",
+    "title": "Was mir beim Bauen von Werkzeugen wichtig ist",
+    "subtitle": "Ein paar Vorlieben, die prägen, welche Werkzeuge ich bauen möchte.",
+    "items": [
+      {
+        "title": "Deine Arbeit soll deine bleiben.",
+        "desc": "Ich mag gewöhnliche Dateien, verständliche Exporte und Wege weiterzugehen, ohne neu anzufangen. Ein Werkzeug sollte gut genug sein, dass man bleibt, weil man will."
+      },
+      {
+        "title": "Kleine Interaktionen verdienen Sorgfalt.",
+        "desc": "Speichern, Ansichten wechseln, etwas wiederfinden – das passiert den ganzen Tag. Die Oberfläche soll ihren Zustand klar machen, ohne ständig Aufmerksamkeit zu verlangen."
+      },
+      {
+        "title": "Tiefe behalten, den Weg freihalten.",
+        "desc": "Einfach muss nicht beschnitten heißen. Nützliche Stärke kann einen Schritt tiefer liegen, bereit, wenn man sie braucht, ohne die aktuelle Aufgabe zu verdrängen."
+      }
+    ]
+  },
+  "blog": {
+    "title": "Notizen",
+    "sub": "Gelegentliche Notizen zu Oberflächen, Werkzeugen und den Grenzen von Agenten.",
+    "back": "Zurück zu den Notizen",
+    "empty": "Noch keine Notizen.",
+    "latest": "Aus dem Notizbuch",
+    "all": "Alle Notizen lesen",
+    "read": "Notiz lesen"
+  },
+  "contact": {
+    "title": "Kontakt",
+    "subtitle": "Gern über Forschungsrichtungen, Open-Source-Zusammenarbeit oder einfach so plaudern.",
+    "cta": "E-Mail schreiben ▸",
+    "email": "berrywahlberg@gmail.com",
+    "emailLabel": "E-Mail",
+    "location": "Shanghai, CN"
+  },
+  "footer": {
+    "tagline": "Ich erforsche Schreiboberflächen und die Grenzen von Agenten – und baue dabei Werkzeuge.",
+    "navTitle": "Navigation",
+    "socialTitle": "Sozial",
+    "contactTitle": "Kontakt",
+    "copyright": "© 2026 BerryUIKI · Built with pixels & caffeine.",
+    "signature": "BerryUIKI"
+  },
+  "notFound": {
+    "title": "Diese Seite ist verschwunden.",
+    "body": "Zurück zur Startseite.",
+    "home": "Zur Startseite"
+  }
+}

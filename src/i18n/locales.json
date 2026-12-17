@@ -1,0 +1,12 @@
+{
+  "default": "en",
+  "locales": [
+    { "code": "en", "path": "en", "htmlLang": "en", "hreflang": "en", "label": "English" },
+    { "code": "zh", "path": "zh", "htmlLang": "zh-Hans", "hreflang": "zh-Hans", "label": "简体中文" },
+    { "code": "zh-hant", "path": "zh-hant", "htmlLang": "zh-Hant", "hreflang": "zh-Hant", "label": "繁體中文" },
+    { "code": "ja", "path": "ja", "htmlLang": "ja", "hreflang": "ja", "label": "日本語" },
+    { "code": "ko", "path": "ko", "htmlLang": "ko", "hreflang": "ko", "label": "한국어" },
+    { "code": "de", "path": "de", "htmlLang": "de", "hreflang": "de", "label": "Deutsch" },
+    { "code": "fr", "path": "fr", "htmlLang": "fr", "hreflang": "fr", "label": "Français" }
+  ]
+}

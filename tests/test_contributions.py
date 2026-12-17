@@ -85,10 +85,12 @@ class ContributionTests(unittest.TestCase):
     def test_svg_contains_real_dates_levels_and_accessible_summary(self):
         snapshot = contributions.load_snapshot()
         total = sum(day["count"] for day in snapshot["days"])
-        for locale in site.LANGS:
+        for locale in site.LOCALE_CODES:
             result = site.render_contributions(locale)
+            t = site.T[locale]["heatmap"]
             self.assertEqual(result.count('class="github-activity__day"'), len(snapshot["days"]))
-            self.assertIn(f"{total:,}", result)
+            self.assertIn(t["summary"].format(total=f"{total:,}"), result)
+            self.assertIn(t["heading"], result)
             self.assertIn('role="img" aria-labelledby="github-chart-title github-chart-desc"', result)
             self.assertIn('tabindex="0" role="region"', result)
             for day in snapshot["days"]:
@@ -99,8 +101,10 @@ class ContributionTests(unittest.TestCase):
             self.assertEqual(len(points), len(snapshot["days"]))
             for iso_date, x, y in points:
                 weekday = (date.fromisoformat(iso_date).weekday() + 1) % 7
-                self.assertEqual(int(y), 30 + weekday * 16)
-                self.assertGreaterEqual(int(x), 36)
+                self.assertEqual(int(y), site.HEAT_Y0 + weekday * site.HEAT_PITCH)
+                self.assertGreaterEqual(int(x), site.HEAT_X0)
+            self.assertIn(f'width="{site.HEAT_CELL}" height="{site.HEAT_CELL}"', result)
+            self.assertNotIn('rx="', result)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,213 @@
+{
+  "meta": {
+    "title": "BerryUIKI — Writing interfaces and agent boundaries",
+    "description": "Personal site of BerryUIKI, an independent researcher and developer exploring writing and human–AI collaboration interfaces, and where agents should stop."
+  },
+  "nav": {
+    "directions": "Directions",
+    "about": "About",
+    "skills": "Capabilities",
+    "experience": "Questions",
+    "notes": "Notes",
+    "contact": "Contact",
+    "language": "Language",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "primary": "Primary navigation",
+    "home": "Home",
+    "skip": "Skip to main content"
+  },
+  "hero": {
+    "eyebrow": "$ whoami",
+    "title1": "Writing interfaces,",
+    "title2": "and agent boundaries.",
+    "subtitle": "BerryUIKI. Independent researcher and developer exploring human–AI collaboration: interfaces that follow attention, and where an agent should stop.",
+    "cta1": "Research directions ▸",
+    "cta2": "Get in touch ▸"
+  },
+  "directions": {
+    "title": "Research directions",
+    "subtitle": "Three directions I keep returning to, and the practical lessons from tools I have built along the way.",
+    "items": [
+      {
+        "n": "01",
+        "title": "Can an interface follow your attention?",
+        "desc": "Reading through, drafting, and checking syntax each ask for a different kind of focus. I want those shifts to feel like working on one document, not operating three separate tools.",
+        "notesLabel": "Field notes",
+        "notes": "I built a local-first desktop writing tool where reading, writing, and source views shared one document and one unsaved state; saving wrote to a temporary file before replacing the original. The lesson: getting back to your sentence after switching views matters more than another mode button."
+      },
+      {
+        "n": "02",
+        "title": "How do you return to a set of attempts?",
+        "desc": "One prompt produces a set of attempts, not a single image. I want related variations to be easy to find again, compare, and keep track of.",
+        "notesLabel": "Field notes",
+        "notes": "I built a local workspace for reviewing AI-generated images: filter by prompt content, browse in a grid or table, use Quick Look with arrow-key navigation, and record choices with favorites and ratings. The lesson: finding one image is the starting point; getting back to the set of attempts is the hard part. Filtering narrows a collection — it is not automatic grouping."
+      },
+      {
+        "n": "03",
+        "title": "Where should an agent stop?",
+        "desc": "Gathering information and helping with a quote is one job; deciding what counts as an official price is another. I want that boundary written down and enforced in data permissions.",
+        "notesLabel": "Field notes",
+        "notes": "I built an agent workspace for costing and quotations that separated official baselines, historical references, and market information into three layers with distinct write permissions. The agent can gather and check; it cannot silently rewrite an official price. The lesson: traceable results and a clear human decision point are worth more than full automation."
+      }
+    ]
+  },
+  "about": {
+    "title": "About",
+    "subtitle": "Based in Shanghai. Curious about how things work, and how they could work better.",
+    "p1": "I'm BerryUIKI, an independent researcher and developer. I like making tools because a small improvement can change the feel of an entire task: fewer repeated steps, a file that is easy to find, an idea you can pick up again. I also like following an idea all the way down, from a button on the interface to the code underneath.",
+    "p2": "I get particular about quiet details: whether a save feels certain, whether a shortcut keeps your train of thought, and whether an AI result shows where it came from. Lately I keep coming back to two questions: how an interface can follow a person's attention, and where an agent's room to act should end.",
+    "statsLabels": [
+      "Public repositories",
+      "Non-fork repositories",
+      "Contributions in the last year"
+    ],
+    "statsNote": "GitHub snapshot · {date}. Includes {forks} forks, plus archived and empty repositories. Repository counts are not shipped-product counts; contributions are public GitHub activity.",
+    "chips": [
+      "Aries",
+      "ENFP · Happy Pup",
+      "Gentle Bottom"
+    ],
+    "portraitLabel": "PORTRAIT / 01",
+    "portraitAlt": "Portrait of BerryUIKI"
+  },
+  "heatmap": {
+    "heading": "Building on GitHub",
+    "summary": "{total} contributions in the last year",
+    "source": "View on GitHub",
+    "scrollAria": "GitHub contribution calendar, scroll horizontally",
+    "hint": "Scroll to explore the year",
+    "synced": "Synced {date} UTC · Refreshed on publication",
+    "less": "Less",
+    "more": "More",
+    "months": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "weekdays": [
+      "Mon",
+      "Wed",
+      "Fri"
+    ],
+    "dayLabel": "{date} · {count} contributions",
+    "chartDesc": "{range}. Color levels represent daily contributions."
+  },
+  "skills": {
+    "title": "Capabilities",
+    "subtitle": "The tools I reach for, and what I use them for.",
+    "cols": [
+      {
+        "title": "Desktop & local files",
+        "items": [
+          "Tauri 2 · Rust",
+          "Atomic writes and local file storage",
+          "SQLite local indexes"
+        ]
+      },
+      {
+        "title": "Editing & interaction",
+        "items": [
+          "SolidJS · Milkdown / ProseMirror",
+          "Vue 3 · virtualized grids",
+          "Reading, writing, and source views"
+        ]
+      },
+      {
+        "title": "Agents & services",
+        "items": [
+          "Python · FastAPI · LangGraph",
+          "Data layers and write permissions",
+          "Workflow orchestration and checks"
+        ]
+      },
+      {
+        "title": "Small web utilities",
+        "items": [
+          "HTML · CSS · JavaScript",
+          "Canvas · coordinates and annotations",
+          "JSON and SVG exports"
+        ]
+      }
+    ]
+  },
+  "experience": {
+    "title": "What I'm exploring",
+    "subtitle": "A few questions without settled answers — and the source of the directions above.",
+    "items": [
+      {
+        "area": "Writing",
+        "title": "Can the interface follow your attention?",
+        "desc": "Reading, drafting, and checking syntax need different kinds of focus. I'm interested in making those transitions feel like working on one document, not operating three separate tools."
+      },
+      {
+        "area": "Creating",
+        "title": "How do you revisit a set of attempts?",
+        "desc": "One prompt can produce many images. I want to make it easier to return to related attempts, look through the different versions, and keep track of the ones worth continuing."
+      },
+      {
+        "area": "Working with AI",
+        "title": "Where should an agent stop?",
+        "desc": "Gathering information and helping prepare a quote is one thing; deciding what counts as an official price is another. I'm exploring how to make that boundary explicit, and enforce it in tool permissions."
+      }
+    ]
+  },
+  "principles": {
+    "kicker": "// 05 Principles",
+    "title": "The details I care about",
+    "subtitle": "A few preferences that shape the tools I want to make.",
+    "items": [
+      {
+        "title": "Your work should stay yours.",
+        "desc": "I like ordinary files, understandable exports, and ways to move on without starting over. A tool should be useful enough that you choose to stay."
+      },
+      {
+        "title": "Small interactions deserve care.",
+        "desc": "Saving, switching views, finding something again — these happen all day. I want the interface to make their state clear without repeatedly asking for your attention."
+      },
+      {
+        "title": "Keep the depth. Clear the path.",
+        "desc": "Simple does not have to mean stripped down. Useful power can live one step deeper, ready when you need it, without crowding out the task in front of you."
+      }
+    ]
+  },
+  "blog": {
+    "title": "Notes",
+    "sub": "Occasional notes on interfaces, tools, and agent boundaries.",
+    "back": "Back to notes",
+    "empty": "No notes yet.",
+    "latest": "From the notebook",
+    "all": "Read all notes",
+    "read": "Read note"
+  },
+  "contact": {
+    "title": "Get in touch",
+    "subtitle": "Happy to talk about research directions, open-source collaboration, or just say hello.",
+    "cta": "Send an email ▸",
+    "email": "berrywahlberg@gmail.com",
+    "emailLabel": "Email",
+    "location": "Shanghai, CN"
+  },
+  "footer": {
+    "tagline": "Exploring writing interfaces and agent boundaries, and building tools along the way.",
+    "navTitle": "Navigation",
+    "socialTitle": "Social",
+    "contactTitle": "Contact",
+    "copyright": "© 2026 BerryUIKI · Built with pixels & caffeine.",
+    "signature": "BerryUIKI"
+  },
+  "notFound": {
+    "title": "That page wandered off.",
+    "body": "Return to the homepage.",
+    "home": "Back home"
+  }
+}

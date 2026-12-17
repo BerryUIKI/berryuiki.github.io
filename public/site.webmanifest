@@ -1,9 +1,9 @@
 {
-  "name": "THE BERRY — Berry Wahlberg",
-  "short_name": "THE BERRY",
-  "description": "Bilingual portfolio of Berry Wahlberg / 花雨琦.",
+  "name": "BerryUIKI — 花雨琦",
+  "short_name": "BerryUIKI",
+  "description": "独立开发 · 方案先行，分期付款，源码归你。",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#08080a",
-  "theme_color": "#08080a"
+  "background_color": "#07080C",
+  "theme_color": "#07080C"
 }
