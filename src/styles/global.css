@@ -664,7 +664,7 @@ html:lang(ko) .direction-card__title {
   position: relative;
 }
 
-/* ---------- GitHub activity heatmap (24px pitch, green opacity steps) ---------- */
+/* ---------- GitHub activity heatmap (24px pitch, pink opacity steps) ---------- */
 .github-activity {
   margin-top: 56px;
   padding-top: 28px;
@@ -699,25 +699,25 @@ html:lang(ko) .direction-card__title {
 }
 
 .github-activity__scroll {
-  overflow-x: auto;
-  padding-bottom: 8px;
+  overflow: visible;
 }
 
+/* 桌面：整年日历等比缩到栏宽，不出现横向滚动条。 */
 .github-activity__chart {
   display: block;
-  width: var(--calendar-width, 100%);
-  max-width: none;
+  width: 100%;
+  max-width: 100%;
   height: auto;
 }
 
 .github-activity__chart text {
   fill: var(--dim);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .github-activity__day {
-  fill: var(--available);
+  fill: var(--accent);
 }
 
 .github-activity__day[data-level="0"] {
@@ -759,11 +759,15 @@ html:lang(ko) .direction-card__title {
   gap: 4px;
 }
 
+.github-activity__hint {
+  display: none;
+}
+
 .github-activity__level {
   display: inline-block;
   width: 12px;
   height: 12px;
-  background: var(--available);
+  background: var(--accent);
 }
 
 .github-activity__level[data-level="0"] {
@@ -1392,6 +1396,26 @@ html:lang(ko) .direction-card__title {
 
   .blog-post h1 {
     font-size: 26px;
+  }
+
+  /* 窄屏保留 24px 格距，改为触摸横滑，滚动条隐藏，从最近几周开始。 */
+  .github-activity__scroll {
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .github-activity__scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .github-activity__chart {
+    width: var(--calendar-width, 100%);
+    max-width: none;
+  }
+
+  .github-activity__hint {
+    display: inline;
   }
 }
 

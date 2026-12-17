@@ -247,6 +247,20 @@ class SiteTests(unittest.TestCase):
         self.assertTrue((self.dist / "fonts" / "OFL-PressStart2P.txt").is_file())
         self.assertFalse([p for p in self.dist.rglob("*") if "zpix" in p.name.lower()])
 
+    def test_heatmap_is_pink_and_never_shows_a_scrollbar(self):
+        css = (site.SRC / "styles" / "global.css").read_text(encoding="utf-8")
+        start = css.index(".github-activity {")
+        block = css[start:css.index("/* ---------- Capabilities", start)]
+        self.assertIn("fill: var(--accent);", block)
+        self.assertIn("background: var(--accent);", block)
+        self.assertNotIn("var(--available)", block)
+        self.assertNotIn("var(--green", block)
+        self.assertIn("overflow: visible;", block)
+        self.assertNotIn("overflow-x: auto", block)
+        self.assertNotIn("overflow-x: auto;\n  padding-bottom", block)
+        self.assertIn(".github-activity__scroll::-webkit-scrollbar", css)
+        self.assertIn("scrollbar-width: none;", css)
+
     def test_markdown_mixed_link_types(self):
         result = site.inline("[Story](/en/blog/) and [Source](https://github.com/BerryUIKI)")
         self.assertEqual(result, '<a href="/en/blog/">Story</a> and '
