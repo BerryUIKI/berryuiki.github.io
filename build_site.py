@@ -128,13 +128,18 @@ def render_hero(locale: str) -> str:
 <section class="hero" id="top">
   <div class="container">
     <div class="hero__main">
-      <p class="hero__eyebrow">{esc(hero["eyebrow"])}<span class="cursor" aria-hidden="true"></span></p>
-      <h1 class="hero__title"><span>{esc(hero["title1"])}</span><br><span class="hero__title-line">{esc(hero["title2"])}</span></h1>
-      <p class="hero__subtitle">{esc(hero["subtitle"])}</p>
-      <div class="hero__ctas">
-        <a class="btn btn-primary" href="{BASE}/{path}/#directions">{esc(hero["cta1"])}</a>
-        <a class="btn btn-secondary" href="{BASE}/{path}/#contact">{esc(hero["cta2"])}</a>
+      <div class="hero__copy">
+        <p class="hero__eyebrow">{esc(hero["eyebrow"])}<span class="cursor" aria-hidden="true"></span></p>
+        <h1 class="hero__title"><span>{esc(hero["title1"])}</span><br><span class="hero__title-line">{esc(hero["title2"])}</span></h1>
+        <p class="hero__subtitle">{esc(hero["subtitle"])}</p>
+        <div class="hero__ctas">
+          <a class="btn btn-primary" href="{BASE}/{path}/#directions">{esc(hero["cta1"])}</a>
+          <a class="btn btn-secondary" href="{BASE}/{path}/#contact">{esc(hero["cta2"])}</a>
+        </div>
       </div>
+      <figure class="hero__portrait">
+        <img src="{BASE}/assets/avatar.webp" alt="{esc_attr(T[locale]["about"]["portraitAlt"])}" width="720" height="720" decoding="async" />
+      </figure>
     </div>
   </div>
 </section>"""

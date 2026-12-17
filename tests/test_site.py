@@ -123,7 +123,7 @@ class SiteTests(unittest.TestCase):
             self.assertEqual(len(alternates), len(site.LOCALES), route)
             self.assertIn('hreflang="x-default"', source, route)
 
-    def test_home_first_screen_is_localized_and_imageless(self):
+    def test_home_first_screen_is_localized_with_portrait(self):
         def esc(text):
             return html_mod.escape(text, quote=True)
 
@@ -132,7 +132,10 @@ class SiteTests(unittest.TestCase):
             hero_copy = t["hero"]
             source = self.sources[self.home(code)]
             hero = source.split('<section class="hero"', 1)[1].split("</section>", 1)[0]
-            self.assertNotIn("<img", hero, code)
+            self.assertEqual(hero.count("<img"), 1, code)
+            self.assertIn('<img src="/assets/avatar.webp"', hero, code)
+            self.assertIn(f'alt="{esc(t["about"]["portraitAlt"])}"', hero, code)
+            self.assertIn('width="720" height="720"', hero, code)
             self.assertIn(esc(hero_copy["eyebrow"]), hero, code)
             self.assertIn(esc(hero_copy["title1"]), hero, code)
             self.assertIn(esc(hero_copy["title2"]), hero, code)
@@ -153,7 +156,8 @@ class SiteTests(unittest.TestCase):
             self.assertIn('/assets/avatar.webp', about, code)
             self.assertIn(site.T[code]["about"]["portraitAlt"], about, code)
             self.assertTrue((self.dist / "assets" / "avatar.webp").is_file())
-            self.assertNotIn("<img", source.split("</section>", 1)[0], code)
+            hero = source.split("</section>", 1)[0]
+            self.assertEqual(hero.count("<img"), 1, code)
 
     def test_old_freelance_and_old_projects_are_gone(self):
         forbidden = ("SEND IDEA", "I SHIP CODE", "END TO END", "Taleno", "Berry AI Studio", "Axiara",

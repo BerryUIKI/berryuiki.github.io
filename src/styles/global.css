@@ -351,7 +351,31 @@ html:lang(ko) .btn {
 }
 
 .hero__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px;
+  gap: 56px;
+  align-items: center;
   max-width: 100%;
+}
+
+.hero__copy {
+  min-width: 0;
+}
+
+.hero__portrait {
+  margin: 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg-raised);
+}
+
+.hero__portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px rgba(255, 95, 162, 0.5), 0 0 44px rgba(255, 95, 162, 0.22);
 }
 
 .hero__eyebrow {
@@ -392,7 +416,7 @@ html:lang(ko) .btn {
 
 .hero__title {
   font-family: var(--font-pixel);
-  font-size: 48px;
+  font-size: 40px;
   font-weight: 400;
   line-height: 1.45;
   color: var(--ink);
@@ -1259,6 +1283,11 @@ html:lang(ko) .direction-card__title {
     font-size: 32px;
   }
 
+  .hero__main {
+    grid-template-columns: minmax(0, 1fr) 180px;
+    gap: 40px;
+  }
+
   html:lang(zh) .hero__title {
     font-size: 36px;
   }
@@ -1296,6 +1325,16 @@ html:lang(ko) .direction-card__title {
 }
 
 @media (max-width: 860px) {
+  .hero__main {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .hero__portrait {
+    order: -1;
+    width: 132px;
+  }
+
   .global-nav__links {
     display: none;
   }
