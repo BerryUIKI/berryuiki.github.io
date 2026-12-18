@@ -195,6 +195,15 @@ class SiteTests(unittest.TestCase):
                 self.assertIn(f'<p class="section-kicker">{site.esc(label)}</p>', source, (code, anchor))
 
     def test_about_portrait_switcher_and_toolbox_inventory(self):
+        identity_chips = {
+            "en": ["Aries", "ENFP · Happy Pup", "Gentle Bottom"],
+            "zh": ["白羊座", "ENFP · 快乐小狗", "温柔受"],
+            "zh-hant": ["牡羊座", "ENFP · 快樂小狗", "溫柔受"],
+            "ja": ["牡羊座", "ENFP · ハッピーな子犬", "優しい受け"],
+            "ko": ["양자리", "ENFP · 해피 퍼피", "젠틀 바텀"],
+            "de": ["Widder", "ENFP · Happy Pup", "Gentle Bottom"],
+            "fr": ["Bélier", "ENFP · Happy Pup", "Gentle Bottom"],
+        }
         for code in self.codes:
             route = self.home(code)
             source = self.sources[route]
@@ -204,6 +213,10 @@ class SiteTests(unittest.TestCase):
                 self.assertTrue((self.dist / "assets" / asset).is_file())
             self.assertIn(site.T[code]["about"]["avatarAlt"], about, code)
             self.assertIn(site.T[code]["about"]["portraitAlt"], about, code)
+            self.assertEqual(site.T[code]["about"]["chips"][:3], identity_chips[code], code)
+            for chip in identity_chips[code]:
+                self.assertIn(f'<span class="chip">{html_mod.escape(chip)}</span>', about, code)
+            self.assertGreaterEqual(len(site.T[code]["about"]["chips"]), 7, code)
             self.assertEqual(about.count('aria-pressed="true"'), 1)
             self.assertIn("<canvas", about, code)
             self.assertTrue((self.dist / "assets" / "avatar.webp").is_file())
