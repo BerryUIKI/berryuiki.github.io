@@ -80,35 +80,38 @@
     "title1": "Writing interfaces,",
     "title2": "and agent boundaries.",
     "subtitle": "BerryUIKI, independent researcher and developer.",
-    "subtitle2": "I focus on interaction design for writing and creative tools, and study information organization, decision authority and agent behavior boundaries in human–AI collaboration.",
-    "cta1": "Explore research ▸",
+    "subtitle2": "I design writing tools, AI image workspaces and agent workflows. I study how people stay focused and keep control of key decisions.",
+    "cta1": "Try the demos ▸",
     "cta2": "Get in touch ▸",
     "terminalLabel": "Open terminal: $ whoami"
   },
   "research": {
-    "title": "Research directions",
-    "subtitle": "Three questions I keep returning to, each with a desensitized field note and a small demo you can try.",
+    "title": "Selected prototypes",
+    "subtitle": "Three design questions to explore with hands-on demos. All sample data stays in your browser.",
     "items": [
       {
         "n": "01",
         "title": "Can an interface follow your attention?",
         "desc": "Reading through, drafting, and checking syntax each ask for a different kind of focus. I want those shifts to feel like working on one document, not operating three separate tools.",
         "notesLabel": "Field note",
-        "notes": "I built a local-first desktop writing tool where reading, writing, and source views shared one document and one unsaved state; saving wrote to a temporary file before replacing the original. The lesson: getting back to your sentence after switching views matters more than another mode button."
+        "notes": "I built a local-first desktop writing tool where reading, writing, and source views shared one document and one unsaved state; saving wrote to a temporary file before replacing the original. The lesson: getting back to your sentence after switching views matters more than another mode button.",
+        "prototype": "Writing views"
       },
       {
         "n": "02",
         "title": "How do you return to a set of attempts?",
         "desc": "One prompt produces a set of attempts, not a single image. I want related variations to be easy to find again, compare, and keep track of.",
         "notesLabel": "Field note",
-        "notes": "I built a local workspace for reviewing AI-generated images: filter by prompt content, browse in a grid or table, use Quick Look with arrow-key navigation, and record choices with favorites and ratings. The lesson: finding one image is the starting point; getting back to the set of attempts is the hard part. Filtering narrows a collection — it is not automatic grouping."
+        "notes": "I built a local workspace for reviewing AI-generated images: filter by prompt content, browse in a grid or table, use Quick Look with arrow-key navigation, and record choices with favorites and ratings. The lesson: finding one image is the starting point; getting back to the set of attempts is the hard part. Filtering narrows a collection — it is not automatic grouping.",
+        "prototype": "Image favorites"
       },
       {
         "n": "03",
         "title": "Where should an agent stop?",
         "desc": "Gathering information and helping with a quote is one job; deciding what counts as an official price is another. I want that boundary written down and enforced in data permissions.",
         "notesLabel": "Field note",
-        "notes": "I built an agent workspace for costing and quotations that separated official baselines, historical references, and market information into three layers with distinct write permissions. The agent can gather and check; it cannot silently rewrite an official price. The lesson: traceable results and a clear human decision point are worth more than full automation."
+        "notes": "I built an agent workspace for costing and quotations that separated official baselines, historical references, and market information into three layers with distinct write permissions. The agent can gather and check; it cannot silently rewrite an official price. The lesson: traceable results and a clear human decision point are worth more than full automation.",
+        "prototype": "Agent approval"
       }
     ]
   },

@@ -63,7 +63,8 @@
       var theme = currentTheme();
       var tu = data.theme || {};
       each(themeButtons, function (btn) {
-        btn.setAttribute('aria-label', theme === 'dark' ? (tu.toLight || 'Light') : (tu.toDark || 'Dark'));
+        btn.setAttribute('aria-label', tu.group || 'Theme');
+        btn.title = theme === 'dark' ? (tu.toLight || 'Light') : (tu.toDark || 'Dark');
         btn.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
         btn.textContent = (tu.group || 'Theme') + ' · ' + (theme === 'light' ? '☀' : '☾');
       });

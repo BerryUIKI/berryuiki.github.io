@@ -2,6 +2,7 @@
 import argparse
 from datetime import date, datetime, timedelta, timezone
 from html.parser import HTMLParser
+from http.client import HTTPException
 import json
 from pathlib import Path
 import re
@@ -109,7 +110,7 @@ def main():
     args = parser.parse_args()
     try:
         snapshot = fetch_snapshot()
-    except (OSError, ValueError, KeyError) as error:
+    except (OSError, HTTPException, ValueError, KeyError) as error:
         if args.stdout:
             raise SystemExit(f"Cannot fetch public contributions: {error}") from error
         cached = load_snapshot()

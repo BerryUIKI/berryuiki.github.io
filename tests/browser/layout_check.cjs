@@ -40,6 +40,16 @@ async function main() {
       const result = await page.evaluate(() => {
         const problems = [];
         const vw = innerWidth;
+        const about = document.querySelector(".about-grid").getBoundingClientRect();
+        const copy = document.querySelector(".about-text").getBoundingClientRect();
+        const portrait = document.querySelector(".about-portrait").getBoundingClientRect();
+        if (vw > 960) {
+          if (Math.abs(copy.top + copy.bottom - portrait.top - portrait.bottom) > 2 || copy.right > portrait.left) {
+            problems.push("About columns are not vertically centered");
+          }
+        } else if (portrait.top < copy.bottom || Math.abs(portrait.left + portrait.right - about.left - about.right) > 2) {
+          problems.push("About portrait is not centered below the copy");
+        }
         for (const el of document.querySelectorAll("body *")) {
           if (el.closest(".github-activity__scroll") || el.closest(".skip-link") || el.closest("[hidden]")) continue;
           const style = getComputedStyle(el);
@@ -86,14 +96,50 @@ async function main() {
   const focused = await page.evaluate(() => document.activeElement && document.activeElement.tagName);
   if (focused !== "SUMMARY") failures.push(`Escape did not restore focus to the language button (${focused})`);
 
-  await page.goto("http://localhost/zh/#directions");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.click(".hero .btn-primary");
+  await page.click('.prototype-links a[href="#demo-agent"]');
+  await page.click("#demo-agent summary");
+  if (!(await page.locator("#demo-agent details").evaluate(el => el.open))) failures.push("field note did not open");
+  await page.click("#demo-agent summary");
+  await page.click("[data-agent-run]");
+  await page.click("[data-agent-reject]");
+  await page.click("[data-agent-run]");
+  await page.click("[data-agent-approve]");
+  await page.click('#demo-agent .case-link[href="/zh/blog/agent-approval/"]');
+  await page.click('.blog-post a[href="/zh/#demo-agent"]');
   await page.waitForTimeout(150);
   const href = await page.evaluate(() => {
     const r = document.querySelector('.lang-switch a[data-lang="en"]');
     return r && r.getAttribute("href");
   });
-  if (href !== "/en/#directions") failures.push(`language switch lost the section fragment: ${href}`);
+  if (href !== "/en/#demo-agent") failures.push(`language switch lost the section fragment: ${href}`);
+  await page.goto("http://localhost/zh/#notes");
+  await page.waitForFunction(() => {
+    const notes = document.querySelector("#notes");
+    const hasEnglish = notes.dataset.locales.split(" ").includes("en");
+    return document.querySelector('.lang-switch a[data-lang="en"]').hash === (hasEnglish ? "#notes" : "");
+  }, null, { timeout: 3000 });
 
+  if (process.argv.includes("--axe")) {
+    const routes = [...LOCALES, "zh/blog/agent-approval", "en/blog"];
+    for (const theme of ["dark", "light"]) {
+      await page.evaluate(value => localStorage.setItem("berry-theme", value), theme);
+      for (const width of [390, 1440]) {
+        await page.setViewportSize({ width, height: 844 });
+        for (const route of routes) {
+          await page.goto(`http://localhost/${route}/`);
+          await page.evaluate(() => document.fonts.ready.then(() => true));
+          await page.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
+          const violations = await page.evaluate(async () => {
+            const result = await axe.run();
+            return result.violations.map(v => v.id + " " + v.nodes.map(n => n.target).join(", "));
+          });
+          for (const issue of violations) failures.push(`${route}@${width} ${theme}: ${issue}`);
+        }
+      }
+    }
+  }
   await browser.close();
   if (failures.length) {
     console.error(failures.join("\n"));

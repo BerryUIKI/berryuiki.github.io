@@ -31,7 +31,9 @@ PORTRAIT_V = hashlib.sha256((ASSETS_SRC / "portrait.webp").read_bytes()).hexdige
 JS_V = ""
 
 BASE = ""
-SITE_URL = "https://berryuiki.github.io"
+SITE_URL = "https://berryuiki.com"
+PERSON_ID = SITE_URL + "/#person"
+INDEX_ROBOTS = "index,follow,max-image-preview:large"
 
 # ============================================================
 # i18n 配置与内容
@@ -148,9 +150,9 @@ def lang_switch(locale: str, locale_paths: dict) -> str:
         )
     return (
         f'<details class="lang-switch">'
-        f'<summary aria-label="{esc_attr(t["nav"]["language"])}: {esc_attr(loc["label"])}">'
+        f'<summary><span class="sr-only">{esc(t["nav"]["language"])}: </span>'
         f'<span class="lang-switch__full">{esc(loc["label"])}</span>'
-        f'<span class="lang-switch__short" aria-hidden="true">{esc(loc["short"])}</span></summary>'
+        f'<span class="lang-switch__short">{esc(loc["short"])}<span class="sr-only"> {esc(loc["label"])}</span></span></summary>'
         f'<div class="lang-switch__menu" role="group" aria-label="{esc_attr(t["nav"]["language"])}">{"".join(links)}</div>'
         f"</details>"
     )
@@ -169,6 +171,7 @@ def render_nav(locale: str, locale_paths=None, anchors=None) -> str:
     )
     return f"""
 <nav class="global-nav" aria-label="{esc_attr(t["nav"]["primary"])}">
+  <div class="scroll-progress" role="progressbar" aria-label="{esc_attr(t["ui"]["progress"]["label"])}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
   <a class="global-nav__logo" href="{BASE}/{path}/" aria-label="BerryUIKI — {esc_attr(t["nav"]["home"])}">BerryUIKI<span class="logo-heart" aria-hidden="true"></span></a>
   <ul class="global-nav__links">{section_links}</ul>
   <div class="global-nav__actions">
@@ -215,7 +218,7 @@ def render_hero(locale: str) -> str:
         <span class="frame-corner frame-corner--tr" aria-hidden="true"></span>
         <span class="frame-corner frame-corner--bl" aria-hidden="true"></span>
         <span class="frame-corner frame-corner--br" aria-hidden="true"></span>
-        <img src="{BASE}/assets/avatar.webp" alt="{esc_attr(t["about"]["portraitAlt"])}" width="720" height="720" decoding="async" />
+        <img src="{BASE}/assets/avatar.webp" alt="{esc_attr(t["about"]["portraitAlt"])}" width="720" height="720" fetchpriority="high" decoding="async" />
       </figure>
     </div>
   </div>
@@ -297,23 +300,33 @@ def render_demo_agent(locale: str) -> str:
 </div>"""
 
 
-def render_research(locale: str) -> str:
+def render_research(locale: str, posts: list) -> str:
     t = T[locale]
     r = t["research"]
-    demos = [render_demo_writing(locale), render_demo_collection(locale), render_demo_agent(locale)]
-    cards = "".join(
-        f'<article class="direction-card card" data-reveal>'
-        f'<div class="direction-card__text">'
-        f'<div class="direction-card__head"><span class="direction-card__n">{esc(item["n"])}</span></div>'
-        f'<h3 class="direction-card__title">{esc(item["title"])}</h3>'
-        f'<p class="direction-card__desc">{esc(item["desc"])}</p>'
-        f'<div class="direction-card__notes"><p class="direction-card__label">{esc(item["notesLabel"])}</p>'
-        f'<p class="direction-card__note">{esc(item["notes"])}</p></div>'
-        f'</div>'
-        f'<div class="direction-card__demo">{demos[i]}</div>'
-        f"</article>"
-        for i, item in enumerate(r["items"])
-    )
+    demos = {"writing": render_demo_writing, "collection": render_demo_collection, "agent": render_demo_agent}
+    links, cards = [], []
+    if len(demos) != len(r["items"]):
+        raise ValueError(f"Missing prototype translation for {locale}")
+    for key, item in zip(demos, r["items"]):
+        links.append(
+            f'<a href="#demo-{key}"><span>{esc(item["n"])} ↘</span>{esc(item["prototype"])}</a>'
+        )
+        related = "".join(
+            f'<a class="case-link" href="{locale_path(locale, "/blog/" + post["slug"] + "/")}">{esc(post["title"])} →</a>'
+            for post in posts if post["lang"] == locale and post.get("demo") == key
+        )
+        cards.append(
+            f'<article class="direction-card card" id="demo-{key}" tabindex="-1" data-reveal>'
+            f'<div class="direction-card__text">'
+            f'<div class="direction-card__head"><span class="direction-card__n">{esc(item["n"])}</span></div>'
+            f'<h3 class="direction-card__title">{esc(item["title"])}</h3>'
+            f'<p class="direction-card__desc">{esc(item["desc"])}</p>'
+            f'<details class="direction-card__notes"><summary class="direction-card__label">{esc(item["notesLabel"])}</summary>'
+            f'<p class="direction-card__note">{esc(item["notes"])}</p></details>{related}'
+            f'</div>'
+            f'<div class="direction-card__demo">{demos[key](locale)}</div>'
+            f"</article>"
+        )
     return f"""
 <section class="section" id="research">
   <div class="container">
@@ -322,7 +335,8 @@ def render_research(locale: str) -> str:
       <h2 class="section-title">{esc(r["title"])}</h2>
       <p class="section-sub">{esc(r["subtitle"])}</p>
     </div>
-    <div class="directions-grid">{cards}</div>
+    <nav class="prototype-links" aria-label="{esc_attr(r["title"])}">{"".join(links)}</nav>
+    <div class="directions-grid">{"".join(cards)}</div>
   </div>
 </section>"""
 
@@ -333,30 +347,28 @@ def render_about(locale: str) -> str:
     chips = "".join(f'<span class="chip">{esc(c)}</span>' for c in a["chips"])
     return f"""
 <section class="section" id="about">
-  <div class="container">
-    <div class="section-head" data-reveal>
-      <p class="section-kicker">{esc(kicker(SECTION_INDEX["about"], "about", t))}</p>
-      <h2 class="section-title">{esc(a["title"])}</h2>
-      <p class="section-sub">{esc(a["subtitle"])}</p>
-    </div>
-    <div class="about-grid">
-      <div class="about-text" data-reveal>
-        <p>{esc(a["p1"])}</p>
-        <p>{esc(a["p2"])}</p>
-        <div class="about-chips">{chips}</div>
+  <div class="container about-grid">
+    <div class="about-text" data-reveal>
+      <div class="section-head">
+        <p class="section-kicker">{esc(kicker(SECTION_INDEX["about"], "about", t))}</p>
+        <h2 class="section-title">{esc(a["title"])}</h2>
+        <p class="section-sub">{esc(a["subtitle"])}</p>
       </div>
-      <figure class="about-portrait card" data-reveal>
-        <div class="portrait-stage" data-tilt>
-          <img src="{BASE}/assets/portrait.webp?v={PORTRAIT_V}" alt="{esc_attr(a["portraitAlt"])}" width="958" height="1278" loading="lazy" />
-          <img src="{BASE}/assets/illustration.webp" alt="{esc_attr(a["avatarAlt"])}" width="960" height="1280" loading="lazy" hidden />
-          <canvas aria-hidden="true" hidden></canvas>
-        </div>
-        <figcaption hidden>
-          <button type="button" aria-pressed="true">{esc(a["portraitLabel"])}</button>
-          <button type="button" aria-pressed="false">{esc(a["avatarLabel"])}</button>
-        </figcaption>
-      </figure>
+      <p>{esc(a["p1"])}</p>
+      <p>{esc(a["p2"])}</p>
+      <div class="about-chips">{chips}</div>
     </div>
+    <figure class="about-portrait card" data-reveal>
+      <div class="portrait-stage" data-tilt>
+        <img src="{BASE}/assets/portrait.webp?v={PORTRAIT_V}" alt="{esc_attr(a["portraitAlt"])}" width="958" height="1278" loading="lazy" />
+        <img src="{BASE}/assets/illustration.webp" alt="{esc_attr(a["avatarAlt"])}" width="960" height="1280" loading="lazy" hidden />
+        <canvas aria-hidden="true" hidden></canvas>
+      </div>
+      <figcaption hidden>
+        <button type="button" aria-pressed="true">{esc(a["portraitLabel"])}</button>
+        <button type="button" aria-pressed="false">{esc(a["avatarLabel"])}</button>
+      </figcaption>
+    </figure>
   </div>
 </section>"""
 
@@ -544,7 +556,7 @@ def render_notes_preview(locale: str, posts: list) -> str:
             f'{esc(t["blog"]["read"])} →</a></article>'
         )
     return f"""
-<section class="section" id="notes">
+<section class="section" id="notes" data-locales="{' '.join(sorted({p['lang'] for p in posts}))}">
   <div class="container">
     <div class="section-head" data-reveal>
       <p class="section-kicker">{esc(kicker(SECTION_INDEX["notes"], "notes", t))}</p>
@@ -605,16 +617,16 @@ def render_footer(locale: str, anchors=None) -> str:
     <div class="footer__top">
       <div class="footer__brand"><div class="logo">BerryUIKI</div><p>{esc(t["footer"]["tagline"])}</p></div>
       <div class="footer__cols">
-        <div class="footer__col"><h4>{esc(t["footer"]["navTitle"])}</h4>{nav_links}</div>
-        <div class="footer__col"><h4>{esc(t["footer"]["socialTitle"])}</h4><a href="https://github.com/BerryUIKI">GitHub</a><a href="https://x.com/BerryUIKI">X</a></div>
-        <div class="footer__col"><h4>{esc(t["footer"]["contactTitle"])}</h4>{contact_col}</div>
+        <div class="footer__col"><h2>{esc(t["footer"]["navTitle"])}</h2>{nav_links}</div>
+        <div class="footer__col"><h2>{esc(t["footer"]["socialTitle"])}</h2><a href="https://github.com/BerryUIKI">GitHub</a><a href="https://x.com/BerryUIKI">X</a></div>
+        <div class="footer__col"><h2>{esc(t["footer"]["contactTitle"])}</h2>{contact_col}</div>
       </div>
     </div>
     <div class="footer__tools" role="group" aria-label="{esc_attr(ui["palette"]["title"])}">
-      <button type="button" class="tool-button" data-theme-toggle aria-label="{esc_attr(ui["theme"]["toLight"])}">{esc(ui["theme"]["group"])}</button>
+      <button type="button" class="tool-button" data-theme-toggle title="{esc_attr(ui["theme"]["toLight"])}">{esc(ui["theme"]["group"])}</button>
       <button type="button" class="tool-button" data-sound-toggle aria-pressed="false" aria-label="{esc_attr(ui["sound"]["on"])}">{esc(ui["sound"]["label"])}</button>
       <button type="button" class="tool-button" data-pet-toggle aria-pressed="true" aria-label="{esc_attr(ui["pet"]["hide"])}">{esc(ui["pet"]["label"])}</button>
-      <button type="button" class="tool-button" data-open-palette aria-label="{esc_attr(ui["palette"]["open"])}">{esc(ui["palette"]["title"])} <kbd>{esc(ui["palette"]["shortcut"])}</kbd></button>
+      <button type="button" class="tool-button" data-open-palette aria-keyshortcuts="Control+k Meta+k">{esc(ui["palette"]["title"])} <kbd>{esc(ui["palette"]["shortcut"])}</kbd></button>
     </div>
     <div class="footer__pet"><div class="pet" data-pet aria-hidden="true">{pixel_pet()}</div></div>
     <div class="footer__bottom"><span>{esc(t["footer"]["copyright"])}</span><span>{esc(t["footer"]["signature"])}</span></div>
@@ -654,7 +666,6 @@ def render_widgets(locale: str, anchors=None, has_hero: bool = True) -> str:
     }
     data = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
     return f"""
-<div class="scroll-progress" role="progressbar" aria-label="{esc_attr(ui["progress"]["label"])}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
 <button class="back-to-top" type="button" aria-label="{esc_attr(ui["backToTop"])}" data-back-to-top hidden><span aria-hidden="true">▲</span></button>
 <div class="overlay" data-palette hidden>
   <div class="palette card" role="dialog" aria-modal="true" aria-label="{esc_attr(ui["palette"]["title"])}">
@@ -741,10 +752,13 @@ document.addEventListener('DOMContentLoaded', function () {
     // 切换语言时保留当前章节：首页各语言页面共用同一组 section id。
     function syncLangHash() {
       var hash = location.hash;
-      if (!hash || !document.querySelector('.hero')) return;
+      if (!document.querySelector('.hero')) return;
+      var notes = document.getElementById('notes');
       for (var j = 0; j < langLinks.length; j++) {
         var href = (langLinks[j].getAttribute('href') || '').split('#')[0];
-        if (href.charAt(href.length - 1) === '/') langLinks[j].setAttribute('href', href + hash);
+        var lang = langLinks[j].getAttribute('data-lang');
+        var missingNotes = hash === '#notes' && (!notes || notes.dataset.locales.split(' ').indexOf(lang) < 0);
+        langLinks[j].setAttribute('href', missingNotes ? href : href + hash);
       }
     }
     syncLangHash();
@@ -758,16 +772,9 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     });
     for (var i = 0; i < langLinks.length; i++) {
-      langLinks[i].addEventListener('click', function (event) {
+      langLinks[i].addEventListener('click', function () {
         try { localStorage.setItem('berry-lang', this.getAttribute('data-lang')); } catch (e) {}
         syncLangHash();
-        if (location.hash && document.querySelector('.hero')) {
-          var href = this.getAttribute('href');
-          if (href && href.charAt(href.length - 1) === '/' && href.indexOf('#') === -1) {
-            event.preventDefault();
-            location.href = href + location.hash;
-          }
-        }
       });
     }
   }
@@ -839,7 +846,7 @@ INDEX_REDIRECT = f"""<!doctype html>
 
 def page_shell(locale: str, title: str, desc: str, body: str, suffix: str = "/",
                alternate_paths=None, schema=None, og_type: str = "website",
-               robots: str = "index,follow,max-image-preview:large", anchors=None,
+               robots: str = INDEX_ROBOTS, anchors=None,
                include_widgets: bool = True) -> str:
     loc = LOCALE_BY_CODE[locale]
     t = T[locale]
@@ -848,6 +855,9 @@ def page_shell(locale: str, title: str, desc: str, body: str, suffix: str = "/",
     description = desc or meta["description"]
     canonical_path = locale_path(locale, suffix)
     canonical_url = f"{SITE_URL}{canonical_path}"
+    use_avatar = locale == "zh" and suffix == "/"
+    share_image = SITE_URL + ("/share-avatar.jpg" if use_avatar else "/og.png")
+    share_alt = t["about"]["avatarAlt"] if use_avatar else "BerryUIKI"
 
     alternates = alternate_paths if alternate_paths is not None else switch_paths(suffix)
     alternate_links = ""
@@ -866,12 +876,16 @@ def page_shell(locale: str, title: str, desc: str, body: str, suffix: str = "/",
     person_schema = {
         "@context": "https://schema.org",
         "@type": "Person",
+        "@id": PERSON_ID,
+        "image": f"{SITE_URL}/assets/avatar.webp",
+        "description": t["hero"]["subtitle2"],
+        "knowsAbout": ["Human–computer interaction", "Writing tools", "AI image management", "Human oversight of AI agents"],
         "name": "BerryUIKI",
         "alternateName": "花雨琦",
         "url": SITE_URL,
         "email": "mailto:berrywahlberg@gmail.com",
         "sameAs": ["https://github.com/BerryUIKI", "https://x.com/BerryUIKI"],
-        "jobTitle": "Independent Researcher & Developer",
+        "jobTitle": "Researcher & Intelligent Systems Architect",
     }
     structured_data = json.dumps(schema or person_schema, ensure_ascii=False, separators=(",", ":"))
 
@@ -900,21 +914,23 @@ def page_shell(locale: str, title: str, desc: str, body: str, suffix: str = "/",
 <meta property="og:site_name" content="BerryUIKI" />
 <meta property="og:locale" content="{esc_attr(loc["htmlLang"].replace("-", "_"))}" />
 <meta property="og:url" content="{canonical_url}" />
-<meta property="og:image" content="{SITE_URL}/og.png" />
-<meta property="og:image:alt" content="BerryUIKI" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta name="twitter:card" content="summary_large_image" />
+<meta property="og:image" content="{share_image}" />
+<meta property="og:image:type" content="{"image/jpeg" if use_avatar else "image/png"}" />
+<meta property="og:image:alt" content="{esc_attr(share_alt)}" />
+<meta property="og:image:width" content="{720 if use_avatar else 1200}" />
+<meta property="og:image:height" content="{720 if use_avatar else 630}" />
+<meta name="twitter:card" content="{"summary" if use_avatar else "summary_large_image"}" />
 <meta name="twitter:title" content="{esc(full_title)}" />
 <meta name="twitter:description" content="{esc(description)}" />
-<meta name="twitter:image" content="{SITE_URL}/og.png" />
+<meta name="twitter:image" content="{share_image}" />
+<meta name="twitter:image:alt" content="{esc_attr(share_alt)}" />
 <meta name="twitter:creator" content="@BerryUIKI" />
 <meta name="theme-color" content="#07080C" />
 <link rel="canonical" href="{canonical_url}" />
 {alternate_links}
   <link rel="icon" type="image/svg+xml" href="{BASE}/favicon.svg" />
   <link rel="manifest" href="{BASE}/site.webmanifest" />
-  <link rel="preload" href="{BASE}/fonts/PressStart2P.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="preload" href="{BASE}/fonts/PressStart2P.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="{BASE}/styles.css?v={CSS_V}" />
   <script type="application/ld+json">{structured_data}</script>
 </head>
@@ -933,7 +949,7 @@ def render_home(locale: str, posts: list) -> str:
         render_nav(locale, anchors=anchors)
         + '<main id="main-content">'
         + render_hero(locale)
-        + render_research(locale)
+        + render_research(locale, posts)
         + render_about(locale)
         + render_github(locale)
         + render_toolbox(locale)
@@ -1043,6 +1059,7 @@ def load_posts() -> list:
                 "date": d,
                 "updated": updated,
                 "translation": meta.get("translation", ""),
+                "demo": meta.get("demo", ""),
                 "description": meta.get("description", ""),
                 "body": parsed["body"],
             })
@@ -1082,7 +1099,9 @@ def render_blog_index(locale: str, posts: list) -> str:
     )
     schema = {"@context": "https://schema.org", "@type": "Blog", "name": t["blog"]["title"],
               "description": t["blog"]["sub"], "url": f"{SITE_URL}{locale_path(locale, '/blog/')}"}
-    return page_shell(locale, t["blog"]["title"], t["blog"]["sub"], body, "/blog/", schema=schema, anchors=anchors)
+    return page_shell(locale, t["blog"]["title"], t["blog"]["sub"], body, "/blog/",
+                      schema=schema, anchors=anchors, robots=INDEX_ROBOTS if mine else "noindex,follow",
+                      alternate_paths={p["lang"]: locale_path(p["lang"], "/blog/") for p in posts} if mine else {})
 
 
 def render_blog_post(locale: str, post: dict, posts: list) -> str:
@@ -1101,7 +1120,7 @@ def render_blog_post(locale: str, post: dict, posts: list) -> str:
         + f'<div style="margin-bottom:16px"><a href="{BASE}/{path}/blog/" style="font-size:14px">← {esc(t["blog"]["back"])}</a></div>'
         + '<article class="blog-post">'
         + f'<h1 {title_transition(post)}>{esc(post["title"])}</h1>'
-        + f'<div class="post-date">{render_post_date(post, include_published=True)}</div>'
+        + f'<div class="post-date"><a href="{BASE}/{path}/#about" rel="author">BerryUIKI</a> · {render_post_date(post, include_published=True)}</div>'
         + f'<div class="blog-post__body">{post["body"]}</div></article>'
         + "</div></section></main>"
         + render_footer(locale, anchors)
@@ -1113,7 +1132,7 @@ def render_blog_post(locale: str, post: dict, posts: list) -> str:
         "dateModified": post["updated"].isoformat(),
         "inLanguage": LOCALE_BY_CODE[locale]["htmlLang"],
         "url": post_url,
-        "author": {"@type": "Person", "name": "BerryUIKI", "url": SITE_URL},
+        "author": {"@type": "Person", "@id": PERSON_ID, "name": "BerryUIKI", "url": SITE_URL},
     }
     return page_shell(locale, post["title"], post.get("description", ""), body,
                       f'/blog/{post["slug"]}/', alternate_paths=translations,
@@ -1141,7 +1160,10 @@ def build_sitemap(posts: list) -> str:
     urls = []
     for loc in LOCALES:
         code = loc["code"]
-        urls.extend([locale_path(code, "/"), locale_path(code, "/blog/")])
+        urls.append(locale_path(code, "/"))
+        if not any(post["lang"] == code for post in posts):
+            continue
+        urls.append(locale_path(code, "/blog/"))
         urls.extend(locale_path(code, f'/blog/{post["slug"]}/') for post in posts if post["lang"] == code)
     entries = "".join(f"  <url><loc>{SITE_URL}{path}</loc></url>\n" for path in urls)
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + entries + '</urlset>\n'
@@ -1210,6 +1232,7 @@ def main():
 
     # 静态资源（CSS/JS 压缩，图片仅发布 WebP）
     shutil.copytree(ROOT / "public", DIST, dirs_exist_ok=True)
+    (DIST / "fonts" / "PressStart2P.ttf").unlink(missing_ok=True)
     css = minify_css((SRC / "styles" / "global.css").read_text(encoding="utf-8"))
     js = minify_js(
         SCRIPT_JS

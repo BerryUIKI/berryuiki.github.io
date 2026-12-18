@@ -80,35 +80,38 @@
     "title1": "Interfaces d'écriture",
     "title2": "et frontières des agents",
     "subtitle": "BerryUIKI, chercheur et développeur indépendant.",
-    "subtitle2": "Je m'intéresse au design d'interaction pour les outils d'écriture et de création, et j'étudie l'organisation de l'information, les droits de décision et les limites d'action des agents dans la collaboration humain–IA.",
-    "cta1": "Explorer la recherche ▸",
+    "subtitle2": "Je conçois des outils d’écriture, des espaces de travail pour images IA et des flux de travail pour agents. Comment rester concentré et garder la main sur les décisions clés ?",
+    "cta1": "Essayer les démos ▸",
     "cta2": "Me contacter ▸",
     "terminalLabel": "Ouvrir le terminal : $ whoami"
   },
   "research": {
-    "title": "Axes de recherche",
-    "subtitle": "Trois questions vers lesquelles je reviens sans cesse, chacune accompagnée d'une note de terrain anonymisée et d'une petite démo à essayer.",
+    "title": "Prototypes choisis",
+    "subtitle": "Trois questions de conception à explorer. Les données de démonstration restent dans votre navigateur.",
     "items": [
       {
         "n": "01",
         "title": "Une interface peut-elle suivre l'attention ?",
         "desc": "Lire un texte, rédiger, vérifier la syntaxe demandent chacun une concentration différente. J'aimerais que ces passages donnent l'impression de travailler sur un seul document, plutôt que de manipuler trois outils séparés.",
         "notesLabel": "Note de terrain",
-        "notes": "J'ai construit un outil d'écriture de bureau local-first où les vues lecture, écriture et source partageaient un même document et un même état non enregistré ; l'enregistrement écrivait d'abord un fichier temporaire avant de remplacer l'original. La leçon : retrouver sa phrase après avoir changé de vue compte plus qu'un bouton de mode supplémentaire."
+        "notes": "J'ai construit un outil d'écriture de bureau local-first où les vues lecture, écriture et source partageaient un même document et un même état non enregistré ; l'enregistrement écrivait d'abord un fichier temporaire avant de remplacer l'original. La leçon : retrouver sa phrase après avoir changé de vue compte plus qu'un bouton de mode supplémentaire.",
+        "prototype": "Vues d’écriture"
       },
       {
         "n": "02",
         "title": "Comment revenir à une série d'essais ?",
         "desc": "Un prompt produit une série d'essais, pas une seule image. J'aimerais que les variantes liées soient faciles à retrouver, à comparer et à suivre.",
         "notesLabel": "Note de terrain",
-        "notes": "J'ai construit un espace de travail local pour examiner des images générées par IA : filtrer par contenu du prompt, parcourir en grille ou en tableau, utiliser Quick Look avec les flèches du clavier et consigner ses choix par favoris et notes. La leçon : trouver une image est le point de départ ; revenir à la série d'essais est le plus difficile. Filtrer réduit une collection — ce n'est pas un regroupement automatique."
+        "notes": "J'ai construit un espace de travail local pour examiner des images générées par IA : filtrer par contenu du prompt, parcourir en grille ou en tableau, utiliser Quick Look avec les flèches du clavier et consigner ses choix par favoris et notes. La leçon : trouver une image est le point de départ ; revenir à la série d'essais est le plus difficile. Filtrer réduit une collection — ce n'est pas un regroupement automatique.",
+        "prototype": "Images favorites"
       },
       {
         "n": "03",
         "title": "Où un agent devrait-il s'arrêter ?",
         "desc": "Rassembler des informations et aider à préparer un devis est un travail ; décider ce qui compte comme prix officiel en est un autre. Je veux écrire cette frontière et l'appliquer dans les permissions des données.",
         "notesLabel": "Note de terrain",
-        "notes": "J'ai construit un espace de travail agent pour le calcul de coûts et les devis, séparant références officielles, documents historiques et informations de marché en trois couches aux droits d'écriture distincts. L'agent peut rassembler et vérifier, mais il ne peut pas réécrire en silence un prix officiel. La leçon : des résultats traçables et un point de décision humain clair valent plus qu'une automatisation complète."
+        "notes": "J'ai construit un espace de travail agent pour le calcul de coûts et les devis, séparant références officielles, documents historiques et informations de marché en trois couches aux droits d'écriture distincts. L'agent peut rassembler et vérifier, mais il ne peut pas réécrire en silence un prix officiel. La leçon : des résultats traçables et un point de décision humain clair valent plus qu'une automatisation complète.",
+        "prototype": "Validation humaine"
       }
     ]
   },

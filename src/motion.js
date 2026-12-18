@@ -50,11 +50,13 @@
   function resize() {
     width = canvas.clientWidth;
     height = canvas.clientHeight;
-    const scale = Math.min(devicePixelRatio, 1.5);
+    const constrained = navigator.hardwareConcurrency <= 4 || navigator.connection?.saveData;
+    const scale = Math.min(devicePixelRatio, constrained ? 1 : 1.5);
     canvas.width = Math.round(width * scale);
     canvas.height = Math.round(height * scale);
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
-    points = Array.from({ length: desktop.matches ? 2400 : 680 }, (_, i) => ({
+    const count = desktop.matches ? 2400 : 680;
+    points = Array.from({ length: constrained ? count / 2 : count }, (_, i) => ({
       u: Math.random(), lane: Math.random() * 2 - 1,
       noise: (Math.random() + Math.random() - 1) * 0.09,
       size: Math.random() < 0.14 ? 2 : 1,

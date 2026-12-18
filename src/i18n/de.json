@@ -80,35 +80,38 @@
     "title1": "Schreiboberflächen",
     "title2": "und die Grenzen von Agenten",
     "subtitle": "BerryUIKI, unabhängiger Forscher und Entwickler.",
-    "subtitle2": "Ich beschäftige mich mit Interaktionsdesign für Schreib- und Kreativwerkzeuge und erforsche Informationsorganisation, Entscheidungsbefugnisse und Handlungsgrenzen von Agenten in der Mensch-KI-Zusammenarbeit.",
-    "cta1": "Forschung entdecken ▸",
+    "subtitle2": "Ich entwerfe Schreibwerkzeuge, Arbeitsbereiche für KI-Bilder und Abläufe für Agenten. Wie bleiben Menschen konzentriert und treffen wichtige Entscheidungen selbst?",
+    "cta1": "Demos testen ▸",
     "cta2": "Kontakt aufnehmen ▸",
     "terminalLabel": "Terminal öffnen: $ whoami"
   },
   "research": {
-    "title": "Forschungsrichtungen",
-    "subtitle": "Drei Fragen, zu denen ich immer wieder zurückkehre – jede mit einer anonymisierten Praxisnotiz und einer kleinen Demo zum Ausprobieren.",
+    "title": "Ausgewählte Prototypen",
+    "subtitle": "Drei Gestaltungsfragen zum Ausprobieren. Alle Beispieldaten bleiben im Browser.",
     "items": [
       {
         "n": "01",
         "title": "Kann eine Oberfläche der Aufmerksamkeit folgen?",
         "desc": "Lesen, Entwerfen und Syntaxprüfung verlangen unterschiedliche Konzentration. Ich möchte, dass diese Wechsel sich anfühlen wie die Arbeit an einem Dokument – nicht wie der Wechsel zwischen drei getrennten Werkzeugen.",
         "notesLabel": "Praxisnotiz",
-        "notes": "Ich habe ein lokal-first Desktop-Schreibwerkzeug gebaut, in dem Lese-, Schreib- und Quellansicht sich ein Dokument und einen ungespeicherten Zustand teilen; beim Speichern wird zuerst in eine temporäre Datei geschrieben und dann das Original ersetzt. Die Lehre: Nach dem Ansichtswechsel wieder beim eigenen Satz anzukommen ist wichtiger als noch eine Modus-Schaltfläche."
+        "notes": "Ich habe ein lokal-first Desktop-Schreibwerkzeug gebaut, in dem Lese-, Schreib- und Quellansicht sich ein Dokument und einen ungespeicherten Zustand teilen; beim Speichern wird zuerst in eine temporäre Datei geschrieben und dann das Original ersetzt. Die Lehre: Nach dem Ansichtswechsel wieder beim eigenen Satz anzukommen ist wichtiger als noch eine Modus-Schaltfläche.",
+        "prototype": "Schreibansichten"
       },
       {
         "n": "02",
         "title": "Wie kehrt man zu einer Gruppe von Versuchen zurück?",
         "desc": "Ein Prompt erzeugt eine Gruppe von Versuchen, nicht ein einzelnes Bild. Verwandte Varianten sollen wieder auffindbar, vergleichbar und nachverfolgbar sein.",
         "notesLabel": "Praxisnotiz",
-        "notes": "Ich habe eine lokale Arbeitsumgebung zum Sichten KI-generierter Bilder gebaut: Filtern nach Prompt-Inhalt, Raster- oder Tabellenansicht, Quick Look mit Pfeiltasten und Auswahl über Favoriten und Bewertungen. Die Lehre: Ein Bild zu finden ist der Anfang; zur Gruppe der Versuche zurückzukehren ist der schwierige Teil. Filtern engt eine Sammlung ein – es ist keine automatische Gruppierung."
+        "notes": "Ich habe eine lokale Arbeitsumgebung zum Sichten KI-generierter Bilder gebaut: Filtern nach Prompt-Inhalt, Raster- oder Tabellenansicht, Quick Look mit Pfeiltasten und Auswahl über Favoriten und Bewertungen. Die Lehre: Ein Bild zu finden ist der Anfang; zur Gruppe der Versuche zurückzukehren ist der schwierige Teil. Filtern engt eine Sammlung ein – es ist keine automatische Gruppierung.",
+        "prototype": "Bildfavoriten"
       },
       {
         "n": "03",
         "title": "Wo sollte ein Agent anhalten?",
         "desc": "Informationen sammeln und ein Angebot vorbereiten ist das eine; zu entscheiden, was als offizieller Preis gilt, das andere. Diese Grenze möchte ich aufschreiben und in Datenrechten durchsetzen.",
         "notesLabel": "Praxisnotiz",
-        "notes": "Ich habe eine Agent-Arbeitsumgebung für Kostenabfragen und Angebote gebaut, die offizielle Grundlagen, historische Referenzen und Marktinformationen in drei Schichten mit unterschiedlichen Schreibrechten trennt. Der Agent darf sammeln und prüfen, aber keinen offiziellen Preis still überschreiben. Die Lehre: Nachvollziehbare Ergebnisse und ein klarer menschlicher Entscheidungspunkt sind mehr wert als volle Automatisierung."
+        "notes": "Ich habe eine Agent-Arbeitsumgebung für Kostenabfragen und Angebote gebaut, die offizielle Grundlagen, historische Referenzen und Marktinformationen in drei Schichten mit unterschiedlichen Schreibrechten trennt. Der Agent darf sammeln und prüfen, aber keinen offiziellen Preis still überschreiben. Die Lehre: Nachvollziehbare Ergebnisse und ein klarer menschlicher Entscheidungspunkt sind mehr wert als volle Automatisierung.",
+        "prototype": "Freigabe für Agenten"
       }
     ]
   },

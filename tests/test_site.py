@@ -85,6 +85,8 @@ class SiteTests(unittest.TestCase):
             cls.sources[route] = path.read_text(encoding="utf-8")
             cls.pages[route] = Page(cls.sources[route])
         cls.codes = site.LOCALE_CODES
+        cls.posts = site.load_posts()
+        cls.published = {post["lang"] for post in cls.posts}
         cls.css = (site.SRC / "styles" / "global.css").read_text(encoding="utf-8")
         cls.js = (cls.dist / "script.js").read_text(encoding="utf-8")
         cls.site_js = (site.SRC / "site.js").read_text(encoding="utf-8")
@@ -158,31 +160,31 @@ class SiteTests(unittest.TestCase):
     def test_hero_copy_follows_approved_researcher_direction(self):
         zh = site.T["zh"]["hero"]
         self.assertEqual((zh["title1"], zh["title2"]), ("写作界面", "与 Agent 的边界"))
-        self.assertEqual(zh["subtitle"], "花雨琦 @BerryUIKI，独立研究者与开发者。")
-        self.assertIn("信息组织、决策权限与 Agent 行为边界", zh["subtitle2"])
+        self.assertEqual(zh["subtitle"], "Researcher & Intelligent Systems Architect")
+        self.assertEqual(zh["subtitle"] + "\n" + zh["subtitle2"], site.T["zh"]["meta"]["description"])
+        self.assertEqual(cta_text(zh["cta1"]), "体验交互演示")
         en = site.T["en"]["hero"]
         self.assertEqual((en["title1"], en["title2"]), ("Writing interfaces,", "and agent boundaries."))
         for code in self.codes:
             self.assertNotIn("能跟着注意力走", json.dumps(site.T[code]["hero"], ensure_ascii=False), code)
 
     def test_home_sections_follow_the_pixel_lab_structure(self):
-        expected = ["research", "about", "github", "toolbox", "principles", "contact"]
         for code in self.codes:
+            expected = ["research", "about", "github", "toolbox", "principles"]
+            if code in self.published:
+                expected.append("notes")
+            expected.append("contact")
             route = self.home(code)
             page = self.pages[route]
             source = self.sources[route]
             for section in expected:
                 self.assertIn(section, page.ids, (route, section))
-            self.assertNotIn("notes", page.ids, code)
             self.assertNotIn("directions", page.ids, code)
             self.assertNotIn("skills", page.ids, code)
             self.assertNotIn("experience", page.ids, code)
             positions = [source.index(f'id="{section}"') for section in expected]
             self.assertEqual(positions, sorted(positions), code)
-            for i, anchor in enumerate(expected, start=1):
-                index = site.SECTION_INDEX[anchor]
-                if anchor == "contact":
-                    index = 6  # notes is absent, so contact takes slot 06
+            for index, anchor in enumerate(expected, start=1):
                 label = site.kicker(index, anchor, site.T[code])
                 self.assertIn(f'<p class="section-kicker">{site.esc(label)}</p>', source, (code, anchor))
 
@@ -204,6 +206,25 @@ class SiteTests(unittest.TestCase):
             for item in (i for col in site.T[code]["toolbox"]["cols"] for i in col["items"]):
                 self.assertIn(html_mod.escape(item["name"], quote=True), toolbox, code)
                 self.assertIn(html_mod.escape(item["use"], quote=True), toolbox, code)
+
+    def test_prototypes_and_author_identity(self):
+        for code in self.codes:
+            home = self.pages[self.home(code)]
+            person = json.loads("".join(home.schema_text))
+            self.assertEqual(person["@id"], "https://berryuiki.com/#person")
+            self.assertTrue(person["knowsAbout"])
+            self.assertTrue((self.dist / urlsplit(person["image"]).path.lstrip("/")).is_file())
+            for key in ("writing", "collection", "agent"):
+                self.assertIn("#demo-" + key, home.links)
+        for post in self.posts:
+            base = self.home(post["lang"])
+            url = base + "blog/" + post["slug"] + "/"
+            article = self.pages[url]
+            schema = json.loads("".join(article.schema_text))
+            self.assertEqual(schema["author"]["@id"], site.PERSON_ID)
+            if post["demo"]:
+                self.assertIn(base + "#demo-" + post["demo"], article.links)
+                self.assertIn('class="case-link" href="' + url + '"', self.sources[base])
 
     def test_interactive_demos_are_present_and_localized(self):
         for code in self.codes:
@@ -280,15 +301,16 @@ class SiteTests(unittest.TestCase):
             self.assertIn(site.esc(t["ui"]["copy"]["label"]), source, code)
 
     def test_notes_are_hidden_until_posts_exist(self):
-        self.assertEqual(site.load_posts(), [])
         for code in self.codes:
             route = f"/{site.LOCALE_BY_CODE[code]['path']}/blog/"
+            if code in self.published:
+                self.assertIn('name="robots" content="index,follow', self.sources[route])
+                continue
+            self.assertIn('name="robots" content="noindex,follow"', self.sources[route])
             self.assertIn(site.T[code]["blog"]["empty"], self.sources[route], code)
             home = self.sources[self.home(code)]
             self.assertNotIn('id="notes"', home, code)
             self.assertNotIn(f'/{site.LOCALE_BY_CODE[code]["path"]}/#notes', home, code)
-        sitemap = (self.dist / "sitemap.xml").read_text(encoding="utf-8")
-        self.assertEqual(sitemap.count("<loc>"), len(self.codes) * 2)
 
     def test_notes_appear_when_a_locale_has_posts(self):
         with tempfile.TemporaryDirectory(prefix="berry-posts-") as posts_dir, \
@@ -313,6 +335,13 @@ class SiteTests(unittest.TestCase):
             self.assertIn("第一篇笔记", (Path(dist_dir) / "zh" / "blog" / "first-note" / "index.html").read_text(encoding="utf-8"))
             sitemap = (Path(dist_dir) / "sitemap.xml").read_text(encoding="utf-8")
             self.assertIn("/zh/blog/first-note/", sitemap)
+            self.assertIn("<loc>https://berryuiki.com/zh/blog/</loc>", sitemap)
+            self.assertNotIn("/en/blog/", sitemap)
+            blog = (Path(dist_dir) / "zh/blog/index.html").read_text(encoding="utf-8")
+            self.assertIn('name="robots" content="index,follow', blog)
+            self.assertNotIn('href="https://berryuiki.com/en/blog/"', blog)
+            empty = (Path(dist_dir) / "en/blog/index.html").read_text(encoding="utf-8")
+            self.assertIn('name="robots" content="noindex,follow"', empty)
 
     def test_internal_links_fragments_and_assets(self):
         for route, page in self.pages.items():
@@ -327,6 +356,30 @@ class SiteTests(unittest.TestCase):
                         self.assertIn(unquote(target.fragment), self.pages[path].ids, (route, href))
                 else:
                     self.assertTrue((self.dist / path.lstrip("/")).is_file(), (route, href))
+
+    def test_chinese_home_share_card(self):
+        page = self.pages["/zh/"]
+        meta = {a.get("property") or a.get("name"): a["content"]
+                for tag, a in page.elements if tag == "meta" and "content" in a}
+        title = "花雨琦@BerryUIKI的主页"
+        self.assertIn(f"<title>{title}</title>", self.sources["/zh/"])
+        self.assertEqual(meta["og:url"], "https://berryuiki.com/zh/")
+        self.assertNotIn("花雨琦", meta["description"])
+        self.assertNotIn("BerryUIKI", meta["description"])
+        for prefix in ("og", "twitter"):
+            self.assertEqual(meta[prefix + ":title"], title)
+            self.assertEqual(meta[prefix + ":description"], meta["description"])
+            self.assertEqual(meta[prefix + ":image"], "https://berryuiki.com/share-avatar.jpg")
+        self.assertEqual(meta["og:image:width"], "720")
+        self.assertEqual(meta["og:image:height"], "720")
+        self.assertTrue((self.dist / "share-avatar.jpg").is_file())
+
+    def test_production_domain(self):
+        self.assertEqual(site.SITE_URL, "https://berryuiki.com")
+        robots = (self.dist / "robots.txt").read_text(encoding="utf-8")
+        self.assertIn("Sitemap: https://berryuiki.com/sitemap.xml", robots)
+        for route, source in self.sources.items():
+            self.assertNotIn("https://berryuiki.github.io", source, route)
 
     def test_indexable_pages_have_complete_metadata(self):
         for route, page in self.pages.items():
@@ -349,12 +402,11 @@ class SiteTests(unittest.TestCase):
         tree = ET.fromstring((self.dist / "sitemap.xml").read_text(encoding="utf-8"))
         urls = [node.text for node in tree.findall(".//{*}loc")]
         self.assertEqual(len(urls), len(set(urls)))
-        paths = [urlsplit(url).path for url in urls]
-        self.assertEqual(len(paths), len(self.codes) * 2)
-        for code in self.codes:
-            self.assertIn(self.home(code), paths)
-            self.assertIn(f"/{site.LOCALE_BY_CODE[code]['path']}/blog/", paths)
-        for path in paths:
+        expected = {self.home(code) for code in self.codes}
+        expected.update(self.home(code) + "blog/" for code in self.published)
+        expected.update(self.home(p["lang"]) + f'blog/{p["slug"]}/' for p in self.posts)
+        self.assertEqual(set(urls), {"https://berryuiki.com" + path for path in expected})
+        for path in expected:
             self.assertIn(path, self.pages)
 
     def test_multilingual_404_has_pixel_art_and_working_home_link(self):
@@ -403,7 +455,6 @@ class SiteTests(unittest.TestCase):
         self.assertIn("elapsed >= 520", self.js)
         for route in (self.home("en"), self.home("zh")):
             source = self.sources[route]
-            self.assertNotIn('id="notes"', source)
             self.assertEqual(source.count('<script type="application/json" id="site-i18n">'), 1)
 
     def test_menus_and_overlays_are_mutually_exclusive(self):
@@ -421,7 +472,7 @@ class SiteTests(unittest.TestCase):
     def test_language_switch_preserves_section_fragment_on_home_pages(self):
         js = site.SCRIPT_JS
         for snippet in ("function syncLangHash", "location.hash", "document.querySelector('.hero')",
-                        "split('#')[0]", "href + hash", "location.href = href + location.hash",
+                        "split('#')[0]", "href + hash", "missingNotes",
                         "hashchange"):
             self.assertIn(snippet, js)
 
@@ -471,7 +522,14 @@ class SiteTests(unittest.TestCase):
                 self.assertIn(site.esc(name), github, code)
 
     def test_fonts_are_ofl_and_no_zpix_is_published(self):
-        self.assertTrue((self.dist / "fonts" / "PressStart2P.ttf").is_file())
+        font = self.dist / "fonts" / "PressStart2P.woff2"
+        self.assertEqual(font.read_bytes()[:4], b"wOF2")
+        self.assertFalse((self.dist / "fonts" / "PressStart2P.ttf").exists())
+        self.assertIn('/fonts/PressStart2P.woff2', self.css)
+        for code in self.codes:
+            home = self.sources[self.home(code)]
+            self.assertIn('as="font" type="font/woff2" crossorigin', home)
+            self.assertIn('fetchpriority="high"', home)
         self.assertTrue((self.dist / "fonts" / "OFL-PressStart2P.txt").is_file())
         self.assertFalse([p for p in self.dist.rglob("*") if "zpix" in p.name.lower()])
 

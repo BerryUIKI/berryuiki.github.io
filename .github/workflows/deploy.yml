@@ -1,4 +1,4 @@
-# 部署到 GitHub Pages —— https://berryuiki.github.io/
+# 部署到 GitHub Pages —— https://berryuiki.com/
 # 纯 Python 构建（零依赖，无 npm），push main 自动构建并发布
 
 name: Deploy to GitHub Pages
@@ -7,6 +7,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '17 1 * * *' # 09:17 Asia/Shanghai
 
 permissions:
   contents: read
@@ -27,8 +29,19 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Refresh public GitHub contributions
-        run: python github_contributions.py
+      - name: Restore last validated public snapshots
+        uses: actions/cache@v4
+        with:
+          path: |
+            src/content/github-public.json
+            src/content/github-contributions.json
+          key: public-stats-v1-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            public-stats-v1-${{ github.ref_name }}-
+      - name: Refresh public GitHub statistics
+        run: |
+          python github_contributions.py
+          python github_repositories.py
       - name: Build static site
         run: python build_site.py
       - name: Verify content and links
