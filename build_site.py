@@ -290,7 +290,13 @@ def render_demo_agent(locale: str) -> str:
 <div class="demo demo--agent" data-demo="agent" data-ready-label="{esc_attr(a["ready"])}" data-paused-label="{esc_attr(a["paused"])}" data-waiting-label="{esc_attr(a["waiting"])}" data-approved-label="{esc_attr(a["approved"])}" data-rejected-label="{esc_attr(a["rejected"])}" data-step-template="{esc_attr(a["step"])}">
   <div class="demo__bar"><span class="demo__title">{esc(a["label"])}</span><span class="demo__status" data-agent-status role="status">{esc(a["ready"])}</span></div>
   <ol class="agent-steps">{step_html}</ol>
-  <p class="agent-note" data-agent-note aria-live="polite"></p>
+  <div class="agent-feedback">
+    <p class="agent-note" data-agent-note aria-live="polite"></p>
+    <div class="agent-trace" aria-hidden="true" hidden>
+      <code><b>await</b> quote.write(<i>draft</i>);</code>
+      <code><i>✓</i> local.commit() <i>→ OK</i></code>
+    </div>
+  </div>
   <div class="demo__foot">
     <button type="button" class="btn-small btn-small--primary" data-agent-run>{esc(a["run"])}</button>
     <button type="button" class="btn-small" data-agent-approve disabled>{esc(a["approve"])}</button>
@@ -303,11 +309,15 @@ def render_demo_agent(locale: str) -> str:
 def render_research(locale: str, posts: list) -> str:
     t = T[locale]
     r = t["research"]
-    demos = {"writing": render_demo_writing, "collection": render_demo_collection, "agent": render_demo_agent}
+    demos = {
+        "writing": ("Taleno", render_demo_writing),
+        "collection": ("Omera", render_demo_collection),
+        "agent": ("Axiara", render_demo_agent),
+    }
     links, cards = [], []
     if len(demos) != len(r["items"]):
         raise ValueError(f"Missing prototype translation for {locale}")
-    for key, item in zip(demos, r["items"]):
+    for (key, (project, render_demo)), item in zip(demos.items(), r["items"]):
         links.append(
             f'<a href="#demo-{key}"><span>{esc(item["n"])} ↘</span>{esc(item["prototype"])}</a>'
         )
@@ -318,13 +328,15 @@ def render_research(locale: str, posts: list) -> str:
         cards.append(
             f'<article class="direction-card card" id="demo-{key}" tabindex="-1" data-reveal>'
             f'<div class="direction-card__text">'
-            f'<div class="direction-card__head"><span class="direction-card__n">{esc(item["n"])}</span></div>'
+            f'<div class="direction-card__head"><span class="direction-card__n">{esc(item["n"])}</span>'
+            f'<a class="project-link" href="https://github.com/BerryUIKI/{project}" target="_blank" rel="noopener">'
+            f'{project} <span>GitHub ↗</span></a></div>'
             f'<h3 class="direction-card__title">{esc(item["title"])}</h3>'
             f'<p class="direction-card__desc">{esc(item["desc"])}</p>'
             f'<details class="direction-card__notes"><summary class="direction-card__label">{esc(item["notesLabel"])}</summary>'
             f'<p class="direction-card__note">{esc(item["notes"])}</p></details>{related}'
             f'</div>'
-            f'<div class="direction-card__demo">{demos[key](locale)}</div>'
+            f'<div class="direction-card__demo">{render_demo(locale)}</div>'
             f"</article>"
         )
     return f"""

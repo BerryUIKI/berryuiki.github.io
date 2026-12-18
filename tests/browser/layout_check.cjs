@@ -104,8 +104,18 @@ async function main() {
   await page.click("#demo-agent summary");
   await page.click("[data-agent-run]");
   await page.click("[data-agent-reject]");
+  const trace = page.locator(".agent-trace");
+  if (await trace.isVisible()) failures.push("rejected write displayed a commit");
   await page.click("[data-agent-run]");
+  await page.waitForSelector("[data-agent-approve]:enabled");
+  const before = await page.locator("[data-agent-approve]").boundingBox();
   await page.click("[data-agent-approve]");
+  if (!(await trace.isVisible())) failures.push("missing approval trace");
+  if (await trace.evaluate(el => el.getAnimations({ subtree: true }).length)) failures.push("trace ignored reduced motion");
+  const after = await page.locator("[data-agent-approve]").boundingBox();
+  if (Math.abs(before.y - after.y) > 1) failures.push("approval moved the controls");
+  await page.click("#demo-agent [data-demo-reset]");
+  if (await trace.isVisible()) failures.push("reset retained the approval trace");
   await page.click('#demo-agent .case-link[href="/zh/blog/agent-approval/"]');
   await page.click('.blog-post a[href="/zh/#demo-agent"]');
   await page.waitForTimeout(150);

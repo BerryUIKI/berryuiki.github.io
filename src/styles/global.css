@@ -866,7 +866,30 @@ html:lang(zh-Hans) .hero__subtitle2 {
 }
 
 .direction-card__head {
-  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: -8px 0 6px;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 10px;
+  font: 14px var(--font-mono);
+  color: var(--ink);
+}
+
+.project-link span {
+  font-size: 12px;
+  color: var(--accent-2);
+}
+
+.project-link:hover {
+  color: var(--accent);
+  text-decoration: underline;
 }
 
 .direction-card__n {
@@ -1214,6 +1237,56 @@ html:lang(zh-Hans) .hero__subtitle2 {
 .agent-step.is-blocked .agent-step__mark {
   background: var(--accent);
   border-color: var(--accent);
+}
+
+.agent-feedback {
+  display: flow-root;
+  min-height: 56px;
+}
+
+.agent-trace:not([hidden]) {
+  position: relative;
+  margin: 4px 14px 8px;
+  padding: 4px 10px;
+  border-left: 2px solid var(--accent-2);
+  background: linear-gradient(90deg, var(--glow-mint), transparent);
+  overflow: hidden;
+}
+
+.agent-trace code {
+  display: block;
+  width: max-content;
+  white-space: pre;
+  color: var(--ink);
+  font: 12px/18px var(--font-mono);
+}
+
+.agent-trace b { color: var(--accent); }
+.agent-trace i { color: var(--accent-2); font-style: normal; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .agent-trace code {
+    animation: trace-type 680ms steps(25) both;
+  }
+  .agent-trace code + code {
+    animation-delay: 730ms;
+    animation-duration: 460ms;
+  }
+  .agent-trace::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 35%, var(--glow-mint), transparent 65%);
+    animation: trace-sweep 720ms 950ms both;
+  }
+  @keyframes trace-type {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
+  }
+  @keyframes trace-sweep {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100%); }
+  }
 }
 
 .agent-note {
