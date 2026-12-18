@@ -1,0 +1,163 @@
+{
+  "slug": "cowbot",
+  "number": "01",
+  "name": "CowBot",
+  "demo": "agent",
+  "repo": "https://github.com/BerryUIKI/CowBot",
+  "readme": "https://github.com/BerryUIKI/CowBot/blob/main/README.md",
+  "product": "https://cowbot.top/",
+  "media": "/research/cowbot-workspace.svg",
+  "mediaAlt": "CowBot workspace concept illustration",
+  "ogImage": "/og/research/cowbot.png",
+  "accent": "teal",
+  "stack": [
+    "Rust",
+    "Tauri",
+    "React",
+    "TypeScript",
+    "SQLite",
+    "Docker"
+  ],
+  "diagram": [
+    "Desktop (Tauri + React) / CLI",
+    "                |",
+    "         cowbot-client",
+    "       local |        | team",
+    "      Rust core   cowbot-server",
+    "          \\          /",
+    "   tasks · approvals · audit",
+    "              |",
+    "     SQLite · event bus · tools"
+  ],
+  "docs": [
+    {
+      "label": "architectureDoc",
+      "url": "https://github.com/BerryUIKI/CowBot/blob/main/docs/ARCHITECTURE.md"
+    },
+    {
+      "label": "limitationsDoc",
+      "url": "https://github.com/BerryUIKI/CowBot/blob/main/docs/LIMITATIONS.md"
+    }
+  ],
+  "locales": {
+    "en": {
+      "role": "Open-source, local-first multi-agent collaboration platform",
+      "status": "Phase 2 in progress",
+      "summary": "CowBot brings role-based agent teams, tasks and channels into one Rust workspace. It separates preparing a change from applying it, and records tool approvals and audit events whether the workspace runs locally or on a self-hosted server.",
+      "mediaLabel": "Design concept",
+      "mediaCaption": "Illustration from the CowBot repository. It shows the intended engineering workspace and is explicitly labelled as a concept, not a screenshot of the shipped desktop shell.",
+      "implemented": [
+        "Working Rust runtime, CLI, Tauri desktop app and embedded SQLite persistence.",
+        "Channels, agent roles, task trees, sequential crews, tool calls and risk-based approval modes with an audit trail.",
+        "Self-hosted team milestones 2.1–2.5: roles, invitations, collaboration API, Docker deployment and hosted workspace data."
+      ],
+      "exploring": [
+        "Hierarchical manager and DAG orchestration beyond today's sequential crews.",
+        "Further team-mode execution while local tools and project worktrees remain on the desktop machine.",
+        "Broader IM and extension surfaces beyond the current shared adapter layer."
+      ]
+    },
+    "zh": {
+      "role": "开源、本地优先的多智能体协作平台",
+      "status": "第二阶段进行中",
+      "summary": "CowBot 把基于角色的智能体团队、任务和频道放进一个 Rust 工作空间。它把准备变更与执行写入分开，并记录工具审批与审计事件；工作空间既可以本地运行，也可以部署为自托管团队服务器。",
+      "mediaLabel": "设计概念",
+      "mediaCaption": "来自 CowBot 仓库的概念插图，展示目标中的工程工作空间。图中已明确标注为概念，并非已发布桌面壳的真实截图。",
+      "implemented": [
+        "可运行的 Rust 运行时、CLI、Tauri 桌面应用与嵌入式 SQLite 持久化。",
+        "频道、智能体角色、任务树、顺序 crew、工具调用，以及带审计轨迹的风险分级审批模式。",
+        "自托管团队模式 2.1–2.5：角色、邀请、协作 API、Docker 部署与托管工作空间数据。"
+      ],
+      "exploring": [
+        "在现有顺序 crew 之外探索层级管理者和 DAG 编排。",
+        "继续推进团队模式执行，同时让本地工具和项目工作树仍留在打开工作空间的机器上。",
+        "在现有共享适配层之外扩展更多即时通信与外部集成入口。"
+      ]
+    },
+    "zh-hant": {
+      "role": "開源、本地優先的多智慧體協作平台",
+      "status": "第二階段進行中",
+      "summary": "CowBot 將以角色為基礎的智慧體團隊、任務與頻道放入同一個 Rust 工作空間。它把準備變更與執行寫入分開，並記錄工具審批與稽核事件；工作空間可以在本機執行，也可以部署為自託管團隊伺服器。",
+      "mediaLabel": "設計概念",
+      "mediaCaption": "來自 CowBot 倉庫的概念插圖，展示目標中的工程工作空間。圖中已明確標示為概念，並非已發布桌面殼的真實截圖。",
+      "implemented": [
+        "可執行的 Rust 執行環境、CLI、Tauri 桌面應用與內嵌 SQLite 持久化。",
+        "頻道、智慧體角色、任務樹、順序 crew、工具呼叫，以及具稽核軌跡的風險分級審批模式。",
+        "自託管團隊模式 2.1–2.5：角色、邀請、協作 API、Docker 部署與託管工作空間資料。"
+      ],
+      "exploring": [
+        "在現有順序 crew 之外探索階層管理者與 DAG 編排。",
+        "持續推進團隊模式執行，同時讓本機工具與專案工作樹仍留在開啟工作空間的機器上。",
+        "在現有共享轉接層之外擴充更多即時通訊與外部整合入口。"
+      ]
+    },
+    "ja": {
+      "role": "オープンソースのローカルファースト・マルチエージェント協働基盤",
+      "status": "フェーズ 2 進行中",
+      "summary": "CowBot は、役割ベースのエージェントチーム、タスク、チャネルを一つの Rust ワークスペースにまとめます。変更の準備と実行を分離し、ツール承認と監査イベントを記録します。ローカル実行とセルフホストのチームサーバーの両方を想定しています。",
+      "mediaLabel": "設計コンセプト",
+      "mediaCaption": "CowBot リポジトリの概念イラストです。想定されるエンジニアリングワークスペースを示しており、出荷済みデスクトップシェルのスクリーンショットではないと明記されています。",
+      "implemented": [
+        "動作する Rust ランタイム、CLI、Tauri デスクトップアプリ、組み込み SQLite 永続化。",
+        "チャネル、エージェントの役割、タスクツリー、順次 crew、ツール呼び出し、監査履歴付きのリスクベース承認モード。",
+        "セルフホスト型チームのマイルストーン 2.1–2.5：役割、招待、協働 API、Docker 展開、ホスト型ワークスペースデータ。"
+      ],
+      "exploring": [
+        "現在の順次 crew を超える階層マネージャーと DAG 編排。",
+        "ローカルツールとプロジェクト worktree をデスクトップ端末に残したまま、チームモードの実行範囲を拡張。",
+        "現在の共通アダプター層を超える IM や拡張機能の接点。"
+      ]
+    },
+    "ko": {
+      "role": "오픈소스 로컬 우선 멀티 에이전트 협업 플랫폼",
+      "status": "2단계 진행 중",
+      "summary": "CowBot은 역할 기반 에이전트 팀, 작업, 채널을 하나의 Rust 작업 공간에 모읍니다. 변경 준비와 적용을 분리하고 도구 승인과 감사 이벤트를 기록하며, 로컬 실행과 자체 호스팅 팀 서버를 모두 지원합니다.",
+      "mediaLabel": "디자인 개념",
+      "mediaCaption": "CowBot 저장소의 개념 일러스트입니다. 목표로 하는 엔지니어링 작업 공간을 보여주며, 출시된 데스크톱 셸의 실제 스크린샷이 아니라고 명시되어 있습니다.",
+      "implemented": [
+        "작동하는 Rust 런타임, CLI, Tauri 데스크톱 앱, 내장 SQLite 영속성.",
+        "채널, 에이전트 역할, 작업 트리, 순차 crew, 도구 호출, 감사 기록이 포함된 위험 기반 승인 모드.",
+        "자체 호스팅 팀 마일스톤 2.1–2.5: 역할, 초대, 협업 API, Docker 배포, 호스팅 작업 공간 데이터."
+      ],
+      "exploring": [
+        "현재 순차 crew를 넘어서는 계층형 매니저와 DAG 오케스트레이션.",
+        "로컬 도구와 프로젝트 worktree는 데스크톱에 남겨 두면서 팀 모드 실행 범위를 확장.",
+        "현재 공유 어댑터 계층을 넘어서는 IM 및 확장 연동 표면."
+      ]
+    },
+    "de": {
+      "role": "Open-Source-Plattform für lokale Multi-Agenten-Zusammenarbeit",
+      "status": "Phase 2 in Arbeit",
+      "summary": "CowBot vereint rollenbasierte Agententeams, Aufgaben und Kanäle in einem Rust-Arbeitsbereich. Vorbereitung und Ausführung einer Änderung sind getrennt; Tool-Freigaben und Audit-Ereignisse werden aufgezeichnet. Der Arbeitsbereich läuft lokal oder auf einem selbst gehosteten Teamserver.",
+      "mediaLabel": "Designkonzept",
+      "mediaCaption": "Illustration aus dem CowBot-Repository. Sie zeigt den beabsichtigten Engineering-Arbeitsbereich und ist ausdrücklich als Konzept gekennzeichnet, nicht als Screenshot der ausgelieferten Desktop-Shell.",
+      "implemented": [
+        "Funktionsfähige Rust-Laufzeit, CLI, Tauri-Desktop-App und eingebettete SQLite-Persistenz.",
+        "Kanäle, Agentenrollen, Aufgabenbäume, sequenzielle Crews, Tool-Aufrufe und risikobasierte Freigabemodi mit Audit-Spur.",
+        "Selbst gehostete Team-Meilensteine 2.1–2.5: Rollen, Einladungen, Kollaborations-API, Docker-Bereitstellung und gehostete Arbeitsbereichsdaten."
+      ],
+      "exploring": [
+        "Hierarchische Manager- und DAG-Orchestrierung jenseits der heutigen sequenziellen Crews.",
+        "Weitere Team-Modus-Ausführung, während lokale Tools und Projekt-Worktrees auf dem Desktop-Rechner bleiben.",
+        "Breitere IM- und Erweiterungsoberflächen über die aktuelle gemeinsame Adapterschicht hinaus."
+      ]
+    },
+    "fr": {
+      "role": "Plateforme open source et locale de collaboration multi-agents",
+      "status": "Phase 2 en cours",
+      "summary": "CowBot réunit des équipes d’agents basées sur des rôles, des tâches et des canaux dans un même espace de travail Rust. La préparation d’une modification est séparée de son application, et les validations d’outils ainsi que les événements d’audit sont consignés, en local ou sur un serveur auto-hébergé.",
+      "mediaLabel": "Concept de conception",
+      "mediaCaption": "Illustration du dépôt CowBot. Elle montre l’espace de travail d’ingénierie envisagé et est explicitement présentée comme un concept, pas comme une capture de l’application livrée.",
+      "implemented": [
+        "Runtime Rust fonctionnel, CLI, application Tauri et persistance SQLite intégrée.",
+        "Canaux, rôles d’agents, arbres de tâches, équipes séquentielles, appels d’outils et modes de validation fondés sur le risque avec journal d’audit.",
+        "Jalons d’équipe auto-hébergée 2.1–2.5 : rôles, invitations, API de collaboration, déploiement Docker et données d’espace hébergées."
+      ],
+      "exploring": [
+        "Manager hiérarchique et orchestration DAG au-delà des équipes séquentielles actuelles.",
+        "Extension du mode équipe tout en gardant les outils locaux et les worktrees de projet sur la machine de bureau.",
+        "Davantage de surfaces IM et d’extension au-delà de la couche d’adaptateurs commune."
+      ]
+    }
+  }
+}

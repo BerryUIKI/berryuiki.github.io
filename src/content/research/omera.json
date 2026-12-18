@@ -1,0 +1,167 @@
+{
+  "slug": "omera",
+  "number": "03",
+  "name": "Omera",
+  "demo": "collection",
+  "repo": "https://github.com/BerryUIKI/Omera",
+  "readme": "https://github.com/BerryUIKI/Omera/blob/main/README.md",
+  "product": "",
+  "media": "/assets/research-omera-studio.webp",
+  "mediaAlt": "Omera 1.0 studio application screenshot",
+  "ogImage": "/og/research/omera.png",
+  "accent": "teal",
+  "stack": [
+    "Rust",
+    "Tauri",
+    "Vue 3",
+    "TypeScript",
+    "SQLite",
+    "ONNX Runtime",
+    "Rayon"
+  ],
+  "diagram": [
+    "Vue 3 Studio (grid / table / inspector)",
+    "                  |",
+    "            Tauri IPC shell",
+    "                  |",
+    " domain | metadata | scan | storage",
+    " tagger (WD14) + clip (CLIP / SigLIP)",
+    "        |                    |",
+    "   SQLite WAL      files / thumbnails"
+  ],
+  "docs": [
+    {
+      "label": "architectureDoc",
+      "url": "https://github.com/BerryUIKI/Omera/blob/main/docs/ARCHITECTURE.md"
+    },
+    {
+      "label": "stackingDoc",
+      "url": "https://github.com/BerryUIKI/Omera/blob/main/docs/INGESTION_AND_STACKING.md"
+    },
+    {
+      "label": "performanceDoc",
+      "url": "https://github.com/BerryUIKI/Omera/blob/main/docs/PERFORMANCE.md"
+    }
+  ],
+  "locales": {
+    "en": {
+      "role": "Local asset manager and prompt studio for AI-generated images",
+      "status": "v1.0.0 shipped · 2026-12-13",
+      "summary": "Omera helps people return to the set of attempts behind a generated image. It indexes large local libraries, reads prompts and generation parameters from the files themselves, and keeps the path back to ComfyUI or WebUI without moving originals by default.",
+      "mediaLabel": "Application screenshot",
+      "mediaCaption": "Omera 1.0 studio screenshot from the project repository, showing the indexed gallery, inspector, prompt metadata and generation parameters.",
+      "implemented": [
+        "Local SQLite WAL index, virtualised gallery, keyset pagination and demand-driven thumbnails, with published warm-database benchmarks.",
+        "Prompt and parameter recovery across WebUI, ComfyUI, NovelAI and related formats, plus drag-back workflow restoration.",
+        "Link, managed and pipeline folders, burst stacking, ratings, tags, smart folders and local CLIP/SigLIP and WD14 ONNX capabilities."
+      ],
+      "exploring": [
+        "Reference-to-generation was deferred past 1.0; remote media mirroring is currently upload-only.",
+        "Palette analytics, a LAN companion and real-media validation for the motion facet.",
+        "SQLite remains the runtime; the historical MySQL/PostgreSQL checklist is prototype work, not an available remote backend."
+      ]
+    },
+    "zh": {
+      "role": "面向 AI 生成图像的本地资产管理器与提示词工作室",
+      "status": "v1.0.0 已发布 · 2026-12-13",
+      "summary": "Omera 帮助使用者回到一张生成图背后的整组尝试。它为大规模本地图库建立索引，直接从文件本身读取提示词和生成参数，并在默认不移动原始文件的前提下保留返回 ComfyUI 或 WebUI 的路径。",
+      "mediaLabel": "应用截图",
+      "mediaCaption": "来自项目仓库的 Omera 1.0 工作室截图，展示索引后的画廊、检查器、提示词元数据与生成参数。",
+      "implemented": [
+        "本地 SQLite WAL 索引、虚拟化画廊、keyset 分页与按需缩略图，并公布了暖数据库基准数据。",
+        "支持 WebUI、ComfyUI、NovelAI 等格式的提示词与参数恢复，以及拖回工作流的能力。",
+        "链接、托管与管线文件夹，burst stacking、评分、标签、Smart Folders，以及本地 CLIP/SigLIP 与 WD14 ONNX 能力。"
+      ],
+      "exploring": [
+        "Reference-to-generation 已推迟到 1.0 之后；远程媒体镜像目前只支持单向上传。",
+        "色彩分析、局域网伴侣，以及动态分面的真实媒体验证。",
+        "运行时仍是 SQLite；历史上的 MySQL/PostgreSQL 清单属于原型工作，并不是当前可用的远程后端。"
+      ]
+    },
+    "zh-hant": {
+      "role": "面向 AI 生成圖像的本地資產管理器與提示詞工作室",
+      "status": "v1.0.0 已發布 · 2026-12-13",
+      "summary": "Omera 幫助使用者回到一張生成圖背後的整組嘗試。它為大規模本地圖庫建立索引，直接從檔案本身讀取提示詞與生成參數，並在預設不移動原始檔案的前提下保留返回 ComfyUI 或 WebUI 的路徑。",
+      "mediaLabel": "應用截圖",
+      "mediaCaption": "來自專案倉庫的 Omera 1.0 工作室截圖，展示索引後的畫廊、檢查器、提示詞中繼資料與生成參數。",
+      "implemented": [
+        "本地 SQLite WAL 索引、虛擬化畫廊、keyset 分頁與按需縮圖，並公布了暖資料庫基準資料。",
+        "支援 WebUI、ComfyUI、NovelAI 等格式的提示詞與參數恢復，以及拖回工作流的能力。",
+        "連結、託管與管線資料夾，burst stacking、評分、標籤、Smart Folders，以及本地 CLIP/SigLIP 與 WD14 ONNX 能力。"
+      ],
+      "exploring": [
+        "Reference-to-generation 已推遲到 1.0 之後；遠端媒體鏡像目前只支援單向上傳。",
+        "色彩分析、區域網路伴侶，以及動態分面的真實媒體驗證。",
+        "執行環境仍是 SQLite；歷史上的 MySQL/PostgreSQL 清單屬於原型工作，並非目前可用的遠端後端。"
+      ]
+    },
+    "ja": {
+      "role": "AI 生成画像のためのローカル資産管理とプロンプトスタジオ",
+      "status": "v1.0.0 リリース済み · 2026-12-13",
+      "summary": "Omera は、生成画像の背後にある一連の試行へ戻る手助けをします。大規模なローカルライブラリを索引化し、ファイル自体からプロンプトと生成パラメータを読み取り、元ファイルを既定で移動せず ComfyUI や WebUI へ戻る経路を保ちます。",
+      "mediaLabel": "アプリのスクリーンショット",
+      "mediaCaption": "プロジェクトリポジトリの Omera 1.0 スタジオ画面です。索引化されたギャラリー、インスペクター、プロンプトメタデータ、生成パラメータを示しています。",
+      "implemented": [
+        "ローカル SQLite WAL 索引、仮想化ギャラリー、keyset ページング、需要駆動サムネイル、公開済みのウォーム DB ベンチマーク。",
+        "WebUI、ComfyUI、NovelAI などのプロンプト・パラメータ復元と、ドラッグによるワークフロー復元。",
+        "リンク／管理／パイプラインフォルダー、burst stacking、評価、タグ、Smart Folders、ローカル CLIP/SigLIP と WD14 ONNX。"
+      ],
+      "exploring": [
+        "Reference-to-generation は 1.0 以降へ延期され、リモートメディアミラーは現在アップロード専用です。",
+        "パレット分析、LAN コンパニオン、モーション観点の実メディア検証。",
+        "実行基盤は SQLite のままです。過去の MySQL/PostgreSQL チェックリストは試作であり、利用可能なリモートバックエンドではありません。"
+      ]
+    },
+    "ko": {
+      "role": "AI 생성 이미지를 위한 로컬 자산 관리자 및 프롬프트 스튜디오",
+      "status": "v1.0.0 출시 · 2026-12-13",
+      "summary": "Omera는 생성된 이미지 뒤에 있는 여러 시도로 다시 돌아가도록 돕습니다. 대규모 로컬 라이브러리를 인덱싱하고 파일 자체에서 프롬프트와 생성 매개변수를 읽으며, 원본을 기본적으로 이동하지 않고 ComfyUI 또는 WebUI로 돌아가는 경로를 유지합니다.",
+      "mediaLabel": "애플리케이션 스크린샷",
+      "mediaCaption": "프로젝트 저장소의 Omera 1.0 스튜디오 스크린샷입니다. 인덱싱된 갤러리, 인스펙터, 프롬프트 메타데이터, 생성 매개변수를 보여줍니다.",
+      "implemented": [
+        "로컬 SQLite WAL 인덱스, 가상화 갤러리, keyset 페이지네이션, 수요 기반 썸네일, 공개된 웜 DB 벤치마크.",
+        "WebUI, ComfyUI, NovelAI 등 형식의 프롬프트와 매개변수 복구, 드래그로 워크플로 복원.",
+        "링크/관리/파이프라인 폴더, burst stacking, 평점, 태그, Smart Folders, 로컬 CLIP/SigLIP 및 WD14 ONNX 기능."
+      ],
+      "exploring": [
+        "Reference-to-generation은 1.0 이후로 연기되었고, 원격 미디어 미러링은 현재 업로드 전용입니다.",
+        "색상 팔레트 분석, LAN 컴패니언, 모션 관점의 실제 미디어 검증.",
+        "런타임은 여전히 SQLite입니다. 과거 MySQL/PostgreSQL 체크리스트는 프로토타입이며 현재 사용 가능한 원격 백엔드가 아닙니다."
+      ]
+    },
+    "de": {
+      "role": "Lokaler Asset-Manager und Prompt-Studio für KI-generierte Bilder",
+      "status": "v1.0.0 veröffentlicht · 2026-12-13",
+      "summary": "Omera hilft dabei, zu der Gruppe von Versuchen hinter einem generierten Bild zurückzukehren. Die Anwendung indexiert große lokale Bibliotheken, liest Prompts und Generierungsparameter aus den Dateien selbst und bewahrt den Weg zurück zu ComfyUI oder WebUI, ohne Originale standardmäßig zu verschieben.",
+      "mediaLabel": "Anwendungs-Screenshot",
+      "mediaCaption": "Omera-1.0-Studio-Screenshot aus dem Projekt-Repository mit indexierter Galerie, Inspektor, Prompt-Metadaten und Generierungsparametern.",
+      "implemented": [
+        "Lokaler SQLite-WAL-Index, virtualisierte Galerie, Keyset-Paginierung und bedarfsgesteuerte Vorschaubilder mit veröffentlichten Warm-Datenbank-Benchmarks.",
+        "Wiederherstellung von Prompts und Parametern für WebUI, ComfyUI, NovelAI und verwandte Formate sowie Workflow-Wiederherstellung per Drag-and-drop.",
+        "Link-, verwaltete und Pipeline-Ordner, Burst-Stacking, Bewertungen, Tags, Smart Folders sowie lokale CLIP/SigLIP- und WD14-ONNX-Funktionen."
+      ],
+      "exploring": [
+        "Reference-to-generation wurde über 1.0 hinaus verschoben; Remote-Medien-Mirroring ist derzeit nur Upload.",
+        "Palettenanalysen, ein LAN-Begleiter und Validierung der Bewegungsdimension mit echten Medien.",
+        "SQLite bleibt die Laufzeit; die historische MySQL/PostgreSQL-Checkliste beschreibt Prototypen, kein verfügbares Remote-Backend."
+      ]
+    },
+    "fr": {
+      "role": "Gestionnaire local d’actifs et studio de prompts pour images générées par IA",
+      "status": "v1.0.0 publiée · 2026-12-13",
+      "summary": "Omera aide à revenir à la série d’essais derrière une image générée. Il indexe de grandes bibliothèques locales, lit les prompts et paramètres de génération directement dans les fichiers et conserve le chemin vers ComfyUI ou WebUI sans déplacer les originaux par défaut.",
+      "mediaLabel": "Capture de l’application",
+      "mediaCaption": "Capture du studio Omera 1.0 issue du dépôt du projet, montrant la galerie indexée, l’inspecteur, les métadonnées de prompt et les paramètres de génération.",
+      "implemented": [
+        "Index SQLite WAL local, galerie virtualisée, pagination keyset et vignettes à la demande, avec des benchmarks publiés sur base chaude.",
+        "Récupération des prompts et paramètres pour WebUI, ComfyUI, NovelAI et formats associés, avec restauration du workflow par glisser-déposer.",
+        "Dossiers liés, gérés et pipeline, burst stacking, notes, tags, dossiers intelligents et fonctions locales CLIP/SigLIP et WD14 ONNX."
+      ],
+      "exploring": [
+        "Reference-to-generation a été reporté après la 1.0 ; la mise en miroir distante est actuellement en envoi uniquement.",
+        "Analyse des palettes, compagnon réseau local et validation du volet mouvement sur des médias réels.",
+        "SQLite reste le moteur d’exécution ; l’ancienne liste MySQL/PostgreSQL décrit des prototypes, pas un backend distant disponible."
+      ]
+    }
+  }
+}

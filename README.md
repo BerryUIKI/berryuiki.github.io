@@ -16,15 +16,16 @@ Dark default with a light theme toggle: a sparse dot-grid canvas, pixel-art logo
 - Every locale page is written entirely in its own language — headline, navigation, section labels, research directions, demos, toolboxes, principles, heatmap captions, contact, footer, and the 404 page
 - **Personal introduction, not a services page**: no availability status, process, or promises — only a contact entry point
 - **Home page sections** follow the navigation order. Hero, About, Research, Notes (when available), Contributions, Toolbox, Principles, Contact.
-- **Interactive demos** use local samples. CowBot demonstrates manual approval before a file write, Indexa links two claims to source excerpts, and Omera supports image selection. More projects contains the Taleno writing demo.
+- **Interactive demos** use local samples and are explicitly labelled as local concepts, not live product capabilities. CowBot demonstrates manual approval before a file write, Indexa links two claims to source excerpts, and Omera supports image selection. More projects contains the Taleno writing demo.
+- **Research project pages** for CowBot, Indexa and Omera at `/<locale>/research/<project>/`, with localized status, project evidence, architecture, stack, implemented vs. exploring lists, repository/document links and links to related notes. Root paths `/research/<project>/` redirect by saved/browser language.
 - **GitHub contribution calendar** in the brand chart standard: 24px pitch, square corners, five pink opacity steps, hover/click/focus tooltips (Arrow keys move by day/week, Home/End), month filter buttons with totals, a status line, and an accessible summary; fits the column on desktop and touch-scrolls without a visible scrollbar on narrow screens
 - **Personalization** (all client-side, remembered in `localStorage`, all optional): light/dark theme (`berry-theme`), interface sounds **off by default** (`berry-sound`, opt-in), hideable pixel pet (`berry-pet`, rendered in the footer so it never covers content), command palette and simulated terminal, copy-email button with status feedback, reading progress bar and pixel back-to-top button, clickable logo heart (pulses while staying on the home link)
 - **Motion**: short staggered reveals (~320ms sections, 120–200ms controls), active-section nav highlight, card borders, arrow nudge on buttons, press feedback, avatar tilt ≤3° on fine pointers only; everything is disabled under `prefers-reduced-motion: reduce`; content stays readable if JavaScript fails (reveal styles only apply once JS marks elements)
 - **Commands and search** — Press `/` outside an editor to open the palette in command mode, or `Ctrl/⌘ K` for search. Both the palette and the Hero terminal accept English slash prefixes in every locale. Use ↑/↓ and Enter or click a result. Search without a slash matches localized labels, section text in the palette and answers in the terminal. Palette commands include section IDs, `/copy`, `/theme`, `/sound`, `/pet` and `/terminal`. The terminal supports `/whoami`, `/help`, `/about`, `/research`, `/stack`, `/github`, `/contact`, `/love`, `/life` (30 generations of Conway’s Game of Life) and `/clear`.
 - **Pixel details**: pixel-art favicon, a pixel hand on toolbox items and the pet toggle for fine pointers only, and an original pixel-art 404 page linking to all seven locale home pages
 - Auditable public-repository statistics from a dated, checked-in GitHub snapshot
-- Markdown blog scaffold (`/en/blog/`, `/zh/blog/`, …) with an empty state until posts are added
-- Canonical URLs, hreflang, Open Graph image, Twitter cards, Person JSON-LD, sitemap, robots, and a multilingual static 404 page
+- Markdown blog with localized indexes, per-article Open Graph images, and RSS/Atom feeds at `/rss.xml` and `/atom.xml`
+- Canonical URLs, hreflang, project-aware social images, Twitter cards, Person JSON-LD with verified social profiles, sitemap, robots, and a multilingual static 404 page
 - Minified CSS and JavaScript plus content-hashed asset URLs
 
 ## Tech stack
@@ -67,16 +68,20 @@ The build writes the generated site to `dist/`. This directory is ignored by Git
 ├── public/
 │   ├── favicon.svg
 │   ├── fonts/                     # Press Start 2P (SIL OFL) + license text
-│   ├── og.png                     # Social sharing image (1200×630)
+│   ├── og.png                     # Default social sharing image (1200×630)
+│   ├── og/                        # Per-article and per-project social cards
+│   ├── research/                  # Project evidence images and system maps
 │   └── site.webmanifest
 ├── src/
 │   ├── assets/
 │   │   ├── avatar.webp           # Poster avatar shown in the hero (720×720 WebP)
 │   │   ├── portrait.webp         # Real portrait shown by default in About (958×1278 WebP)
-│   │   └── illustration.webp     # Virtual avatar toggled in About (960×1280 WebP)
+│   │   ├── illustration.webp     # Virtual avatar toggled in About (960×1280 WebP)
+│   │   └── research-omera-studio.webp # Real Omera 1.0 application screenshot
 │   ├── content/
 │   │   ├── github-public.json    # Dated public-repository snapshot
 │   │   ├── github-contributions.json # Last known public contribution calendar
+│   │   ├── research/             # Localized project data and UI labels
 │   │   └── posts/                # Markdown posts
 │   ├── i18n/
 │   │   ├── locales.json          # The 7 locales: code, path, htmlLang, hreflang, label, short
@@ -138,6 +143,12 @@ python3 build_site.py
 
 The fetcher reads only the unauthenticated public GitHub calendar: no access token, private-repository query, visitor-side request, or third-party image service is involved. The GitHub Pages workflow refreshes it before each build. If the source is unavailable or changes format, a valid cached snapshot is retained with a workflow warning; the displayed date range stays accurate. The workflow runs daily at 01:17 UTC and on publication. Actions caches both snapshots after a successful build. If the cache is unavailable, the checked-in snapshots provide the fallback. The workflow does not commit changes. Contributions are GitHub activity counts, not commit counts or a measure of product quality.
 
+### Research project pages
+
+`src/content/research/ui.json` holds the shared project-page labels for all seven locales. Each project has its own file such as `cowbot.json`, `indexa.json` or `omera.json` with repository links, stack, ASCII architecture diagram, evidence image, OG card, document links and localized summary/status/implemented/exploring copy. Keep every project's `locales` keys aligned with the seven site locales. Pages are generated at `/<locale>/research/<slug>/`, root `/research/<slug>/` redirects detect the visitor's language, and every locale is listed in the sitemap.
+
+Real app screenshots must come from the project repository and keep an accurate caption. When a project has no UI yet, use an architecture map and state that clearly instead of presenting a mock-up as a screenshot.
+
 ### Blog posts
 
 Each locale starts with a `/…/blog/` index with an empty state, and the home page's Notes section is hidden until that locale has at least one post (once it does, the Notes section appears with up to three teasers and the nav/footer gain the `#notes` anchor). To publish, create `src/content/posts/` and add Markdown files with front matter:
@@ -145,6 +156,7 @@ Each locale starts with a `/…/blog/` index with an empty state, and the home p
 ```markdown
 ---
 title: 'Post title'
+slug: 'shared-topic-key'
 date: 2026-08-28
 updated: 2026-09-06
 lang: 'en'
@@ -155,13 +167,15 @@ description: 'A short summary for metadata.'
 ## A heading
 ```
 
-`lang` must be one of `en`, `zh`, `zh-hant`, `ja`, `ko`, `de`, `fr`. Translated versions are separate files and may use different slugs; give them the same `translation` key so the language switcher and `hreflang` links lead to the matching article. Keep one article per language per key.
+`lang` must be one of `en`, `zh`, `zh-hant`, `ja`, `ko`, `de`, `fr`. The optional `slug` overrides the filename as the URL segment, which lets translated files with language-suffixed names publish under the same slug; it must contain lowercase ASCII letters, digits and single hyphens and must be unique within a language. Translated versions are separate files and may use different slugs; give them the same `translation` key so the language switcher and `hreflang` links lead to the matching article. Keep one article per language per key.
 
 `date` is the original publication date; optional `updated` records a revision without rewriting publication history. Lists sort by the most recent update, and article metadata includes both dates.
 
 Use the optional `demo` field (`agent`, `evidence`, `collection`, or `writing`) to link a note from its prototype. Include a return link such as `[Try the demo](/en/#demo-agent)` in the note.
 
-The built-in Markdown renderer supports second-level headings, paragraphs, unordered lists, blockquotes, fenced code blocks, bold text, emphasis, inline code, external links, and root-relative internal links. Empty blog indexes use `noindex,follow` and stay out of the sitemap. Publishing the first post in a language makes its blog index indexable and adds both the index and the post to the sitemap.
+The built-in Markdown renderer supports second-level headings, paragraphs, unordered lists, blockquotes, fenced code blocks, bold text, emphasis, inline code, external links, and root-relative internal links. Fenced code blocks receive `tabindex="0"` so wide architecture diagrams remain keyboard-scrollable. Empty blog indexes use `noindex,follow` and stay out of the sitemap. Publishing the first post in a language makes its blog index indexable and adds both the index and the post to the sitemap.
+
+For a post's social image, place a 1200×630 PNG at `public/og/<slug>-<lang>.png` (or set `og_image` in frontmatter). The build automatically attaches it to that article's Open Graph and Twitter metadata. `/rss.xml` and `/atom.xml` include every published post across languages, and every page links to both feeds in its head.
 
 ### Verification
 

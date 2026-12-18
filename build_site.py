@@ -14,7 +14,8 @@ import html as html_mod
 import json
 import re
 import shutil
-from datetime import date, timedelta
+from datetime import date, datetime, time, timedelta, timezone
+from email.utils import format_datetime
 from pathlib import Path
 from github_contributions import load_snapshot
 
@@ -23,7 +24,9 @@ SRC = ROOT / "src"
 DIST = ROOT / "dist"
 ASSETS_SRC = SRC / "assets"
 POSTS_SRC = SRC / "content" / "posts"
+RESEARCH_SRC = SRC / "content" / "research"
 I18N_SRC = SRC / "i18n"
+PUBLIC_DIR = ROOT / "public"
 
 # 资源版本号（内容哈希）—— CSS/JS 变更后 URL 自动变化
 CSS_V = ""
@@ -45,6 +48,13 @@ LOCALE_BY_CODE = {loc["code"]: loc for loc in LOCALES}
 DEFAULT_LOCALE = LOCALE_CONFIG["default"]
 
 T = {code: json.loads((I18N_SRC / f"{code}.json").read_text(encoding="utf-8")) for code in LOCALE_CODES}
+SOCIAL_PROFILES = ["https://github.com/BerryUIKI", "https://x.com/BerryUIKI"]
+RESEARCH_UI = json.loads((RESEARCH_SRC / "ui.json").read_text(encoding="utf-8"))
+RESEARCH_PROJECTS = sorted(
+    (json.loads(path.read_text(encoding="utf-8")) for path in RESEARCH_SRC.glob("*.json") if path.name != "ui.json"),
+    key=lambda project: project["number"],
+)
+RESEARCH_BY_SLUG = {project["slug"]: project for project in RESEARCH_PROJECTS}
 
 GITHUB_SNAPSHOT = json.loads((SRC / "content" / "github-public.json").read_text(encoding="utf-8"))
 CONTRIBUTIONS = load_snapshot()
@@ -322,32 +332,50 @@ def render_demo_evidence(locale: str) -> str:
 def render_research(locale: str, posts: list) -> str:
     t = T[locale]
     r = t["research"]
+    ui = RESEARCH_UI[locale]
     demos = {
-        "agent": ("CowBot", render_demo_agent),
-        "evidence": ("Indexa", render_demo_evidence),
-        "collection": ("Omera", render_demo_collection),
-        "writing": ("Taleno", render_demo_writing),
+        "agent": ("CowBot", "cowbot", render_demo_agent),
+        "evidence": ("Indexa", "indexa", render_demo_evidence),
+        "collection": ("Omera", "omera", render_demo_collection),
+        "writing": ("Taleno", None, render_demo_writing),
     }
     links, cards = [], []
     if len(demos) != len(r["items"]):
         raise ValueError(f"Missing prototype translation for {locale}")
-    for (key, (project, render_demo)), item in zip(demos.items(), r["items"]):
+    for (key, (project, slug, render_demo)), item in zip(demos.items(), r["items"]):
         if len(cards) < 3:
             links.append(
-                f'<a href="#demo-{key}"><span>{esc(item["n"])} ↘</span>{project}</a>'
+                f'<a href="#demo-{key}"><span>{esc(item["n"])} ↘</span>{esc(project)}</a>'
             )
         related = "".join(
             f'<a class="case-link" href="{locale_path(locale, "/blog/" + post["slug"] + "/")}">{esc(post["title"])} →</a>'
             for post in posts if post["lang"] == locale and post.get("demo") == key
         )
+        if slug:
+            project_name = RESEARCH_BY_SLUG[slug]["name"]
+            project_link = (
+                f'<a class="project-link" href="{locale_path(locale, f"/research/{slug}/")}">'
+                f'{esc(project_name)} <span>{esc(ui["projectDetails"])} →</span></a>'
+            )
+            repo_link = (
+                f'<a class="project-repo" href="https://github.com/BerryUIKI/{project}" '
+                f'target="_blank" rel="noopener">GitHub ↗</a>'
+            )
+        else:
+            project_name = project
+            project_link = (
+                f'<a class="project-link" href="https://github.com/BerryUIKI/{project}" '
+                f'target="_blank" rel="noopener">{esc(project)} <span>GitHub ↗</span></a>'
+            )
+            repo_link = ""
         cards.append(
             f'<article class="direction-card card" id="demo-{key}" tabindex="-1" data-reveal>'
             f'<div class="direction-card__text">'
             f'<div class="direction-card__head"><span class="direction-card__n">{esc(item["n"])}</span>'
-            f'<a class="project-link" href="https://github.com/BerryUIKI/{project}" target="_blank" rel="noopener">'
-            f'{project} <span>GitHub ↗</span></a></div>'
+            f'<div class="direction-card__links">{project_link}{repo_link}</div></div>'
             f'<h3 class="direction-card__title">{esc(item["title"])}</h3>'
             f'<p class="direction-card__desc">{esc(item["desc"])}</p>'
+            f'<p class="direction-card__concept">{esc(ui["conceptBadge"])} · {esc(ui["concept"])}</p>'
             f'<details class="direction-card__notes"><summary class="direction-card__label">{esc(item["notesLabel"])}</summary>'
             f'<p class="direction-card__note">{esc(item["notes"])}</p></details>{related}'
             f'</div>'
@@ -361,6 +389,7 @@ def render_research(locale: str, posts: list) -> str:
       <p class="section-kicker">{esc(kicker(SECTION_INDEX["research"], "research", t))}</p>
       <h2 class="section-title">{esc(r["title"])}</h2>
       <p class="section-sub">{esc(r["subtitle"])}</p>
+      <p class="research-disclosure"><strong>{esc(ui["concept"])}</strong> · {esc(ui["conceptDisclosure"])}</p>
     </div>
     <nav class="prototype-links" aria-label="{esc_attr(r["title"])}">{"".join(links)}</nav>
     <div class="directions-grid">{"".join(cards[:3])}</div>
@@ -878,7 +907,7 @@ INDEX_REDIRECT = f"""<!doctype html>
 def page_shell(locale: str, title: str, desc: str, body: str, suffix: str = "/",
                alternate_paths=None, schema=None, og_type: str = "website",
                robots: str = INDEX_ROBOTS, anchors=None,
-               include_widgets: bool = True) -> str:
+               include_widgets: bool = True, og_image: str = "", og_image_alt: str = "") -> str:
     loc = LOCALE_BY_CODE[locale]
     t = T[locale]
     meta = t["meta"]
@@ -887,8 +916,25 @@ def page_shell(locale: str, title: str, desc: str, body: str, suffix: str = "/",
     canonical_path = locale_path(locale, suffix)
     canonical_url = f"{SITE_URL}{canonical_path}"
     use_avatar = locale == "zh" and suffix == "/"
-    share_image = SITE_URL + ("/share-avatar.jpg" if use_avatar else "/og.png")
-    share_alt = t["about"]["avatarAlt"] if use_avatar else "BerryUIKI"
+    default_avatar = use_avatar and not og_image
+    if og_image:
+        share_path = og_image
+        share_alt = og_image_alt or title or "BerryUIKI"
+    elif use_avatar:
+        share_path = "/share-avatar.jpg"
+        share_alt = t["about"]["avatarAlt"]
+    else:
+        share_path = "/og.png"
+        share_alt = "BerryUIKI"
+    share_image = SITE_URL + share_path
+    lower_share = share_path.lower()
+    if lower_share.endswith((".jpg", ".jpeg")):
+        share_type = "image/jpeg"
+    elif lower_share.endswith(".webp"):
+        share_type = "image/webp"
+    else:
+        share_type = "image/png"
+    share_width, share_height = (720, 720) if default_avatar else (1200, 630)
 
     alternates = alternate_paths if alternate_paths is not None else switch_paths(suffix)
     alternate_links = ""
@@ -901,7 +947,7 @@ def page_shell(locale: str, title: str, desc: str, body: str, suffix: str = "/",
     if DEFAULT_LOCALE in alternates:
         alternate_links += (
             f'<link rel="alternate" hreflang="x-default" '
-            f'href="{SITE_URL}{esc_attr(alternates[DEFAULT_LOCALE])}" />'
+            f'href="{SITE_URL}{esc_attr(alternates[DEFAULT_LOCALE])}" />\n'
         )
 
     person_schema = {
@@ -910,11 +956,11 @@ def page_shell(locale: str, title: str, desc: str, body: str, suffix: str = "/",
         "@id": PERSON_ID,
         "image": f"{SITE_URL}/assets/avatar.webp",
         "description": t["hero"]["subtitle2"],
-        "knowsAbout": ["Human–computer interaction", "Writing tools", "AI image management", "Human oversight of AI agents"],
+        "knowsAbout": ["Human–computer interaction", "Multi-agent systems", "Writing tools", "AI image management", "Evidence-grounded retrieval", "Human oversight of AI agents"],
         "name": "BerryUIKI",
         "url": SITE_URL,
         "email": "mailto:berrywahlberg@gmail.com",
-        "sameAs": ["https://github.com/BerryUIKI", "https://x.com/BerryUIKI"],
+        "sameAs": SOCIAL_PROFILES,
         "jobTitle": "Researcher & Intelligent Systems Architect",
     }
     if t["hero"]["name"] != person_schema["name"]:
@@ -947,11 +993,11 @@ def page_shell(locale: str, title: str, desc: str, body: str, suffix: str = "/",
 <meta property="og:locale" content="{esc_attr(loc["htmlLang"].replace("-", "_"))}" />
 <meta property="og:url" content="{canonical_url}" />
 <meta property="og:image" content="{share_image}" />
-<meta property="og:image:type" content="{"image/jpeg" if use_avatar else "image/png"}" />
+<meta property="og:image:type" content="{share_type}" />
 <meta property="og:image:alt" content="{esc_attr(share_alt)}" />
-<meta property="og:image:width" content="{720 if use_avatar else 1200}" />
-<meta property="og:image:height" content="{720 if use_avatar else 630}" />
-<meta name="twitter:card" content="{"summary" if use_avatar else "summary_large_image"}" />
+<meta property="og:image:width" content="{share_width}" />
+<meta property="og:image:height" content="{share_height}" />
+<meta name="twitter:card" content="{"summary" if default_avatar else "summary_large_image"}" />
 <meta name="twitter:title" content="{esc(full_title)}" />
 <meta name="twitter:description" content="{esc(description)}" />
 <meta name="twitter:image" content="{share_image}" />
@@ -959,7 +1005,8 @@ def page_shell(locale: str, title: str, desc: str, body: str, suffix: str = "/",
 <meta name="twitter:creator" content="@BerryUIKI" />
 <meta name="theme-color" content="#07080C" />
 <link rel="canonical" href="{canonical_url}" />
-{alternate_links}
+{alternate_links}  <link rel="alternate" type="application/rss+xml" title="BerryUIKI Notes · RSS" href="{SITE_URL}/rss.xml" />
+  <link rel="alternate" type="application/atom+xml" title="BerryUIKI Notes · Atom" href="{SITE_URL}/atom.xml" />
   <link rel="icon" type="image/svg+xml" href="{BASE}/favicon.svg" />
   <link rel="manifest" href="{BASE}/site.webmanifest" />
   <link rel="preload" href="{BASE}/fonts/PressStart2P.woff2" as="font" type="font/woff2" crossorigin />
@@ -1025,7 +1072,7 @@ def md_to_html(md: str) -> str:
             while i < len(lines) and not lines[i].startswith("```"):
                 code.append(lines[i])
                 i += 1
-            out.append("<pre><code>" + esc("\n".join(code)) + "</code></pre>")
+            out.append('<pre tabindex="0"><code>' + esc("\n".join(code)) + "</code></pre>")
         elif line.startswith("## "):
             if in_list:
                 out.append("</ul>")
@@ -1073,6 +1120,7 @@ def inline(s: str) -> str:
 
 def load_posts() -> list:
     posts = []
+    seen_slugs = set()
     if POSTS_SRC.exists():
         for f in POSTS_SRC.glob("*.md"):
             parsed = parse_md(f.read_text(encoding="utf-8"))
@@ -1080,12 +1128,26 @@ def load_posts() -> list:
             lang = meta.get("lang", DEFAULT_LOCALE)
             if lang not in LOCALE_CODES:
                 raise ValueError(f"Unsupported post language in {f}: {lang}")
+            slug = meta.get("slug", f.stem)
+            if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
+                raise ValueError(f"Invalid post slug in {f}: {slug}")
+            key = (lang, slug)
+            if key in seen_slugs:
+                raise ValueError(f"Duplicate post slug for {lang} in {f}: {slug}")
+            seen_slugs.add(key)
             d = date.fromisoformat(meta["date"])
             updated = date.fromisoformat(meta.get("updated", meta["date"]))
             if updated < d:
                 raise ValueError(f"Post updated date precedes publication: {f}")
+            og_image = meta.get("og_image", "")
+            if not og_image:
+                for ext in (".png", ".jpg", ".webp"):
+                    candidate = PUBLIC_DIR / "og" / f"{slug}-{lang}{ext}"
+                    if candidate.is_file():
+                        og_image = f"/og/{candidate.name}"
+                        break
             posts.append({
-                "slug": f.stem,
+                "slug": slug,
                 "lang": lang,
                 "title": meta.get("title", f.stem),
                 "date": d,
@@ -1093,6 +1155,7 @@ def load_posts() -> list:
                 "translation": meta.get("translation", ""),
                 "demo": meta.get("demo", ""),
                 "description": meta.get("description", ""),
+                "og_image": og_image,
                 "body": parsed["body"],
             })
     posts.sort(key=lambda p: (p["updated"], p["date"], p["slug"]), reverse=True)
@@ -1125,7 +1188,8 @@ def render_blog_index(locale: str, posts: list) -> str:
         + '<main id="main-content"><section class="section page-intro"><div class="container"><div class="section-head">'
         + f'<p class="section-kicker">{esc(t["nav"]["notes"])}</p>'
         + f'<h1 class="section-title">{esc(t["blog"]["title"])}</h1>'
-        + f'<p class="section-sub">{esc(t["blog"]["sub"])}</p></div>'
+        + f'<p class="section-sub">{esc(t["blog"]["sub"])}</p>'
+        + f'<p class="blog-feed"><a href="{BASE}/rss.xml">RSS</a> <span aria-hidden="true">·</span> <a href="{BASE}/atom.xml">Atom</a></p></div>'
         + f'<div class="blog-list">{items}</div></div></section></main>'
         + render_footer(locale, anchors)
     )
@@ -1164,11 +1228,250 @@ def render_blog_post(locale: str, post: dict, posts: list) -> str:
         "dateModified": post["updated"].isoformat(),
         "inLanguage": LOCALE_BY_CODE[locale]["htmlLang"],
         "url": post_url,
-        "author": {"@type": "Person", "@id": PERSON_ID, "name": "BerryUIKI", "url": SITE_URL},
+        "author": {"@type": "Person", "@id": PERSON_ID, "name": "BerryUIKI", "url": SITE_URL, "sameAs": SOCIAL_PROFILES},
     }
     return page_shell(locale, post["title"], post.get("description", ""), body,
                       f'/blog/{post["slug"]}/', alternate_paths=translations,
-                      schema=schema, og_type="article", anchors=anchors)
+                      schema=schema, og_type="article", anchors=anchors,
+                      og_image=post.get("og_image", ""), og_image_alt=post["title"])
+
+
+def render_research_project(locale: str, project: dict, posts: list) -> str:
+    ui = RESEARCH_UI[locale]
+    copy = project["locales"][locale]
+    slug = project["slug"]
+    demo = project["demo"]
+    alt_paths = {code: locale_path(code, f"/research/{slug}/") for code in LOCALE_CODES}
+    anchors = active_anchors(posts, locale)
+    related = [p for p in posts if p["lang"] == locale and p.get("demo") == demo]
+    docs = "".join(
+        f'<a href="{esc(doc["url"])}" target="_blank" rel="noopener">{esc(ui[doc["label"]])} ↗</a>'
+        for doc in project["docs"]
+    )
+    implemented = "".join(f"<li>{esc(item)}</li>" for item in copy["implemented"])
+    exploring = "".join(f"<li>{esc(item)}</li>" for item in copy["exploring"])
+    stack = "".join(f'<span class="chip">{esc(item)}</span>' for item in project["stack"])
+    diagram = esc("\n".join(project["diagram"]))
+    actions = [
+        f'<a class="btn btn-primary" href="{esc_attr(project["repo"])}" target="_blank" rel="noopener">'
+        f'{esc(ui["repo"])} ↗</a>',
+        f'<a class="btn btn-secondary" href="{esc_attr(project["readme"])}" target="_blank" rel="noopener">'
+        f'{esc(ui["readme"])} ↗</a>',
+    ]
+    if project.get("product"):
+        actions.append(
+            f'<a class="btn btn-secondary" href="{esc_attr(project["product"])}" target="_blank" rel="noopener">'
+            f'{esc(ui.get("productSite", "Website"))} ↗</a>'
+        )
+    related_links = "".join(
+        f'<a class="case-link" href="{locale_path(locale, "/blog/" + post["slug"] + "/")}">{esc(post["title"])} →</a>'
+        for post in related
+    )
+    related_section = (
+        f'<div class="research-notes"><p class="section-kicker">{esc(ui["researchNote"])}</p>{related_links}</div>'
+        if related_links else ""
+    )
+    index = RESEARCH_PROJECTS.index(project)
+    previous = RESEARCH_PROJECTS[(index - 1) % len(RESEARCH_PROJECTS)]
+    following = RESEARCH_PROJECTS[(index + 1) % len(RESEARCH_PROJECTS)]
+    pager = (
+        f'<nav class="research-pager container" aria-label="{esc_attr(ui["projectDetails"])}">'
+        f'<a href="{locale_path(locale, f"/research/{previous["slug"]}/")}"><span>← {esc(ui["previousProject"])}</span>'
+        f'{esc(previous["name"])}</a>'
+        f'<a href="{locale_path(locale, f"/research/{following["slug"]}/")}" class="research-pager__next">'
+        f'<span>{esc(ui["nextProject"])} →</span>{esc(following["name"])}</a></nav>'
+    )
+    body = (
+        render_nav(locale, alt_paths, anchors)
+        + '<main id="main-content">'
+        + f'''<section class="section research-hero research-hero--{esc_attr(project["accent"])}">
+  <div class="container">
+    <a class="back-link" href="{locale_path(locale, "/#research")}">← {esc(ui["back"])}</a>
+    <div class="research-hero__grid">
+      <div class="research-hero__copy">
+        <p class="section-kicker">// {esc(project["number"])} {esc(ui["kicker"])}</p>
+        <h1 class="section-title">{esc(project["name"])}</h1>
+        <p class="research-hero__role">{esc(copy["role"])}</p>
+        <p class="research-hero__summary">{esc(copy["summary"])}</p>
+        <p class="research-status"><span>{esc(ui["status"])}</span><strong>{esc(copy["status"])}</strong></p>
+        <div class="research-actions">{"".join(actions)}</div>
+      </div>
+      <figure class="research-media card">
+        <img src="{BASE}{esc_attr(project["media"])}" alt="{esc_attr(project["mediaAlt"])}" width="1200" height="760" loading="eager" decoding="async" />
+        <figcaption><span>{esc(copy["mediaLabel"])}</span>{esc(copy["mediaCaption"])}</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+<section class="section research-detail">
+  <div class="container research-detail__grid">
+    <article class="card research-panel">
+      <p class="section-kicker">{esc(ui["architecture"])}</p>
+      <h2>{esc(project["name"])}</h2>
+      <pre tabindex="0"><code>{diagram}</code></pre>
+      <p class="section-kicker">{esc(ui["stack"])}</p>
+      <div class="chip-row">{stack}</div>
+      <div class="research-docs">{docs}</div>
+    </article>
+    <div class="research-lists">
+      <article class="card research-panel">
+        <p class="section-kicker">{esc(ui["implemented"])}</p>
+        <ul class="signal-list signal-list--done">{implemented}</ul>
+      </article>
+      <article class="card research-panel">
+        <p class="section-kicker">{esc(ui["exploring"])}</p>
+        <ul class="signal-list signal-list--open">{exploring}</ul>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="section research-concept">
+  <div class="container">
+    <div class="concept-card card">
+      <div>
+        <p class="section-kicker">{esc(ui["concept"])}</p>
+        <h2>{esc(project["name"])} · {esc(ui["conceptBadge"])}</h2>
+        <p>{esc(ui["conceptDisclosure"])}</p>
+      </div>
+      <a class="btn btn-primary" href="{locale_path(locale, f"/#demo-{demo}")}">{esc(ui["openConcept"])} ↗</a>
+    </div>
+    {related_section}
+  </div>
+</section>'''
+        + '</main>'
+        + pager
+        + render_footer(locale, anchors)
+    )
+    project_url = f"{SITE_URL}{locale_path(locale, f'/research/{slug}/')}"
+    schema = {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": project["name"],
+        "description": copy["summary"],
+        "url": project_url,
+        "codeRepository": project["repo"],
+        "programmingLanguage": project["stack"],
+        "inLanguage": LOCALE_BY_CODE[locale]["htmlLang"],
+        "author": {"@type": "Person", "@id": PERSON_ID, "name": "BerryUIKI", "url": SITE_URL, "sameAs": SOCIAL_PROFILES},
+    }
+    return page_shell(locale, project["name"], copy["summary"], body,
+                      f"/research/{slug}/", alternate_paths=alt_paths,
+                      schema=schema, anchors=anchors,
+                      og_image=project["ogImage"], og_image_alt=f'{project["name"]} — {copy["role"]}')
+
+
+def render_project_redirect(slug: str) -> str:
+    project = RESEARCH_BY_SLUG[slug]
+    links = " · ".join(
+        f'<a href="/{LOCALE_BY_CODE[code]["path"]}/research/{slug}/">{esc(LOCALE_BY_CODE[code]["label"])}</a>'
+        for code in LOCALE_CODES
+    )
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{esc(project["name"])} · BerryUIKI</title>
+<meta name="robots" content="noindex" />
+<script>
+(function () {{
+  var LANGS = ['zh-hant', 'zh', 'ja', 'ko', 'de', 'fr', 'en'];
+  var DEFAULT = 'en';
+  var target = null;
+  try {{
+    var saved = localStorage.getItem('berry-lang');
+    if (saved && LANGS.indexOf(saved) !== -1) target = saved;
+  }} catch (e) {{}}
+  if (!target) {{
+    var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || DEFAULT];
+    for (var i = 0; i < list.length && !target; i++) {{
+      var raw = String(list[i]).toLowerCase();
+      if (raw.indexOf('zh') === 0) target = (raw.indexOf('hant') !== -1 || raw.indexOf('tw') !== -1 || raw.indexOf('hk') !== -1 || raw.indexOf('mo') !== -1) ? 'zh-hant' : 'zh';
+      else {{
+        var code = raw.split('-')[0];
+        if (LANGS.indexOf(code) !== -1) target = code;
+      }}
+    }}
+  }}
+  if (!target) target = DEFAULT;
+  location.replace('/' + target + '/research/{slug}/');
+}})();
+</script>
+</head>
+<body style="font-family:monospace;padding:24px;background:#07080C;color:#8A94AC">
+<p>Redirecting to your language… / 正在为你切换语言…</p>
+<p>{links}</p>
+</body>
+</html>'''
+
+
+def feed_iso(value: date) -> str:
+    return value.isoformat() + "T00:00:00Z"
+
+
+def post_canonical_url(post: dict) -> str:
+    slug = post["slug"]
+    return f"{SITE_URL}{locale_path(post['lang'], f'/blog/{slug}/')}"
+
+
+def build_rss(posts: list) -> str:
+    items = []
+    for post in posts:
+        url = post_canonical_url(post)
+        pub_date = format_datetime(datetime.combine(post["date"], time.min, tzinfo=timezone.utc), usegmt=True)
+        items.append(
+            "    <item>\n"
+            f"      <title>{esc(post['title'])}</title>\n"
+            f"      <link>{esc(url)}</link>\n"
+            f"      <guid isPermaLink=\"true\">{esc(url)}</guid>\n"
+            f"      <pubDate>{esc(pub_date)}</pubDate>\n"
+            f"      <description>{esc(post.get('description', ''))}</description>\n"
+            "    </item>"
+        )
+    latest = max((post["updated"] for post in posts), default=date.today())
+    build_date = format_datetime(datetime.combine(latest, time.min, tzinfo=timezone.utc), usegmt=True)
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n'
+        "  <channel>\n"
+        "    <title>BerryUIKI Notes</title>\n"
+        f"    <link>{SITE_URL}/</link>\n"
+        f"    <description>{esc(T['en']['blog']['sub'])}</description>\n"
+        f'    <atom:link href="{SITE_URL}/rss.xml" rel="self" type="application/rss+xml" />\n'
+        f"    <lastBuildDate>{esc(build_date)}</lastBuildDate>\n"
+        + "\n".join(items)
+        + "\n  </channel>\n</rss>\n"
+    )
+
+
+def build_atom(posts: list) -> str:
+    entries = []
+    for post in posts:
+        url = post_canonical_url(post)
+        lang = LOCALE_BY_CODE[post["lang"]]["htmlLang"]
+        entries.append(
+            f'  <entry xml:lang="{esc_attr(lang)}">\n'
+            f"    <title>{esc(post['title'])}</title>\n"
+            f'    <link rel="alternate" type="text/html" href="{esc(url)}" />\n'
+            f"    <id>{esc(url)}</id>\n"
+            f"    <published>{feed_iso(post['date'])}</published>\n"
+            f"    <updated>{feed_iso(post['updated'])}</updated>\n"
+            f"    <summary>{esc(post.get('description', ''))}</summary>\n"
+            "  </entry>"
+        )
+    latest = max((post["updated"] for post in posts), default=date.today())
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">\n'
+        "  <title>BerryUIKI Notes</title>\n"
+        f'  <link rel="self" type="application/atom+xml" href="{SITE_URL}/atom.xml" />\n'
+        f'  <link rel="alternate" type="text/html" href="{SITE_URL}/" />\n'
+        f"  <id>{SITE_URL}/atom.xml</id>\n"
+        f"  <updated>{feed_iso(latest)}</updated>\n"
+        "  <author><name>BerryUIKI</name><uri>" + SITE_URL + "/</uri></author>\n"
+        + "\n".join(entries)
+        + "\n</feed>\n"
+    )
 
 
 def minify_css(css: str) -> str:
@@ -1193,6 +1496,7 @@ def build_sitemap(posts: list) -> str:
     for loc in LOCALES:
         code = loc["code"]
         urls.append(locale_path(code, "/"))
+        urls.extend(locale_path(code, f'/research/{project["slug"]}/') for project in RESEARCH_PROJECTS)
         if not any(post["lang"] == code for post in posts):
             continue
         urls.append(locale_path(code, "/blog/"))
@@ -1297,6 +1601,11 @@ def main():
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(render_home(code, posts), encoding="utf-8")
 
+        for project in RESEARCH_PROJECTS:
+            project_dir = d / "research" / project["slug"]
+            project_dir.mkdir(parents=True, exist_ok=True)
+            (project_dir / "index.html").write_text(render_research_project(code, project, posts), encoding="utf-8")
+
         blog_dir = d / "blog"
         blog_dir.mkdir(exist_ok=True)
         (blog_dir / "index.html").write_text(render_blog_index(code, posts), encoding="utf-8")
@@ -1305,7 +1614,14 @@ def main():
             pdir.mkdir(exist_ok=True)
             (pdir / "index.html").write_text(render_blog_post(code, post, posts), encoding="utf-8")
 
+    for project in RESEARCH_PROJECTS:
+        redirect_dir = DIST / "research" / project["slug"]
+        redirect_dir.mkdir(parents=True, exist_ok=True)
+        (redirect_dir / "index.html").write_text(render_project_redirect(project["slug"]), encoding="utf-8")
+
     (DIST / "sitemap.xml").write_text(build_sitemap(posts), encoding="utf-8")
+    (DIST / "rss.xml").write_text(build_rss(posts), encoding="utf-8")
+    (DIST / "atom.xml").write_text(build_atom(posts), encoding="utf-8")
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
     (DIST / "404.html").write_text(render_not_found(), encoding="utf-8")
 

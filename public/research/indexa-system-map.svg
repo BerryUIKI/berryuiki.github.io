@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">Indexa engineering-base system map</title>
+  <desc id="desc">A diagram of Indexa's current engineering base: Tauri shell over a loopback API, Python core, SQLite schema and isolation, evaluation harness, and the planned evidence chain from source to claim.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#8FA3BF"/>
+    </marker>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#26324A"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="700" rx="20" fill="#0B101A"/>
+  <rect width="1200" height="700" rx="20" fill="url(#dots)"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#E8EDF6">
+    <text x="48" y="58" font-size="26" font-weight="700">Indexa · engineering base</text>
+    <text x="48" y="88" font-size="15" fill="#8FA3BF">G3 COMPLETE · LOCAL API + SCHEMA + EVALUATION HARNESS · FEATURE WORK STARTS AT G4</text>
+
+    <rect x="48" y="132" width="238" height="96" rx="14" fill="#132033" stroke="#2B4260"/>
+    <text x="72" y="169" font-size="20" font-weight="700" fill="#49E0C2">Tauri shell</text>
+    <text x="72" y="198" font-size="14" fill="#AAB9CE">Desktop supervision</text>
+
+    <path d="M286 180H376" stroke="#8FA3BF" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="386" y="132" width="300" height="96" rx="14" fill="#132033" stroke="#2B4260"/>
+    <text x="410" y="169" font-size="20" font-weight="700" fill="#49E0C2">Loopback HTTP API</text>
+    <text x="410" y="198" font-size="14" fill="#AAB9CE">Token auth · OpenAPI v1</text>
+
+    <path d="M686 180H776" stroke="#8FA3BF" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="786" y="132" width="366" height="96" rx="14" fill="#132033" stroke="#2B4260"/>
+    <text x="810" y="169" font-size="20" font-weight="700" fill="#49E0C2">Python core</text>
+    <text x="810" y="198" font-size="14" fill="#AAB9CE">Schema · isolation · index consistency</text>
+
+    <rect x="48" y="282" width="330" height="156" rx="14" fill="#111B2C" stroke="#2B4260"/>
+    <text x="72" y="320" font-size="18" font-weight="700" fill="#FF5FA2">SQLite schema v1</text>
+    <text x="72" y="352" font-size="14" fill="#B4C2D6">Knowledge Base scope + composite FKs</text>
+    <text x="72" y="380" font-size="14" fill="#B4C2D6">Startup schema audit</text>
+    <text x="72" y="408" font-size="14" fill="#B4C2D6">Isolation canaries</text>
+
+    <rect x="418" y="282" width="330" height="156" rx="14" fill="#111B2C" stroke="#2B4260"/>
+    <text x="442" y="320" font-size="18" font-weight="700" fill="#FF5FA2">Evaluation harness</text>
+    <text x="442" y="352" font-size="14" fill="#B4C2D6">50-document corpus</text>
+    <text x="442" y="380" font-size="14" fill="#B4C2D6">30 synthetic · 20 public slices</text>
+    <text x="442" y="408" font-size="14" fill="#B4C2D6">Manifest + gold span validation</text>
+
+    <rect x="788" y="282" width="364" height="156" rx="14" fill="#111B2C" stroke="#2B4260"/>
+    <text x="812" y="320" font-size="18" font-weight="700" fill="#FF5FA2">Evidence model · accepted ADRs</text>
+    <text x="812" y="352" font-size="14" fill="#B4C2D6">Source → ContentVersion → Extraction</text>
+    <text x="812" y="380" font-size="14" fill="#B4C2D6">EvidenceAnchor → Claim → Artifact</text>
+    <text x="812" y="408" font-size="14" fill="#B4C2D6">Claim origin + Verification</text>
+
+    <path d="M600 228V262H213V272" stroke="#8FA3BF" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+    <path d="M600 228V272" stroke="#8FA3BF" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+    <path d="M600 228V262H970V272" stroke="#8FA3BF" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+    <rect x="48" y="502" width="1104" height="112" rx="14" fill="#0E2931" stroke="#26626B"/>
+    <text x="74" y="541" font-size="18" font-weight="700" fill="#49E0C2">Proof boundary</text>
+    <text x="74" y="573" font-size="15" fill="#C2D3DF">Schema, local API, desktop supervision and evaluation fixtures exist today. Retrieval, reranking and user-facing citations remain implementation gates.</text>
+    <text x="74" y="596" font-size="14" fill="#8FA3BF">No product UI screenshot exists yet, so this page shows the repository's architecture instead of inventing one.</text>
+  </g>
+</svg>

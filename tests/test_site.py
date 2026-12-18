@@ -4,6 +4,7 @@ from datetime import date
 import html as html_mod
 import io
 import json
+import struct
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
@@ -127,7 +128,7 @@ class SiteTests(unittest.TestCase):
                 self.assertIn(f'hreflang="{other["hreflang"]}"', source, (route, other["code"]))
             alternates = [
                 attrs["href"] for tag, attrs in page.elements
-                if tag == "link" and attrs.get("rel") == "alternate" and attrs.get("hreflang") != "x-default"
+                if tag == "link" and attrs.get("rel") == "alternate" and attrs.get("hreflang") not in ("", "x-default", None)
             ]
             self.assertEqual(len(alternates), len(site.LOCALES), route)
             self.assertIn('hreflang="x-default"', source, route)
@@ -218,6 +219,7 @@ class SiteTests(unittest.TestCase):
             person = json.loads("".join(home.schema_text))
             self.assertEqual(person["@id"], "https://berryuiki.com/#person")
             self.assertTrue(person["knowsAbout"])
+            self.assertEqual(person["sameAs"], site.SOCIAL_PROFILES)
             self.assertTrue((self.dist / urlsplit(person["image"]).path.lstrip("/")).is_file())
             for key in ("agent", "evidence", "collection"):
                 self.assertIn("#demo-" + key, home.links)
@@ -408,13 +410,18 @@ class SiteTests(unittest.TestCase):
             self.assertIn("main-content", page.ids)
             for tag, attrs in page.elements:
                 if tag == "link" and attrs.get("rel") == "alternate":
-                    self.assertIn(urlsplit(attrs["href"]).path, self.pages, route)
+                    target = urlsplit(attrs["href"]).path
+                    if attrs.get("type") in ("application/rss+xml", "application/atom+xml"):
+                        self.assertTrue((self.dist / target.lstrip("/")).is_file(), route)
+                    else:
+                        self.assertIn(target, self.pages, route)
 
     def test_sitemap_lists_all_locales_and_only_current_pages(self):
         tree = ET.fromstring((self.dist / "sitemap.xml").read_text(encoding="utf-8"))
         urls = [node.text for node in tree.findall(".//{*}loc")]
         self.assertEqual(len(urls), len(set(urls)))
         expected = {self.home(code) for code in self.codes}
+        expected.update(self.home(code) + f'research/{project["slug"]}/' for code in self.codes for project in site.RESEARCH_PROJECTS)
         expected.update(self.home(code) + "blog/" for code in self.published)
         expected.update(self.home(p["lang"]) + f'blog/{p["slug"]}/' for p in self.posts)
         self.assertEqual(set(urls), {"https://berryuiki.com" + path for path in expected})
@@ -440,6 +447,83 @@ class SiteTests(unittest.TestCase):
                      site.render_blog_post("en", post, [post]),
                      site.render_notes_preview("en", [post])):
             self.assertEqual(page.count(name), 1)
+
+    def test_frontmatter_slug_overrides_filename_and_is_unique_per_language(self):
+        template = "---\ntitle: 'Note'\nslug: 'shared-topic'\ndate: 2026-12-18\nlang: '{lang}'\ntranslation: 'shared-topic'\ndescription: 'Demo'\n---\n\n## Heading\n\nBody.\n"
+        with tempfile.TemporaryDirectory(prefix="berry-slugs-") as posts_dir:
+            root = Path(posts_dir)
+            (root / "shared-en.md").write_text(template.format(lang="en"), encoding="utf-8")
+            (root / "shared-zh.md").write_text(template.format(lang="zh"), encoding="utf-8")
+            with patch.object(site, "POSTS_SRC", root):
+                posts = site.load_posts()
+            self.assertEqual({(p["lang"], p["slug"]) for p in posts},
+                             {("en", "shared-topic"), ("zh", "shared-topic")})
+            (root / "duplicate-en.md").write_text(template.format(lang="en"), encoding="utf-8")
+            with patch.object(site, "POSTS_SRC", root), self.assertRaises(ValueError):
+                site.load_posts()
+
+    def test_research_pages_cover_every_locale_with_project_evidence(self):
+        for project in site.RESEARCH_PROJECTS:
+            slug = project["slug"]
+            self.assertTrue((self.dist / project["media"].lstrip("/")).is_file(), project["media"])
+            self.assertTrue((self.dist / project["ogImage"].lstrip("/")).is_file(), project["ogImage"])
+            for code in self.codes:
+                route = site.locale_path(code, f"/research/{slug}/")
+                source = self.sources[route]
+                page = self.pages[route]
+                ui = site.RESEARCH_UI[code]
+                copy = project["locales"][code]
+                self.assertIn(html_mod.escape(copy["summary"], quote=True), source, route)
+                self.assertIn(html_mod.escape(copy["status"], quote=True), source, route)
+                for item in copy["implemented"] + copy["exploring"]:
+                    self.assertIn(html_mod.escape(item, quote=True), source, route)
+                for label in ("architecture", "stack", "implemented", "exploring", "concept"):
+                    self.assertIn(html_mod.escape(ui[label], quote=True), source, (route, label))
+                self.assertIn(f'href="{project["repo"]}"', source, route)
+                self.assertIn(f'href="{project["readme"]}"', source, route)
+                for doc in project["docs"]:
+                    self.assertIn(f'href="{doc["url"]}"', source, route)
+                self.assertIn('tabindex="0"><code>', source, route)
+                self.assertIn(site.locale_path(code, f'/#demo-{project["demo"]}'), source, route)
+                self.assertIn(f'rel="canonical" href="{site.SITE_URL}{route}"', source, route)
+                schema = json.loads("".join(page.schema_text))
+                self.assertEqual(schema["@type"], "SoftwareSourceCode", route)
+                self.assertEqual(schema["codeRepository"], project["repo"], route)
+                self.assertEqual(schema["author"]["sameAs"], site.SOCIAL_PROFILES, route)
+                for other in site.LOCALES:
+                    self.assertIn(site.locale_path(other["code"], f"/research/{slug}/"), source, (route, other["code"]))
+                home = self.sources[self.home(code)]
+                self.assertIn(f'href="{route}"', home, (code, slug))
+            redirect_route = f"/research/{slug}/"
+            self.assertNotIn("main-content", self.pages[redirect_route].ids, redirect_route)
+            self.assertIn(f"location.replace('/' + target + '/research/{slug}/')", self.sources[redirect_route])
+
+    def test_post_social_images_feeds_and_author_sameas(self):
+        for post in self.posts:
+            relative = post.get("og_image", "")
+            self.assertTrue(relative.startswith("/og/"), post["slug"])
+            image_path = self.dist / relative.lstrip("/")
+            self.assertTrue(image_path.is_file(), relative)
+            header = image_path.read_bytes()[:24]
+            self.assertEqual(header[:8], b"\x89PNG\r\n\x1a\n")
+            self.assertEqual(struct.unpack(">II", header[16:24]), (1200, 630))
+            route = site.locale_path(post["lang"], f'/blog/{post["slug"]}/')
+            source = self.sources[route]
+            self.assertIn(f'property="og:image" content="{site.SITE_URL}{relative}"', source)
+            self.assertIn(f'name="twitter:image" content="{site.SITE_URL}{relative}"', source)
+            self.assertIn('property="og:image:width" content="1200"', source)
+            self.assertIn('property="og:image:height" content="630"', source)
+            self.assertIn('application/rss+xml', source)
+            self.assertIn('application/atom+xml', source)
+        rss = ET.fromstring((self.dist / "rss.xml").read_text(encoding="utf-8"))
+        atom = ET.fromstring((self.dist / "atom.xml").read_text(encoding="utf-8"))
+        self.assertEqual(len(rss.findall("./channel/item")), len(self.posts))
+        self.assertEqual(len(atom.findall("./{*}entry")), len(self.posts))
+        post_urls = {site.post_canonical_url(post) for post in self.posts}
+        self.assertEqual({node.text for node in rss.findall("./channel/item/link")}, post_urls)
+        self.assertEqual({node.text for node in atom.findall("./{*}entry/{*}id")}, post_urls)
+        self.assertIn('href="/rss.xml"', self.sources["/en/blog/"])
+        self.assertIn('href="/atom.xml"', self.sources["/en/blog/"])
 
     def test_life_and_particle_hooks_in_each_locale(self):
         for code in self.codes:
@@ -560,6 +644,7 @@ class SiteTests(unittest.TestCase):
                          '<a href="https://github.com/BerryUIKI" target="_blank" rel="noopener">Source</a>')
         for unsafe in ("javascript:alert", "//example.com", "data:text/html,test"):
             self.assertNotIn("<a ", site.inline(f"[Unsafe]({unsafe})"))
+        self.assertIn('<pre tabindex="0"><code>', site.md_to_html("```text\nline\n```"))
 
 
 if __name__ == "__main__":
