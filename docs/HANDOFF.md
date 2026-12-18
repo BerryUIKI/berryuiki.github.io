@@ -1,10 +1,10 @@
 # BerryUIKI 个人网站 Handoff
 
-最后更新：2026-12-18  
-仓库：`D:\dev\berryuiki.github.io`  
-生产地址：https://berryuiki.com/  
-当前分支：`main`  
-最新功能提交：`7693e08`（`feat: refine about alignment and add language commands`）  
+最后更新：2026-12-18
+仓库：`D:\dev\berryuiki.github.io`
+生产地址：https://berryuiki.com/
+当前分支：`main`
+最新功能提交：`7693e08`（`feat: refine about alignment and add language commands`）
 Handoff 文档：`docs/HANDOFF.md`，随后一次 docs commit 提交到 `main`
 
 ## 1. 当前交付状态
@@ -217,22 +217,22 @@ description: 'A short summary for metadata.'
 
 ## 6. 已知边界与建议下一步
 
-1. **GitHub Profile 的 Website 字段仍指向 X**  
+1. **GitHub Profile 的 Website 字段仍指向 X**
    当前 `gh` token 缺少 `user` scope，无法通过 API 修改。可在 GitHub 个人资料网页中手动将 Website 改为 `https://berryuiki.com/`。
 
-2. **搜索与增长测量尚未配置**  
+2. **搜索与增长测量尚未配置**
    建议接入 Google Search Console、Bing Webmaster Tools，并确认 sitemap 提交与索引状态；之后可评估隐私友好的统计工具。
 
-3. **研究笔记目前只有英文和简体中文**  
+3. **研究笔记目前只有英文和简体中文**
    项目详情页已经覆盖 7 种语言，但博客文章目前只有 EN / ZH。若后续需要完整多语言内容，可优先翻译三篇核心笔记。
 
-4. **Indexa 尚无产品 UI 截图**  
+4. **Indexa 尚无产品 UI 截图**
    当前使用架构图是刻意保持事实准确。等 G4 及后续界面出现后，再替换为真实截图并更新 caption。
 
-5. **浏览器布局测试目前是可选检查**  
+5. **浏览器布局测试目前是可选检查**
    `tests/browser/layout_check.cjs` 尚未接入 CI；建议把 `--axe` 检查加入发布前流水线或独立工作流。
 
-6. **OG 图片为静态生成资源**  
+6. **OG 图片为静态生成资源**
    当前图片已提交到仓库；新增文章时需要手动准备 1200×630 PNG，避免把 Pillow 引入生产构建依赖。
 
 ## 7. 交付结论
