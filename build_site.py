@@ -27,6 +27,7 @@ I18N_SRC = SRC / "i18n"
 
 # 资源版本号（内容哈希）—— CSS/JS 变更后 URL 自动变化
 CSS_V = ""
+PORTRAIT_V = hashlib.sha256((ASSETS_SRC / "portrait.webp").read_bytes()).hexdigest()[:8]
 JS_V = ""
 
 BASE = ""
@@ -346,7 +347,7 @@ def render_about(locale: str) -> str:
       </div>
       <figure class="about-portrait card" data-reveal>
         <div class="portrait-stage" data-tilt>
-          <img src="{BASE}/assets/portrait.webp" alt="{esc_attr(a["portraitAlt"])}" width="960" height="1200" loading="lazy" />
+          <img src="{BASE}/assets/portrait.webp?v={PORTRAIT_V}" alt="{esc_attr(a["portraitAlt"])}" width="958" height="1278" loading="lazy" />
           <img src="{BASE}/assets/illustration.webp" alt="{esc_attr(a["avatarAlt"])}" width="960" height="1280" loading="lazy" hidden />
           <canvas aria-hidden="true" hidden></canvas>
         </div>

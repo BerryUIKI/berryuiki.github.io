@@ -70,7 +70,7 @@ The build writes the generated site to `dist/`. This directory is ignored by Git
 ├── src/
 │   ├── assets/
 │   │   ├── avatar.webp           # Poster avatar shown in the hero (720×720 WebP)
-│   │   ├── portrait.webp         # Real portrait shown by default in About (960×1200 WebP)
+│   │   ├── portrait.webp         # Real portrait shown by default in About (958×1278 WebP)
 │   │   └── illustration.webp     # Virtual avatar toggled in About (960×1280 WebP)
 │   ├── content/
 │   │   ├── github-public.json    # Dated public-repository snapshot
