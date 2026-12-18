@@ -4,13 +4,14 @@
 仓库：`D:\dev\berryuiki.github.io`  
 生产地址：https://berryuiki.com/  
 当前分支：`main`  
-最新提交：`7693e08`（`feat: refine about alignment and add language commands`）
+最新功能提交：`7693e08`（`feat: refine about alignment and add language commands`）  
+Handoff 文档：`docs/HANDOFF.md`，随后一次 docs commit 提交到 `main`
 
 ## 1. 当前交付状态
 
-- 当前工作区干净，`HEAD` 与 `origin/main` 一致。
+- 业务代码、内容与配置已 commit 并 push；Handoff 文档也提交至 `main`。
 - 所有网站改动均已 commit 并 push 到 GitHub。
-- GitHub Pages 最新部署已成功：
+- 功能提交 `7693e08` 的 GitHub Pages 部署已成功（Handoff 文档提交不改变站点产物）：
   - Run: https://github.com/BerryUIKI/berryuiki.github.io/actions/runs/50290266871
   - Commit: `7693e08f9c43e55bbbd4ebd0d013db622816cb5a`
 - 站点仓库当前没有 Open PR。
