@@ -530,6 +530,7 @@
       var steps = demo.querySelectorAll('[data-agent-step]');
       var statusEl = demo.querySelector('[data-agent-status]');
       var noteEl = demo.querySelector('[data-agent-note]');
+      var trace = demo.querySelector('.agent-trace');
       var runBtn = demo.querySelector('[data-agent-run]');
       var approveBtn = demo.querySelector('[data-agent-approve]');
       var rejectBtn = demo.querySelector('[data-agent-reject]');
@@ -549,6 +550,8 @@
       function resetAgent() {
         clearTimers();
         state = 'ready';
+        trace.hidden = true;
+        noteEl.hidden = false;
         setSteps(-1, 0, false);
         if (statusEl) statusEl.textContent = demo.getAttribute('data-ready-label');
         if (noteEl) noteEl.textContent = '';
@@ -577,6 +580,8 @@
       function decide(approved) {
         if (state !== 'paused') return;
         state = approved ? 'approved' : 'rejected';
+        noteEl.hidden = approved;
+        trace.hidden = !approved;
         clearTimers();
         if (approveBtn) approveBtn.disabled = true;
         if (rejectBtn) rejectBtn.disabled = true;

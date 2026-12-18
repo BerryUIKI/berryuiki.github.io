@@ -1239,6 +1239,56 @@ html:lang(zh-Hans) .hero__subtitle2 {
   border-color: var(--accent);
 }
 
+.agent-feedback {
+  display: flow-root;
+  min-height: 56px;
+}
+
+.agent-trace:not([hidden]) {
+  position: relative;
+  margin: 4px 14px 8px;
+  padding: 4px 10px;
+  border-left: 2px solid var(--accent-2);
+  background: linear-gradient(90deg, var(--glow-mint), transparent);
+  overflow: hidden;
+}
+
+.agent-trace code {
+  display: block;
+  width: max-content;
+  white-space: pre;
+  color: var(--ink);
+  font: 12px/18px var(--font-mono);
+}
+
+.agent-trace b { color: var(--accent); }
+.agent-trace i { color: var(--accent-2); font-style: normal; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .agent-trace code {
+    animation: trace-type 680ms steps(25) both;
+  }
+  .agent-trace code + code {
+    animation-delay: 730ms;
+    animation-duration: 460ms;
+  }
+  .agent-trace::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 35%, var(--glow-mint), transparent 65%);
+    animation: trace-sweep 720ms 950ms both;
+  }
+  @keyframes trace-type {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
+  }
+  @keyframes trace-sweep {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100%); }
+  }
+}
+
 .agent-note {
   min-height: 22px;
   padding: 6px 14px 10px;

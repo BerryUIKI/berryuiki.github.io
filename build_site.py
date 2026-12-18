@@ -290,7 +290,13 @@ def render_demo_agent(locale: str) -> str:
 <div class="demo demo--agent" data-demo="agent" data-ready-label="{esc_attr(a["ready"])}" data-paused-label="{esc_attr(a["paused"])}" data-waiting-label="{esc_attr(a["waiting"])}" data-approved-label="{esc_attr(a["approved"])}" data-rejected-label="{esc_attr(a["rejected"])}" data-step-template="{esc_attr(a["step"])}">
   <div class="demo__bar"><span class="demo__title">{esc(a["label"])}</span><span class="demo__status" data-agent-status role="status">{esc(a["ready"])}</span></div>
   <ol class="agent-steps">{step_html}</ol>
-  <p class="agent-note" data-agent-note aria-live="polite"></p>
+  <div class="agent-feedback">
+    <p class="agent-note" data-agent-note aria-live="polite"></p>
+    <div class="agent-trace" aria-hidden="true" hidden>
+      <code><b>await</b> quote.write(<i>draft</i>);</code>
+      <code><i>✓</i> local.commit() <i>→ OK</i></code>
+    </div>
+  </div>
   <div class="demo__foot">
     <button type="button" class="btn-small btn-small--primary" data-agent-run>{esc(a["run"])}</button>
     <button type="button" class="btn-small" data-agent-approve disabled>{esc(a["approve"])}</button>
