@@ -630,13 +630,18 @@ ol {
   hyphens: auto;
 }
 
-.hero__title-a,
-.hero__title-b {
-  display: block;
+.hero__identity {
+  margin-top: 16px;
+  font-size: clamp(24px, 5vw, 38px);
+  line-height: 1.24;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
 }
 
-.hero__title-b {
-  color: var(--ink-soft);
+.hero__identity span {
+  color: var(--accent);
+  letter-spacing: -0.025em;
 }
 
 html:lang(zh) .hero__title,
@@ -648,10 +653,13 @@ html:lang(ko) .hero__title {
   letter-spacing: 0;
 }
 
-html:lang(zh-Hans) .hero__subtitle,
-html:lang(zh-Hans) .hero__subtitle2 {
+.hero__title,
+.hero__subtitle,
+.hero__subtitle2 {
   text-wrap: balance;
 }
+
+html:lang(ko) .hero__title { word-break: keep-all; }
 
 .hero__subtitle {
   margin-top: 24px;

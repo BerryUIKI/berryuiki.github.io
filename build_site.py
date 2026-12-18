@@ -188,6 +188,8 @@ def render_nav(locale: str, locale_paths=None, anchors=None) -> str:
 def render_hero(locale: str) -> str:
     t = T[locale]
     hero = t["hero"]
+    name = esc(hero["name"]) if locale in ("zh", "zh-hant") else ""
+    handle = "@BerryUIKI" if name else "BerryUIKI"
     path = LOCALE_BY_CODE[locale]["path"]
     return f"""
 <section class="hero" id="top">
@@ -200,7 +202,8 @@ def render_hero(locale: str) -> str:
             <span class="hero__prompt-text">{esc(hero["eyebrow"])}</span><span class="cursor" aria-hidden="true"></span>
           </button>
         </p>
-        <h1 class="hero__title" tabindex="-1"><span class="hero__title-a">{esc(hero["title1"])}</span> <span class="hero__title-b">{esc(hero["title2"])}</span></h1>
+        <h1 class="hero__title" tabindex="-1">{esc(hero["title"])}</h1>
+        <p class="hero__identity">{name} <span>{handle}</span></p>
         <p class="hero__subtitle">{esc(hero["subtitle"])}</p>
         <p class="hero__subtitle2">{esc(hero["subtitle2"])}</p>
         <div class="hero__ctas">
@@ -695,7 +698,7 @@ def render_widgets(locale: str, anchors=None, has_hero: bool = True) -> str:
             "monthTotal": t["github"]["heatmap"]["monthTotal"],
             "months": t["github"]["heatmap"]["months"],
         },
-        "title": f"{t['hero']['title1']} {t['hero']['title2']}",
+        "title": t["hero"]["title"],
     }
     data = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
     return f"""
@@ -914,12 +917,13 @@ def page_shell(locale: str, title: str, desc: str, body: str, suffix: str = "/",
         "description": t["hero"]["subtitle2"],
         "knowsAbout": ["Human–computer interaction", "Writing tools", "AI image management", "Human oversight of AI agents"],
         "name": "BerryUIKI",
-        "alternateName": "花雨琦",
         "url": SITE_URL,
         "email": "mailto:berrywahlberg@gmail.com",
         "sameAs": ["https://github.com/BerryUIKI", "https://x.com/BerryUIKI"],
         "jobTitle": "Researcher & Intelligent Systems Architect",
     }
+    if t["hero"]["name"] != person_schema["name"]:
+        person_schema["alternateName"] = t["hero"]["name"]
     structured_data = json.dumps(schema or person_schema, ensure_ascii=False, separators=(",", ":"))
 
     return f"""<!doctype html>

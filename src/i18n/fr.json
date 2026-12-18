@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "BerryUIKI — Interfaces d'écriture et frontières des agents",
-    "description": "Site personnel de BerryUIKI, chercheur et développeur indépendant : design d'interaction pour les outils d'écriture et de création, organisation de l'information, droits de décision et frontières des agents."
+    "title": "BerryUIKI — À la croisée de l’intelligence et de la créativité",
+    "description": "J’étudie la collaboration entre humains et agents autonomes et je conçois des systèmes intelligents pour la recherche et la création."
   },
   "nav": {
     "research": "Recherche",
@@ -66,8 +66,8 @@
       "clear": "Effacer le terminal",
       "unknown": "commande introuvable : {cmd}. Tapez /help pour la liste.",
       "help": "Commandes : /whoami, /help, /about, /research, /stack, /github, /contact, /love, /life, /clear",
-      "whoami": "BerryUIKI — chercheur et développeur indépendant.",
-      "about": "Basé à Shanghai. Je fabrique des outils pour l'écriture, la création et la collaboration humain–IA.",
+      "whoami": "BerryUIKI · Researcher & Intelligent Systems Architect",
+      "about": "J’étudie la collaboration entre humains et agents autonomes et je conçois des systèmes intelligents pour la recherche et la création.",
       "research": "01 CowBot · 02 Indexa · 03 Omera · 04 Taleno",
       "stack": "Rust · Tauri · SQLite · SolidJS · Vue · Python · FastAPI · LangGraph · HTML · CSS · JavaScript",
       "github": "github.com/BerryUIKI — les dépôts publics et les contributions sont présentés sur cette page.",
@@ -77,13 +77,13 @@
   },
   "hero": {
     "eyebrow": "$ whoami",
-    "title1": "Interfaces d'écriture",
-    "title2": "et frontières des agents",
-    "subtitle": "BerryUIKI, chercheur et développeur indépendant.",
-    "subtitle2": "Je conçois des outils d’écriture, des espaces de travail pour images IA et des flux de travail pour agents. Comment rester concentré et garder la main sur les décisions clés ?",
-    "cta1": "Essayer les démos ▸",
+    "subtitle": "Researcher & Intelligent Systems Architect",
+    "subtitle2": "J’étudie la collaboration entre humains et agents autonomes et je conçois des systèmes intelligents pour la recherche et la création.",
+    "cta1": "Explorer les projets ▸",
     "cta2": "Me contacter ▸",
-    "terminalLabel": "Ouvrir le terminal : $ whoami"
+    "terminalLabel": "Ouvrir le terminal : $ whoami",
+    "title": "À la croisée de l’intelligence et de la créativité",
+    "name": "BerryUIKI"
   },
   "research": {
     "title": "Recherche et projets",
@@ -190,13 +190,14 @@
   },
   "about": {
     "title": "À propos",
-    "subtitle": "Basé à Shanghai. Curieux de comprendre comment les choses fonctionnent — et comment elles pourraient mieux fonctionner.",
-    "p1": "Je suis BerryUIKI, chercheur et développeur indépendant. J'aime fabriquer des outils parce qu'une petite amélioration peut changer le ressenti de toute une tâche : moins de répétitions, un fichier facile à retrouver, une idée qu'on peut reprendre. J'aime aussi suivre une idée jusqu'au bout, d'un bouton de l'interface au code qui se trouve dessous.",
-    "p2": "Je suis attentif aux détails discrets : un enregistrement donne-t-il une sensation sûre, un raccourci préserve-t-il le fil de la pensée, un résultat d'IA montre-t-il d'où il vient ? Ces temps-ci, je reviens sans cesse à deux questions : comment une interface peut suivre l'attention d'une personne, et où doit s'arrêter la marge d'action d'un agent.",
+    "subtitle": "Je suis BerryUIKI, chercheur et architecte de systèmes intelligents.",
+    "p1": "Comment les humains et les agents autonomes résolvent-ils ensemble des problèmes complexes ? Je m’intéresse à la répartition des tâches, aux sources qui étayent une réponse et au choix entre plusieurs créations générées.",
+    "p2": "J’explore ces questions à travers des prototypes interactifs, des logiciels et des projets open source. Je veux que chacun puisse comprendre une décision, intervenir aux étapes clés et en retracer les effets.",
     "chips": [
-      "Bélier",
-      "ENFP · Happy Pup",
-      "Gentle Bottom"
+      "Systèmes multi-agents",
+      "Collaboration humain-IA",
+      "Systèmes de connaissances",
+      "Créativité informatique"
     ],
     "portraitLabel": "Portrait",
     "avatarLabel": "Avatar",
@@ -347,7 +348,7 @@
     "location": "Shanghai, CN"
   },
   "footer": {
-    "tagline": "Explorer les interfaces d'écriture et les frontières des agents, tout en fabriquant des outils.",
+    "tagline": "Human × Intelligence",
     "navTitle": "Navigation",
     "socialTitle": "Réseaux",
     "contactTitle": "Contact",

@@ -146,8 +146,12 @@ class SiteTests(unittest.TestCase):
             self.assertIn(f'alt="{esc(t["about"]["portraitAlt"])}"', hero, code)
             self.assertIn('width="720" height="720"', hero, code)
             self.assertIn(esc(hero_copy["eyebrow"]), hero, code)
-            self.assertIn(esc(hero_copy["title1"]), hero, code)
-            self.assertIn(esc(hero_copy["title2"]), hero, code)
+            self.assertIn(esc(hero_copy["title"]), hero, code)
+            if code in ("zh", "zh-hant"):
+                self.assertIn('花雨琦 <span>@BerryUIKI</span>', hero)
+            else:
+                self.assertIn('<span>BerryUIKI</span>', hero)
+                self.assertNotIn('花雨琦', source)
             self.assertIn(esc(hero_copy["subtitle"]), hero, code)
             self.assertIn(esc(hero_copy["subtitle2"]), hero, code)
             self.assertIn(esc(cta_text(hero_copy["cta1"])), hero, code)
@@ -159,12 +163,12 @@ class SiteTests(unittest.TestCase):
 
     def test_hero_copy_follows_approved_researcher_direction(self):
         zh = site.T["zh"]["hero"]
-        self.assertEqual((zh["title1"], zh["title2"]), ("写作界面", "与 Agent 的边界"))
+        self.assertEqual(zh["title"], "探索智能与创造力的交汇")
         self.assertEqual(zh["subtitle"], "Researcher & Intelligent Systems Architect")
-        self.assertEqual(zh["subtitle"] + "\n" + zh["subtitle2"], site.T["zh"]["meta"]["description"])
-        self.assertEqual(cta_text(zh["cta1"]), "体验交互演示")
+        self.assertIn("面向知识与创作", zh["subtitle2"])
+        self.assertEqual(cta_text(zh["cta1"]), "探索研究项目")
         en = site.T["en"]["hero"]
-        self.assertEqual((en["title1"], en["title2"]), ("Writing interfaces,", "and agent boundaries."))
+        self.assertEqual(en["title"], "Where Intelligence Meets Creativity")
         for code in self.codes:
             self.assertNotIn("能跟着注意力走", json.dumps(site.T[code]["hero"], ensure_ascii=False), code)
 
