@@ -6,7 +6,7 @@
   "nav": {
     "research": "研究",
     "about": "自己紹介",
-    "github": "GitHub",
+    "github": "OSS 活動",
     "toolbox": "ツールボックス",
     "principles": "原則",
     "notes": "ノート",
@@ -179,7 +179,7 @@
     "portraitAlt": "BerryUIKI のポートレート"
   },
   "github": {
-    "title": "GitHub",
+    "title": "オープンソースへの貢献",
     "subtitle": "公開リポジトリ、コントリビューション、1 年間の活動。サイトの公開時に更新されます。",
     "statsLabels": [
       "公開リポジトリ",

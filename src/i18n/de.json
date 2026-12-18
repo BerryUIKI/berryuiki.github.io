@@ -6,7 +6,7 @@
   "nav": {
     "research": "Forschung",
     "about": "Über mich",
-    "github": "GitHub",
+    "github": "Beiträge",
     "toolbox": "Werkzeugkasten",
     "principles": "Prinzipien",
     "notes": "Notizen",
@@ -179,7 +179,7 @@
     "portraitAlt": "Porträt von BerryUIKI"
   },
   "github": {
-    "title": "GitHub",
+    "title": "Open-Source-Beiträge",
     "subtitle": "Öffentliche Repositories, Beiträge und ein Jahr Aktivität – aktualisiert bei Veröffentlichung der Website.",
     "statsLabels": [
       "Öffentliche Repositories",

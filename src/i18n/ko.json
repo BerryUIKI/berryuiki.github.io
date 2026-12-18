@@ -6,7 +6,7 @@
   "nav": {
     "research": "연구",
     "about": "소개",
-    "github": "GitHub",
+    "github": "오픈소스 기여",
     "toolbox": "도구함",
     "principles": "원칙",
     "notes": "노트",
@@ -179,7 +179,7 @@
     "portraitAlt": "BerryUIKI의 프로필 사진"
   },
   "github": {
-    "title": "GitHub",
+    "title": "오픈소스 기여",
     "subtitle": "공개 저장소, 기여 기록, 1년간의 활동. 사이트 게시 시 갱신됩니다.",
     "statsLabels": [
       "공개 저장소",

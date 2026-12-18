@@ -6,7 +6,7 @@
   "nav": {
     "research": "研究",
     "about": "關於",
-    "github": "GitHub",
+    "github": "開源貢獻",
     "toolbox": "工具箱",
     "principles": "原則",
     "notes": "筆記",
@@ -179,7 +179,7 @@
     "portraitAlt": "花雨琦的頭像"
   },
   "github": {
-    "title": "GitHub",
+    "title": "開源貢獻",
     "subtitle": "公開倉庫、貢獻紀錄與一年的活動，隨網站發布更新。",
     "statsLabels": [
       "公開倉庫",

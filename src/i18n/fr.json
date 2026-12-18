@@ -6,7 +6,7 @@
   "nav": {
     "research": "Recherche",
     "about": "À propos",
-    "github": "GitHub",
+    "github": "Contributions",
     "toolbox": "Boîte à outils",
     "principles": "Principes",
     "notes": "Notes",
@@ -179,7 +179,7 @@
     "portraitAlt": "Portrait de BerryUIKI"
   },
   "github": {
-    "title": "GitHub",
+    "title": "Contributions open source",
     "subtitle": "Dépôts publics, contributions et une année d'activité — mis à jour lors de la publication du site.",
     "statsLabels": [
       "Dépôts publics",
