@@ -662,6 +662,103 @@
       if (terminalModal) terminalModal.hidden = true;
     };
 
+    function normalizeLanguageToken(value) {
+      return String(value || '').replace(/^[\s"'`*\-]+/, '').replace(/[\s"'`*]+$/, '').toLowerCase();
+    }
+    var languageAliases = null;
+    function findLocale(value) {
+      var token = normalizeLanguageToken(value);
+      if (!token) return null;
+      if (!languageAliases) {
+        languageAliases = {
+          en: ['en', 'eng', 'english'],
+          zh: ['zh', 'zh-cn', 'zh-hans', 'cn', 'chinese', '中文', '简体中文', '简中', '简体'],
+          'zh-hant': ['zh-hant', 'zh-tw', 'zh-hk', 'tw', 'hk', 'traditional chinese', '繁體中文', '繁中', '繁體', '繁体中文'],
+          ja: ['ja', 'jp', 'japanese', '日本語', '日语', '日語'],
+          ko: ['ko', 'kr', 'korean', '한국어', '韩语', '韓語'],
+          de: ['de', 'ger', 'german', 'deutsch', '德语', '德語'],
+          fr: ['fr', 'fra', 'french', 'français', 'francais', '法语', '法語']
+        };
+        each(data.locales || [], function (loc) {
+          var list = languageAliases[loc.code] || (languageAliases[loc.code] = []);
+          each([loc.code, loc.path, loc.short, loc.label, loc.htmlLang], function (item) {
+            var normalized = normalizeLanguageToken(item);
+            if (normalized && list.indexOf(normalized) === -1) list.push(normalized);
+          });
+        });
+      }
+      for (var code in languageAliases) {
+        if (Object.prototype.hasOwnProperty.call(languageAliases, code) && languageAliases[code].indexOf(token) !== -1) {
+          for (var i = 0; i < (data.locales || []).length; i++) {
+            if (data.locales[i].code === code) return data.locales[i];
+          }
+        }
+      }
+      return null;
+    }
+    function currentLocaleInfo() {
+      var locales = data.locales || [];
+      for (var i = 0; i < locales.length; i++) {
+        if (locales[i].code === data.currentLocale) return locales[i];
+      }
+      return { code: data.currentLocale || 'en', label: data.lang || 'English' };
+    }
+    function languageMessage(key, fallback, replacements) {
+      var text = (data.language && data.language[key]) || fallback;
+      each(Object.keys(replacements || {}), function (name) {
+        text = text.replace('{' + name + '}', replacements[name]);
+      });
+      return text;
+    }
+    function switchLocale(code) {
+      var targetInfo = null;
+      each(data.locales || [], function (loc) { if (loc.code === code) targetInfo = loc; });
+      if (!targetInfo) return false;
+      var target = (data.localePaths && data.localePaths[code]) || ('/' + targetInfo.path + '/');
+      var hash = location.hash || '';
+      if (hash && target.indexOf('#') === -1) target += hash;
+      store('berry-lang', code);
+      location.href = target;
+      return true;
+    }
+    function executeLanguageCommand(raw) {
+      var match = String(raw || '').trim().match(/^\/(?:lang|language)(?:\s+(.+))?$/i);
+      if (!match) return null;
+      var arg = (match[1] || '').trim();
+      var usage = languageMessage('usage', 'Use /lang -en, /language -en, or /language -English.');
+      var current = currentLocaleInfo();
+      if (!arg) {
+        return {
+          handled: true,
+          action: 'menu',
+          switched: false,
+          usage: usage,
+          current: languageMessage('current', 'Current language: {language}', { language: current.label })
+        };
+      }
+      var target = findLocale(arg);
+      if (!target) {
+        return {
+          handled: true,
+          error: true,
+          switched: false,
+          message: languageMessage('unknown', 'Unknown language: {lang}.', { lang: arg })
+        };
+      }
+      var already = languageMessage('current', 'Current language: {language}', { language: target.label });
+      if (target.code === data.currentLocale) {
+        return { handled: true, switched: false, message: already };
+      }
+      switchLocale(target.code);
+      return { handled: true, switched: true };
+    }
+    function openLanguageMenu() {
+      var switcher = document.querySelector('.lang-switch');
+      if (!switcher) return;
+      switcher.open = true;
+      var summary = switcher.querySelector('summary');
+      if (summary) summary.focus();
+    }
     function buildPalette() {
       paletteItems = [];
       var anchors = data.anchors || [];
@@ -695,12 +792,25 @@
       paletteItems.push({ command: 'sound', group: actGroup, label: soundOn() ? ((data.sound && data.sound.off) || 'Sound off') : ((data.sound && data.sound.on) || 'Sound on'), run: toggleSound });
       paletteItems.push({ command: 'pet', group: actGroup, label: petVisible() ? ((data.pet && data.pet.hide) || 'Hide pet') : ((data.pet && data.pet.show) || 'Show pet'), run: togglePet });
       paletteItems.push({ command: 'terminal', group: actGroup, label: (data.terminal && data.terminal.open) || 'Open terminal', run: function () { openTerminal(lastFocus); } });
+      var languageLabel = (data.language && data.language.label) || 'Switch language';
+      var languageUsage = (data.language && data.language.usage) || 'Use /lang -en or /language -English.';
+      each(['lang', 'language'], function (command) {
+        paletteItems.push({
+          command: command,
+          group: actGroup,
+          label: languageLabel,
+          keywords: languageUsage + ' locale language ' + (data.lang || ''),
+          run: openLanguageMenu
+        });
+      });
     }
     // Both inputs use the same keyboard, pointer and prefix matching rules.
     function picker(input, list, empty, isTerminal) {
       var items = [];
       var matches = [];
       var index = 0;
+      var notice = '';
+      var emptyDefault = empty ? empty.textContent : '';
       function select(next) {
         index = next;
         each(list.children, function (option, i) {
@@ -715,8 +825,9 @@
       function render() {
         var q = input.value.trim().toLowerCase();
         var slash = q.startsWith('/');
+        var token = slash ? q.slice(1).split(/\s+/)[0] : '';
         matches = items.filter(function (item) {
-          if (slash) return item.command.startsWith(q.slice(1));
+          if (slash) return item.command.startsWith(token);
           if (!q) return !isTerminal;
           if (item.command === 'clear') return false;
           var label = item.command === 'help' ? '' : item.label;
@@ -748,32 +859,58 @@
           li.addEventListener('pointermove', function () { if (index !== i) select(i); });
           list.appendChild(li);
         });
-        list.hidden = !matches.length;
-        empty.hidden = !q || !!matches.length;
-        input.setAttribute('aria-expanded', String(!!matches.length));
+        if (empty) empty.textContent = notice || emptyDefault;
+        list.hidden = !matches.length || !!notice;
+        empty.hidden = notice ? false : (!q || !!matches.length);
+        input.setAttribute('aria-expanded', String(!!matches.length && !notice));
         select(0);
       }
       function choose(i) {
         var item = matches[i];
+        var raw = input.value.trim();
+        var languageResult = executeLanguageCommand(raw);
         if (isTerminal) {
-          if (item) runCommand('/' + item.command);
-          else if (input.value.trim().startsWith('/')) runCommand(input.value.trim());
+          if (languageResult) runCommand(raw);
+          else if (item) runCommand('/' + item.command);
+          else if (raw.startsWith('/')) runCommand(raw);
           else return;
           input.value = '';
+          notice = '';
           render();
           input.focus();
-        } else if (item) {
+          return;
+        }
+        if (languageResult) {
+          if (languageResult.switched) {
+            notice = '';
+            closePalette(false);
+            return;
+          }
+          if (languageResult.action === 'menu') {
+            notice = '';
+            closePalette(false);
+            openLanguageMenu();
+            return;
+          }
+          notice = languageResult.message || '';
+          render();
+          return;
+        }
+        if (item) {
           closePalette(true);
           item.run();
         }
       }
-      input.addEventListener('input', render);
+      input.addEventListener('input', function () {
+        notice = '';
+        render();
+      });
       input.addEventListener('keydown', function (event) {
         if (event.isComposing || event.keyCode === 229) return;
         if (event.key === 'Enter') {
           event.preventDefault();
           choose(index);
-        } else if (matches.length && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
+        } else if (!notice && matches.length && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
           event.preventDefault();
           select((index + (event.key === 'ArrowDown' ? 1 : -1) + matches.length) % matches.length);
         }
@@ -785,6 +922,7 @@
       return function (choices, initial) {
         items = choices;
         input.value = initial || '';
+        notice = '';
         input.focus();
         render();
       };
@@ -871,6 +1009,17 @@
       var tdata = data.terminal || {};
       var outputs = tdata.outputs || {};
       stopLife();
+      var languageResult = executeLanguageCommand(cmd);
+      if (languageResult) {
+        if (languageResult.switched) return;
+        if (languageResult.action === 'menu') {
+          terminalPrint(languageResult.current, 'terminal__line--out');
+          terminalPrint(languageResult.usage, 'terminal__line--hint');
+          return;
+        }
+        terminalPrint(languageResult.message, languageResult.error ? 'terminal__line--error' : 'terminal__line--out');
+        return;
+      }
       if (key === 'life') return playLife();
       if (key === 'clear') {
         if (terminalLog) terminalLog.textContent = '';
@@ -897,6 +1046,9 @@
         return { command: key, label: outputs[key] };
       });
       choices.push({ command: 'life', label: data.terminal.life });
+      var languageUsage = (data.language && data.language.usage) || 'Use /lang -en or /language -English.';
+      choices.push({ command: 'lang', label: languageUsage });
+      choices.push({ command: 'language', label: languageUsage });
       choices.push({ command: 'clear', label: data.terminal.clear });
       showTerminal(choices);
     }

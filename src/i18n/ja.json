@@ -62,7 +62,7 @@
       "life": "コンウェイのライフゲーム",
       "clear": "画面をクリア",
       "unknown": "コマンドが見つかりません：{cmd}。/help で一覧を表示します。",
-      "help": "コマンド：/whoami、/help、/about、/research、/stack、/github、/contact、/love、/life、/clear",
+      "help": "コマンド：/whoami、/help、/about、/research、/stack、/github、/contact、/love、/life、/lang -en、/language -English、/clear",
       "whoami": "BerryUIKI · Researcher & Intelligent Systems Architect",
       "about": "人と自律型エージェントの協働を研究し、知識を扱う仕事と創作を支える知的システムを設計・開発しています。",
       "research": "01 CowBot · 02 Indexa · 03 Omera · 04 Taleno",
@@ -70,6 +70,12 @@
       "github": "github.com/BerryUIKI — 公開リポジトリとコントリビューションはこのページに表示しています。",
       "contact": "berrywahlberg@gmail.com · 中国 · 上海",
       "love": "来てくれてありがとう。ピクセルをひとつどうぞ。✦"
+    },
+    "language": {
+      "label": "言語を切り替える",
+      "usage": "/lang -en、/language -en、または /language -English を使います。",
+      "unknown": "不明な言語です：{lang}。-en、-zh、-zh-hant、-ja、-ko、-de、-fr を試してください。",
+      "current": "現在の言語：{language}"
     }
   },
   "hero": {
@@ -186,7 +192,7 @@
     }
   },
   "about": {
-    "title": "自己紹介",
+    "title": "About Me",
     "subtitle": "研究者・知的システムアーキテクトの BerryUIKI です。",
     "p1": "人と自律型エージェントが複雑な課題にどう取り組むかを研究しています。エージェント同士の分担、回答の根拠、生成された候補から作品を選ぶ過程に関心があります。",
     "p2": "対話型プロトタイプの設計やソフトウェア開発、オープンソース活動を通じて、判断の根拠を確認し、必要な場面で介入し、結果を追跡できる仕組みを探っています。",

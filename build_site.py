@@ -158,11 +158,19 @@ def lang_switch(locale: str, locale_paths: dict) -> str:
             f'<a href="{BASE}{esc_attr(locale_paths[code])}" lang="{esc_attr(other["htmlLang"])}" '
             f'hreflang="{esc_attr(other["hreflang"])}" data-lang="{esc_attr(code)}"{current}>{esc(other["label"])}</a>'
         )
+    globe = (
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
+        'stroke-linecap="round" stroke-linejoin="round" focusable="false">'
+        '<circle cx="12" cy="12" r="9"></circle>'
+        '<path d="M3 12h18M12 3c2.8 2.7 2.8 15.3 0 18M12 3c-2.8 2.7-2.8 15.3 0 18"></path>'
+        '</svg>'
+    )
     return (
         f'<details class="lang-switch">'
-        f'<summary><span class="sr-only">{esc(t["nav"]["language"])}: </span>'
-        f'<span class="lang-switch__full">{esc(loc["label"])}</span>'
-        f'<span class="lang-switch__short">{esc(loc["short"])}<span class="sr-only"> {esc(loc["label"])}</span></span></summary>'
+        f'<summary><span class="sr-only">{esc(t["nav"]["language"])}: {esc(loc["label"])}</span>'
+        f'<span class="lang-switch__icon" aria-hidden="true">{globe}</span>'
+        f'<span class="lang-switch__full">{esc(loc["short"])}</span>'
+        f'<span class="lang-switch__short">{esc(loc["short"])}</span></summary>'
         f'<div class="lang-switch__menu" role="group" aria-label="{esc_attr(t["nav"]["language"])}">{"".join(links)}</div>'
         f"</details>"
     )
@@ -694,15 +702,23 @@ def render_footer(locale: str, anchors=None) -> str:
 </footer>"""
 
 
-def render_widgets(locale: str, anchors=None, has_hero: bool = True) -> str:
+def render_widgets(locale: str, anchors=None, has_hero: bool = True, locale_paths=None) -> str:
     """Overlays and persistent controls shared by every page."""
     t = T[locale]
     ui = t["ui"]
     anchors = anchors or ANCHORS
+    page_paths = {code: (locale_paths or {}).get(code, locale_path(code, "/")) for code in LOCALE_CODES}
     terminal_outputs = {k: ui["terminal"][k] for k in ("whoami", "help", "about", "research", "stack", "github", "contact", "love")}
     payload = {
         "lang": LOCALE_BY_CODE[locale]["htmlLang"],
         "home": BASE + locale_path(locale),
+        "currentLocale": locale,
+        "locales": [
+            {"code": loc["code"], "path": loc["path"], "short": loc["short"], "label": loc["label"], "htmlLang": loc["htmlLang"]}
+            for loc in LOCALES
+        ],
+        "localePaths": page_paths,
+        "language": ui["language"],
         "anchors": [{"id": a, "label": t["nav"][a]} for a in anchors],
         "theme": ui["theme"],
         "copy": ui["copy"],
@@ -937,6 +953,7 @@ def page_shell(locale: str, title: str, desc: str, body: str, suffix: str = "/",
     share_width, share_height = (720, 720) if default_avatar else (1200, 630)
 
     alternates = alternate_paths if alternate_paths is not None else switch_paths(suffix)
+    widget_paths = {code: alternates.get(code, locale_path(code, "/")) for code in LOCALE_CODES}
     alternate_links = ""
     for other in LOCALES:
         if other["code"] in alternates:
@@ -1016,7 +1033,7 @@ def page_shell(locale: str, title: str, desc: str, body: str, suffix: str = "/",
 <body>
 <a class="skip-link" href="#main-content">{esc(t["nav"]["skip"])}</a>
 {body}
-{render_widgets(locale, anchors) if include_widgets else ""}
+{render_widgets(locale, anchors, locale_paths=widget_paths) if include_widgets else ""}
 <script src="{BASE}/script.js?v={JS_V}"></script>
 </body>
 </html>"""

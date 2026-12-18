@@ -47,9 +47,10 @@ async function main() {
         const about = document.querySelector(".about-grid").getBoundingClientRect();
         const copy = document.querySelector(".about-text").getBoundingClientRect();
         const portrait = document.querySelector(".about-portrait").getBoundingClientRect();
+        const aboutTitle = document.querySelector("#about .section-title").getBoundingClientRect();
         if (vw > 960) {
-          if (Math.abs(copy.top + copy.bottom - portrait.top - portrait.bottom) > 2 || copy.right > portrait.left) {
-            problems.push("About columns are not vertically centered");
+          if (Math.abs(portrait.top - aboutTitle.top) > 2 || copy.right > portrait.left) {
+            problems.push(`About portrait top does not align with About Me title (${Math.round(portrait.top)} vs ${Math.round(aboutTitle.top)})`);
           }
         } else if (portrait.top < copy.bottom || Math.abs(portrait.left + portrait.right - about.left - about.right) > 2) {
           problems.push("About portrait is not centered below the copy");
@@ -137,6 +138,22 @@ async function main() {
     const hasEnglish = notes.dataset.locales.split(" ").includes("en");
     return document.querySelector('.lang-switch a[data-lang="en"]').hash === (hasEnglish ? "#notes" : "");
   }, null, { timeout: 3000 });
+
+  // Language commands: /lang -zh from the terminal and /language -**English** from the palette.
+  await page.goto("http://localhost/en/#about");
+  await page.click("[data-open-terminal]");
+  await page.fill("[data-terminal-input]", "/lang -zh");
+  await page.press("[data-terminal-input]", "Enter");
+  await page.waitForURL("http://localhost/zh/#about", { timeout: 4000 });
+  await page.waitForLoadState("load");
+  if (await page.evaluate(() => localStorage.getItem("berry-lang")) !== "zh") failures.push("terminal /lang did not save language");
+
+  await page.keyboard.press("Control+K");
+  await page.fill("[data-palette-input]", "/language -**English**");
+  await page.press("[data-palette-input]", "Enter");
+  await page.waitForURL("http://localhost/en/#about", { timeout: 4000 });
+  await page.waitForLoadState("load");
+  if (await page.evaluate(() => localStorage.getItem("berry-lang")) !== "en") failures.push("palette /language did not save language");
 
   if (process.argv.includes("--axe")) {
     const routes = [...LOCALES, "zh/blog/agent-approval", "en/blog"];

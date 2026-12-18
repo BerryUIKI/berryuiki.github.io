@@ -62,7 +62,7 @@
       "life": "康威生命遊戲",
       "clear": "清除終端機畫面",
       "unknown": "找不到指令：{cmd}。輸入 /help 查看列表。",
-      "help": "指令：/whoami、/help、/about、/research、/stack、/github、/contact、/love、/life、/clear",
+      "help": "指令：/whoami、/help、/about、/research、/stack、/github、/contact、/love、/life、/lang -en、/language -English、/clear",
       "whoami": "花雨琦 @BerryUIKI · Researcher & Intelligent Systems Architect",
       "about": "研究人與自主智慧代理的協作機制，設計並建構支援知識工作與創作的智慧系統。",
       "research": "01 CowBot · 02 Indexa · 03 Omera · 04 Taleno",
@@ -70,6 +70,12 @@
       "github": "github.com/BerryUIKI —— 公開倉庫與貢獻紀錄見本頁。",
       "contact": "berrywahlberg@gmail.com · 中國 · 上海",
       "love": "謝謝你路過，送你一個像素。✦"
+    },
+    "language": {
+      "label": "切換語言",
+      "usage": "使用 /lang -en、/language -en 或 /language -English。",
+      "unknown": "未知語言：{lang}。可嘗試 -en、-zh、-zh-hant、-ja、-ko、-de 或 -fr。",
+      "current": "目前語言：{language}"
     }
   },
   "hero": {
@@ -186,7 +192,7 @@
     }
   },
   "about": {
-    "title": "關於我",
+    "title": "About Me",
     "subtitle": "我是花雨琦（BerryUIKI），研究者與智慧系統架構師。",
     "p1": "我研究人與自主智慧代理如何共同完成複雜任務。我關注代理之間如何分工、系統如何為回答提供證據，以及創作者如何在多個生成結果之間做出選擇。",
     "p2": "我透過設計互動原型、建構軟體系統和參與開源專案來研究這些問題。我尤其關注使用者能否理解系統的判斷依據，在關鍵步驟介入，並追溯操作結果。",

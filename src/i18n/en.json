@@ -62,7 +62,7 @@
       "life": "Conway’s Game of Life",
       "clear": "Clear terminal",
       "unknown": "command not found: {cmd}. Type /help for the list.",
-      "help": "Commands: /whoami, /help, /about, /research, /stack, /github, /contact, /love, /life, /clear",
+      "help": "Commands: /whoami, /help, /about, /research, /stack, /github, /contact, /love, /life, /lang -en, /language -English, /clear",
       "whoami": "BerryUIKI · Researcher & Intelligent Systems Architect",
       "about": "I study how people collaborate with autonomous agents and build intelligent systems for knowledge work and creative practice.",
       "research": "01 CowBot · 02 Indexa · 03 Omera · 04 Taleno",
@@ -70,6 +70,12 @@
       "github": "github.com/BerryUIKI — public repositories and contributions are shown on this page.",
       "contact": "berrywahlberg@gmail.com · Shanghai, CN",
       "love": "Thanks for stopping by. Have a pixel. ✦"
+    },
+    "language": {
+      "label": "Switch language",
+      "usage": "Use /lang -en, /language -en, or /language -English.",
+      "unknown": "Unknown language: {lang}. Try -en, -zh, -zh-hant, -ja, -ko, -de or -fr.",
+      "current": "Current language: {language}"
     }
   },
   "hero": {
@@ -186,7 +192,7 @@
     }
   },
   "about": {
-    "title": "About",
+    "title": "About Me",
     "subtitle": "I’m BerryUIKI, a researcher and intelligent systems architect.",
     "p1": "I study how people and autonomous agents take on complex tasks together. How do agents divide the work? What evidence supports an answer? How do creators choose among generated alternatives?",
     "p2": "I explore these questions through interactive prototypes, software systems and open-source projects. I design for people who want to inspect the reasoning behind a decision, intervene at critical steps and trace the outcome.",

@@ -62,7 +62,7 @@
       "life": "Conways Spiel des Lebens",
       "clear": "Terminal leeren",
       "unknown": "Befehl nicht gefunden: {cmd}. /help zeigt die Liste.",
-      "help": "Befehle: /whoami, /help, /about, /research, /stack, /github, /contact, /love, /life, /clear",
+      "help": "Befehle: /whoami, /help, /about, /research, /stack, /github, /contact, /love, /life, /lang -en, /language -English, /clear",
       "whoami": "BerryUIKI · Researcher & Intelligent Systems Architect",
       "about": "Ich erforsche die Zusammenarbeit von Menschen und autonomen Agenten und entwickle intelligente Systeme für Wissensarbeit und kreative Prozesse.",
       "research": "01 CowBot · 02 Indexa · 03 Omera · 04 Taleno",
@@ -70,6 +70,12 @@
       "github": "github.com/BerryUIKI — öffentliche Repositories und Beiträge werden auf dieser Seite gezeigt.",
       "contact": "berrywahlberg@gmail.com · Shanghai, CN",
       "love": "Danke fürs Vorbeischauen. Hier ein Pixel. ✦"
+    },
+    "language": {
+      "label": "Sprache wechseln",
+      "usage": "Nutze /lang -en, /language -en oder /language -English.",
+      "unknown": "Unbekannte Sprache: {lang}. Versuche -en, -zh, -zh-hant, -ja, -ko, -de oder -fr.",
+      "current": "Aktuelle Sprache: {language}"
     }
   },
   "hero": {
@@ -186,7 +192,7 @@
     }
   },
   "about": {
-    "title": "Über mich",
+    "title": "About Me",
     "subtitle": "Ich bin BerryUIKI, Forscher und Architekt intelligenter Systeme.",
     "p1": "Wie lösen Menschen und autonome Agenten gemeinsam komplexe Aufgaben? Mich interessiert, wie Agenten ihre Arbeit aufteilen, welche Quellen eine Antwort stützen und wie Kreative zwischen generierten Varianten wählen.",
     "p2": "Diesen Fragen gehe ich mit interaktiven Prototypen, Software und Open-Source-Projekten nach. Ich gestalte Systeme so, dass Menschen Entscheidungen nachvollziehen, bei Bedarf eingreifen und die Folgen prüfen können.",

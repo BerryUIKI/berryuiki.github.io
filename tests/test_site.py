@@ -287,9 +287,36 @@ class SiteTests(unittest.TestCase):
             self.assertIn("/", data["terminal"]["hint"])
             for name in [*data["terminal"]["outputs"], "clear"]:
                 self.assertIn("/" + name, data["terminal"]["outputs"]["help"])
+            self.assertIn("/lang", data["terminal"]["outputs"]["help"])
+            self.assertIn("/language", data["terminal"]["outputs"]["help"])
+            self.assertEqual(data["currentLocale"], code)
+            self.assertEqual(len(data["locales"]), len(site.LOCALES))
+            self.assertEqual(set(data["localePaths"]), set(site.LOCALE_CODES))
+            self.assertEqual(data["language"]["usage"], t["ui"]["language"]["usage"])
             self.assertEqual(data["palette"]["navigate"], t["ui"]["palette"]["navigate"], code)
             self.assertEqual(data["theme"]["toLight"], t["ui"]["theme"]["toLight"], code)
             self.assertIn(site.esc(t["ui"]["backToTop"]), source, code)
+
+    def test_language_selector_uses_globe_and_short_code(self):
+        for code in self.codes:
+            short = site.LOCALE_BY_CODE[code]["short"]
+            home = self.sources[self.home(code)]
+            trigger = home.split('<details class="lang-switch">', 1)[1].split("</summary>", 1)[0]
+            self.assertIn('class="lang-switch__icon"', trigger, code)
+            self.assertIn("<svg", trigger, code)
+            self.assertIn(f'<span class="lang-switch__full">{site.esc(short)}</span>', trigger, code)
+            self.assertNotIn(site.esc(site.LOCALE_BY_CODE[code]["label"]), trigger.replace(
+                f'<span class="sr-only">{site.esc(site.T[code]["nav"]["language"])}: {site.esc(site.LOCALE_BY_CODE[code]["label"])}</span>', ""
+            ), code)
+        for snippet in ("executeLanguageCommand", "normalizeLanguageToken", "data.localePaths",
+                        "openLanguageMenu", "berry-lang", "command: 'lang'", "command: 'language'"):
+            self.assertIn(snippet, self.site_js)
+
+    def test_about_heading_is_universal_about_me(self):
+        for code in self.codes:
+            self.assertEqual(site.T[code]["about"]["title"], "About Me", code)
+            about = self.sources[self.home(code)].split('<section class="section" id="about">', 1)[1].split("</section>", 1)[0]
+            self.assertIn('<h2 class="section-title">About Me</h2>', about, code)
 
     def test_sound_is_opt_in_and_off_by_default(self):
         source = self.sources[self.home("en")]

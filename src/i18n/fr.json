@@ -62,7 +62,7 @@
       "life": "Jeu de la vie de Conway",
       "clear": "Effacer le terminal",
       "unknown": "commande introuvable : {cmd}. Tapez /help pour la liste.",
-      "help": "Commandes : /whoami, /help, /about, /research, /stack, /github, /contact, /love, /life, /clear",
+      "help": "Commandes : /whoami, /help, /about, /research, /stack, /github, /contact, /love, /life, /lang -en, /language -English, /clear",
       "whoami": "BerryUIKI · Researcher & Intelligent Systems Architect",
       "about": "J’étudie la collaboration entre humains et agents autonomes et je conçois des systèmes intelligents pour la recherche et la création.",
       "research": "01 CowBot · 02 Indexa · 03 Omera · 04 Taleno",
@@ -70,6 +70,12 @@
       "github": "github.com/BerryUIKI — les dépôts publics et les contributions sont présentés sur cette page.",
       "contact": "berrywahlberg@gmail.com · Shanghai, CN",
       "love": "Merci de votre visite. Un pixel pour la route. ✦"
+    },
+    "language": {
+      "label": "Changer de langue",
+      "usage": "Utilisez /lang -en, /language -en ou /language -English.",
+      "unknown": "Langue inconnue : {lang}. Essayez -en, -zh, -zh-hant, -ja, -ko, -de ou -fr.",
+      "current": "Langue actuelle : {language}"
     }
   },
   "hero": {
@@ -186,7 +192,7 @@
     }
   },
   "about": {
-    "title": "À propos",
+    "title": "About Me",
     "subtitle": "Je suis BerryUIKI, chercheur et architecte de systèmes intelligents.",
     "p1": "Comment les humains et les agents autonomes résolvent-ils ensemble des problèmes complexes ? Je m’intéresse à la répartition des tâches, aux sources qui étayent une réponse et au choix entre plusieurs créations générées.",
     "p2": "J’explore ces questions à travers des prototypes interactifs, des logiciels et des projets open source. Je veux que chacun puisse comprendre une décision, intervenir aux étapes clés et en retracer les effets.",
