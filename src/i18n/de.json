@@ -38,9 +38,6 @@
       "actions": "Aktionen",
       "shortcut": "Strg / ⌘ K"
     },
-    "clock": {
-      "label": "UTC+8:00"
-    },
     "sound": {
       "label": "Oberflächentöne",
       "on": "Oberflächentöne einschalten",

@@ -38,9 +38,6 @@
       "actions": "작업",
       "shortcut": "Ctrl / ⌘ K"
     },
-    "clock": {
-      "label": "UTC+8:00"
-    },
     "sound": {
       "label": "인터페이스 소리",
       "on": "인터페이스 소리 켜기",

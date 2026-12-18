@@ -38,9 +38,6 @@
       "actions": "Actions",
       "shortcut": "Ctrl / ⌘ K"
     },
-    "clock": {
-      "label": "UTC+8:00"
-    },
     "sound": {
       "label": "Sons de l'interface",
       "on": "Activer les sons de l'interface",

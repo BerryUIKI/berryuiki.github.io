@@ -210,9 +210,6 @@ def render_hero(locale: str) -> str:
           <a class="btn btn-primary" href="{BASE}/{path}/#research">{cta_label(hero["cta1"])}</a>
           <a class="btn btn-secondary" href="{BASE}/{path}/#contact">{cta_label(hero["cta2"])}</a>
         </div>
-        <p class="hero__meta">
-          <span class="clock" data-clock><span class="clock__label">{esc(t["ui"]["clock"]["label"])}</span> <time data-clock-time>--:--</time></span>
-        </p>
       </div>
       <figure class="hero__portrait" data-tilt>
         <span class="frame-corner frame-corner--tl" aria-hidden="true"></span>

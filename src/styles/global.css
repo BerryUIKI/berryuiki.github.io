@@ -685,22 +685,6 @@ html:lang(ko) .hero__title { word-break: keep-all; }
   margin-top: 32px;
 }
 
-.hero__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 12px;
-  margin-top: 28px;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  line-height: 1.6;
-  color: var(--dim);
-}
-
-.hero__meta time {
-  color: var(--ink-soft);
-}
-
 .hero__portrait {
   position: relative;
   margin: 0;

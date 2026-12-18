@@ -38,9 +38,6 @@
       "actions": "操作",
       "shortcut": "Ctrl / ⌘ K"
     },
-    "clock": {
-      "label": "UTC+8:00"
-    },
     "sound": {
       "label": "介面音效",
       "on": "開啟介面音效",

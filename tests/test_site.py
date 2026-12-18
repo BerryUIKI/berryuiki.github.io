@@ -159,7 +159,8 @@ class SiteTests(unittest.TestCase):
             self.assertIn(f'href="/{site.LOCALE_BY_CODE[code]["path"]}/#research"', hero)
             self.assertIn(f'href="/{site.LOCALE_BY_CODE[code]["path"]}/#contact"', hero)
             self.assertIn("data-open-terminal", hero, code)
-            self.assertIn("data-clock", hero, code)
+            self.assertNotIn("data-clock", source, code)
+            self.assertNotIn("UTC+8:00", source, code)
 
     def test_hero_copy_follows_approved_researcher_direction(self):
         zh = site.T["zh"]["hero"]
@@ -256,7 +257,7 @@ class SiteTests(unittest.TestCase):
             source = self.sources[self.home(code)]
             for hook in ("scroll-progress", "data-back-to-top", "data-palette", "data-terminal",
                          "data-pet", "data-copy-email", "data-theme-toggle", "data-sound-toggle",
-                         "data-open-terminal", "data-clock", "data-tilt", "logo-heart"):
+                         "data-open-terminal", "data-tilt", "logo-heart"):
                 self.assertIn(hook, source, (code, hook))
             payload = source.split('<script type="application/json" id="site-i18n">', 1)[1].split("</script>", 1)[0]
             payload = payload.replace("<\\/", "</")
@@ -457,7 +458,7 @@ class SiteTests(unittest.TestCase):
         for snippet in ("data-theme-toggle", "IntersectionObserver", "requestAnimationFrame",
                         "el.animate", "prefers-reduced-motion: reduce", "berry-theme",
                         "berry-sound", "berry-pet", "data-palette", "data-terminal",
-                        "navigator.clipboard", "execCommand('copy')", "Asia/Shanghai",
+                        "navigator.clipboard", "execCommand('copy')",
                         "aria-pressed"):
             self.assertIn(snippet, self.site_js)
         self.assertIn("@view-transition", self.sources[self.home("en")])
