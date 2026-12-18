@@ -1239,6 +1239,32 @@ html:lang(zh-Hans) .hero__subtitle2 {
   border-color: var(--accent);
 }
 
+.more-projects { margin-top: 24px; }
+.more-projects > summary,
+.demo--evidence summary {
+  min-height: 44px;
+  padding: 12px 0;
+  color: var(--accent-2);
+  cursor: pointer;
+}
+.demo--evidence > p {
+  color: var(--ink);
+  font: 600 16px/1.5 var(--font-sans);
+  padding: 20px 16px;
+}
+.demo--evidence details {
+  margin: 0 16px;
+  border-top: 1px solid var(--line);
+}
+.demo--evidence summary span { color: var(--accent); }
+.demo--evidence blockquote {
+  border-left: 2px solid var(--accent-2);
+  padding: 6px 12px;
+  margin-bottom: 12px;
+  color: var(--ink-soft);
+  font: 14px/1.6 var(--font-sans);
+}
+
 .agent-feedback {
   display: flow-root;
   min-height: 56px;

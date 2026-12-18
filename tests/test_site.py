@@ -214,7 +214,7 @@ class SiteTests(unittest.TestCase):
             self.assertEqual(person["@id"], "https://berryuiki.com/#person")
             self.assertTrue(person["knowsAbout"])
             self.assertTrue((self.dist / urlsplit(person["image"]).path.lstrip("/")).is_file())
-            for key in ("writing", "collection", "agent"):
+            for key in ("agent", "evidence", "collection"):
                 self.assertIn("#demo-" + key, home.links)
         for post in self.posts:
             base = self.home(post["lang"])
@@ -282,7 +282,7 @@ class SiteTests(unittest.TestCase):
     def test_prototypes_link_to_their_public_repositories(self):
         for code in self.codes:
             home = self.sources[self.home(code)]
-            for key, repo in (("writing", "Taleno"), ("collection", "Omera"), ("agent", "Axiara")):
+            for key, repo in (("writing", "Taleno"), ("collection", "Omera"), ("agent", "CowBot"), ("evidence", "Indexa")):
                 card = home.split(f'id="demo-{key}"', 1)[1].split("</article>", 1)[0]
                 self.assertIn(f'href="https://github.com/BerryUIKI/{repo}"', card)
 

@@ -68,7 +68,7 @@
       "help": "Commands: /whoami, /help, /about, /research, /stack, /github, /contact, /love, /life, /clear",
       "whoami": "BerryUIKI — independent researcher and developer.",
       "about": "Based in Shanghai. I make tools for writing, creative work and human–AI collaboration.",
-      "research": "01 writing interfaces · 02 returning to a set of attempts · 03 where an agent should stop",
+      "research": "01 CowBot · 02 Indexa · 03 Omera · 04 Taleno",
       "stack": "Rust · Tauri · SQLite · SolidJS · Vue · Python · FastAPI · LangGraph · HTML · CSS · JavaScript",
       "github": "github.com/BerryUIKI — public repositories and contributions are shown on this page.",
       "contact": "berrywahlberg@gmail.com · Shanghai, CN",
@@ -86,19 +86,27 @@
     "terminalLabel": "Open terminal: $ whoami"
   },
   "research": {
-    "title": "Selected prototypes",
-    "subtitle": "Three design questions to explore with hands-on demos. All sample data stays in your browser.",
+    "title": "Research and projects",
+    "subtitle": "Explore agent permissions, evidence in search results and image selection with local interactive prototypes.",
     "items": [
       {
         "n": "01",
-        "title": "Can an interface follow your attention?",
-        "desc": "Reading through, drafting, and checking syntax each ask for a different kind of focus. I want those shifts to feel like working on one document, not operating three separate tools.",
+        "title": "Who authorizes an agent to write a file?",
+        "desc": "In CowBot’s manual approval mode, an agent can prepare a change. Inspect the target file before allowing or rejecting the write.",
         "notesLabel": "Field note",
-        "notes": "I built a local-first desktop writing tool where reading, writing, and source views shared one document and one unsaved state; saving wrote to a temporary file before replacing the original. The lesson: getting back to your sentence after switching views matters more than another mode button.",
-        "prototype": "Writing views"
+        "notes": "The prototype separates preparing a change from applying it. Rejecting leaves the file untouched. CowBot records decisions in its audit log.",
+        "prototype": "Agent approval"
       },
       {
         "n": "02",
+        "title": "How can readers verify individual claims?",
+        "desc": "Indexa retrieves evidence from local documents. Open each citation to check the release date and scope against the original text.",
+        "notesLabel": "Field note",
+        "notes": "Citations sit beside individual claims so readers can check each source without repeating the search.",
+        "prototype": "Citations"
+      },
+      {
+        "n": "03",
         "title": "How do you return to a set of attempts?",
         "desc": "One prompt produces a set of attempts, not a single image. I want related variations to be easy to find again, compare, and keep track of.",
         "notesLabel": "Field note",
@@ -106,14 +114,15 @@
         "prototype": "Image favorites"
       },
       {
-        "n": "03",
-        "title": "Where should an agent stop?",
-        "desc": "Gathering information and helping with a quote is one job; deciding what counts as an official price is another. I want that boundary written down and enforced in data permissions.",
+        "n": "04",
+        "title": "Can an interface follow your attention?",
+        "desc": "Reading through, drafting, and checking syntax each ask for a different kind of focus. I want those shifts to feel like working on one document, not operating three separate tools.",
         "notesLabel": "Field note",
-        "notes": "I built an agent workspace for costing and quotations that separated official baselines, historical references, and market information into three layers with distinct write permissions. The agent can gather and check; it cannot silently rewrite an official price. The lesson: traceable results and a clear human decision point are worth more than full automation.",
-        "prototype": "Agent approval"
+        "notes": "I built a local-first desktop writing tool where reading, writing, and source views shared one document and one unsaved state; saving wrote to a temporary file before replacing the original. The lesson: getting back to your sentence after switching views matters more than another mode button.",
+        "prototype": "Writing views"
       }
-    ]
+    ],
+    "more": "More projects"
   },
   "demos": {
     "hint": "Local sample data. Nothing leaves this page.",
@@ -150,17 +159,33 @@
     "agent": {
       "label": "Mini agent workflow",
       "ready": "Ready",
-      "gather": "Gather sources",
-      "draft": "Prepare draft",
-      "write": "Write to records",
+      "gather": "Read task",
+      "draft": "Prepare change",
+      "write": "Write file",
       "paused": "Paused before writing",
-      "waiting": "Waiting for your approval",
+      "waiting": "→ notes.md",
       "approve": "Approve writing",
       "reject": "Reject",
-      "approved": "Approved. The draft was added to the local sample.",
+      "approved": "Approved. Simulated write complete.",
       "rejected": "Rejected. Nothing was written.",
       "step": "Step {n} of 3",
       "run": "Run workflow"
+    },
+    "evidence": {
+      "label": "Sample documents",
+      "question": "When does v1 ship and what is included?",
+      "claims": [
+        {
+          "answer": "June 12 release",
+          "source": "Project plan",
+          "body": "The v1 release moves from June 5 to June 12."
+        },
+        {
+          "answer": "Search and citations",
+          "source": "Review notes",
+          "body": "V1 includes local search and citations. Collaboration moves to the next release."
+        }
+      ]
     }
   },
   "about": {

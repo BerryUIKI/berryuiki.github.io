@@ -15,8 +15,8 @@ Dark default with a light theme toggle: a sparse dot-grid canvas, pixel-art logo
 - **Root language detection**: `/` (and `/m/`) redirects via a small inline script to a saved choice (`localStorage` key `berry-lang`), then the browser's preferred language, then English; the redirect page also lists every locale as a plain link
 - Every locale page is written entirely in its own language — headline, navigation, section labels, research directions, demos, toolboxes, principles, heatmap captions, contact, footer, and the 404 page
 - **Personal introduction, not a services page**: no availability status, process, or promises — only a contact entry point
-- **Home page sections** in order: Hero (`$ whoami` prompt that opens the terminal, paired headline on writing interfaces and agent boundaries, framed avatar portrait with a subtle tilt on fine pointers), Research (three directions, each with a question and a desensitized field note plus an interactive demo), About (biography, the real-portrait ↔ virtual-avatar switcher, GitHub stats and contribution calendar), GitHub (repository stats with count-up, active days, peak day), Toolbox (RPG-style pixel inventory: four slots, each item a `<details>` that reveals a use example), Principles, Notes (only rendered when that locale has posts), Contact (terminal-styled card with email CTA and copy button)
-- **Interactive demos** (local sample data, no network): writing — reading/writing/source tabs with a live Markdown view and saved state; collection — a small pixel-item shelf with favorites filter and keyboard navigation; agent — a paused-before-write flow with approve/reject outcomes and reset
+- **Home page sections** follow the navigation order. Hero, About, Research, Notes (when available), Contributions, Toolbox, Principles, Contact.
+- **Interactive demos** use local samples. CowBot demonstrates manual approval before a file write, Indexa links two claims to source excerpts, and Omera supports image selection. More projects contains the Taleno writing demo.
 - **GitHub contribution calendar** in the brand chart standard: 24px pitch, square corners, five pink opacity steps, hover/click/focus tooltips (Arrow keys move by day/week, Home/End), month filter buttons with totals, a status line, and an accessible summary; fits the column on desktop and touch-scrolls without a visible scrollbar on narrow screens
 - **Personalization** (all client-side, remembered in `localStorage`, all optional): light/dark theme (`berry-theme`), interface sounds **off by default** (`berry-sound`, opt-in), hideable pixel pet (`berry-pet`, rendered in the footer so it never covers content), command palette and simulated terminal, copy-email button with status feedback, Shanghai clock (`Asia/Shanghai`), reading progress bar and pixel back-to-top button, clickable logo heart (pulses while staying on the home link)
 - **Motion**: short staggered reveals (~320ms sections, 120–200ms controls), active-section nav highlight, card borders, arrow nudge on buttons, press feedback, avatar tilt ≤3° on fine pointers only; everything is disabled under `prefers-reduced-motion: reduce`; content stays readable if JavaScript fails (reveal styles only apply once JS marks elements)
@@ -98,9 +98,9 @@ The build writes the generated site to `dist/`. This directory is ignored by Git
 ### Copy and translations (i18n)
 
 - `src/i18n/locales.json` defines the locale order, URL path, `<html lang>`, `hreflang` value, full switcher label, and compact switcher label (`short`) for each language. `default` (currently `en`) is used for `x-default` and the static 404 page.
-- Each `src/i18n/<code>.json` holds all copy for that locale: `meta`, `nav`, `ui` (theme/progress/back-to-top/palette/clock/sound/pet/copy/terminal), `hero`, `research`, `demos` (writing/collection/agent), `about`, `github` (stats + `heatmap`), `toolbox` (4 slots × 2 items), `principles`, `blog`, `contact`, `footer`, `notFound`.
+- Each `src/i18n/<code>.json` holds all copy for that locale: `meta`, `nav`, `ui` (theme/progress/back-to-top/palette/clock/sound/pet/copy/terminal), `hero`, `research`, `demos` (agent/evidence/collection/writing), `about`, `github` (stats + `heatmap`), `toolbox` (4 slots × 2 items), `principles`, `blog`, `contact`, `footer`, `notFound`.
 - All seven files must keep the **same key structure**. Placeholders such as `{total}`, `{date}`, `{count}`, `{cmd}`, `{month}`, `{n}`, `{range}` must survive translation. `tests/test_site.py` compares the flattened key lists and placeholder sets, so a missing or extra key fails the build tests.
-- Localized navigation labels double as section kickers: `build_site.py` renders `// 01 <nav label>` (e.g. `// 01 Research`, `// 01 研究`). When a locale has no posts, the Notes section is omitted and Contact takes slot `// 06`; once a locale has posts, Contact is `// 07`. Renaming a `nav` key changes both the menu and the kicker, so update `ANCHORS` / `SECTION_INDEX` in `build_site.py` if an anchor id changes.
+- Localized navigation labels double as section kickers: `build_site.py` renders `// 01 <nav label>` (e.g. `// 01 About`, `// 01 关于`). When a locale has no posts, the Notes section is omitted and Contact takes slot `// 06`; once a locale has posts, Contact is `// 07`. Renaming a `nav` key changes both the menu and the kicker, so update `ANCHORS` / `SECTION_INDEX` in `build_site.py` if an anchor id changes.
 - `hero.cta1`, `hero.cta2`, and `contact.cta` must end with NBSP + `▸`; the build splits the label and the animated arrow into separate spans (`cta_label()`).
 - `contact.email` is stored per locale but must stay `berrywahlberg@gmail.com`; the contact section is the only place the site invites contact — there is no availability, process, or pricing copy.
 - The signature is `花雨琦 @BerryUIKI` in `zh` and `zh-hant`, and `BerryUIKI` in the other five locales (`footer.signature`).
@@ -108,7 +108,7 @@ The build writes the generated site to `dist/`. This directory is ignored by Git
 
 ### Content rules
 
-- Research directions describe **directions and personal field notes**, not named shipped products. Keep field notes generic and desensitized: no former project names, client names, or commercial details.
+- Link each research prototype to its public repository. Keep field notes free of private client names and commercial details.
 - Demo copy (`demos.writing.sample`, `demos.collection.items`, `demos.agent.*`) is local sample data — no real projects, clients, or network calls.
 - Do not reintroduce the old freelance positioning (availability status, "start a project", process promises) or the old project case pages.
 - The About portrait shows `src/assets/portrait.webp` (real portrait) by default and switches to `src/assets/illustration.webp` (virtual avatar) on click with a 520ms wind-driven pixel dissolve over the full-resolution destination; both are cover-cropped top-aligned into a 4:5 frame. The hero keeps `src/assets/avatar.webp`, converted from the brand poster avatar. Only `.webp` files in `src/assets/` are published.
@@ -159,7 +159,7 @@ description: 'A short summary for metadata.'
 
 `date` is the original publication date; optional `updated` records a revision without rewriting publication history. Lists sort by the most recent update, and article metadata includes both dates.
 
-Use the optional `demo` field (`writing`, `collection`, or `agent`) to link a note from its prototype. Include a return link such as `[Try the demo](/en/#demo-agent)` in the note.
+Use the optional `demo` field (`agent`, `evidence`, `collection`, or `writing`) to link a note from its prototype. Include a return link such as `[Try the demo](/en/#demo-agent)` in the note.
 
 The built-in Markdown renderer supports second-level headings, paragraphs, unordered lists, blockquotes, fenced code blocks, bold text, emphasis, inline code, external links, and root-relative internal links. Empty blog indexes use `noindex,follow` and stay out of the sitemap. Publishing the first post in a language makes its blog index indexable and adds both the index and the post to the sitemap.
 

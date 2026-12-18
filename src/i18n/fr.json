@@ -68,7 +68,7 @@
       "help": "Commandes : /whoami, /help, /about, /research, /stack, /github, /contact, /love, /life, /clear",
       "whoami": "BerryUIKI — chercheur et développeur indépendant.",
       "about": "Basé à Shanghai. Je fabrique des outils pour l'écriture, la création et la collaboration humain–IA.",
-      "research": "01 interfaces d'écriture · 02 revenir à une série d'essais · 03 où un agent devrait s'arrêter",
+      "research": "01 CowBot · 02 Indexa · 03 Omera · 04 Taleno",
       "stack": "Rust · Tauri · SQLite · SolidJS · Vue · Python · FastAPI · LangGraph · HTML · CSS · JavaScript",
       "github": "github.com/BerryUIKI — les dépôts publics et les contributions sont présentés sur cette page.",
       "contact": "berrywahlberg@gmail.com · Shanghai, CN",
@@ -86,19 +86,27 @@
     "terminalLabel": "Ouvrir le terminal : $ whoami"
   },
   "research": {
-    "title": "Prototypes choisis",
-    "subtitle": "Trois questions de conception à explorer. Les données de démonstration restent dans votre navigateur.",
+    "title": "Recherche et projets",
+    "subtitle": "Testez en local les autorisations des agents, la vérification des sources et la sélection d’images.",
     "items": [
       {
         "n": "01",
-        "title": "Une interface peut-elle suivre l'attention ?",
-        "desc": "Lire un texte, rédiger, vérifier la syntaxe demandent chacun une concentration différente. J'aimerais que ces passages donnent l'impression de travailler sur un seul document, plutôt que de manipuler trois outils séparés.",
+        "title": "Qui autorise l’écriture d’un fichier ?",
+        "desc": "En mode manuel, CowBot prépare une modification. Vérifiez le fichier cible avant d’accepter ou de refuser l’écriture.",
         "notesLabel": "Note de terrain",
-        "notes": "J'ai construit un outil d'écriture de bureau local-first où les vues lecture, écriture et source partageaient un même document et un même état non enregistré ; l'enregistrement écrivait d'abord un fichier temporaire avant de remplacer l'original. La leçon : retrouver sa phrase après avoir changé de vue compte plus qu'un bouton de mode supplémentaire.",
-        "prototype": "Vues d’écriture"
+        "notes": "La préparation et l’exécution sont séparées. Un refus laisse le fichier intact. CowBot consigne la décision dans son journal d’audit.",
+        "prototype": "Validation humaine"
       },
       {
         "n": "02",
+        "title": "Comment vérifier chaque affirmation ?",
+        "desc": "Indexa recherche des preuves dans les documents locaux. Ouvrez les citations pour vérifier la date et le contenu de la livraison.",
+        "notesLabel": "Note de terrain",
+        "notes": "Une source par affirmation permet de vérifier le texte sans relancer la recherche.",
+        "prototype": "Sources"
+      },
+      {
+        "n": "03",
         "title": "Comment revenir à une série d'essais ?",
         "desc": "Un prompt produit une série d'essais, pas une seule image. J'aimerais que les variantes liées soient faciles à retrouver, à comparer et à suivre.",
         "notesLabel": "Note de terrain",
@@ -106,14 +114,15 @@
         "prototype": "Images favorites"
       },
       {
-        "n": "03",
-        "title": "Où un agent devrait-il s'arrêter ?",
-        "desc": "Rassembler des informations et aider à préparer un devis est un travail ; décider ce qui compte comme prix officiel en est un autre. Je veux écrire cette frontière et l'appliquer dans les permissions des données.",
+        "n": "04",
+        "title": "Une interface peut-elle suivre l'attention ?",
+        "desc": "Lire un texte, rédiger, vérifier la syntaxe demandent chacun une concentration différente. J'aimerais que ces passages donnent l'impression de travailler sur un seul document, plutôt que de manipuler trois outils séparés.",
         "notesLabel": "Note de terrain",
-        "notes": "J'ai construit un espace de travail agent pour le calcul de coûts et les devis, séparant références officielles, documents historiques et informations de marché en trois couches aux droits d'écriture distincts. L'agent peut rassembler et vérifier, mais il ne peut pas réécrire en silence un prix officiel. La leçon : des résultats traçables et un point de décision humain clair valent plus qu'une automatisation complète.",
-        "prototype": "Validation humaine"
+        "notes": "J'ai construit un outil d'écriture de bureau local-first où les vues lecture, écriture et source partageaient un même document et un même état non enregistré ; l'enregistrement écrivait d'abord un fichier temporaire avant de remplacer l'original. La leçon : retrouver sa phrase après avoir changé de vue compte plus qu'un bouton de mode supplémentaire.",
+        "prototype": "Vues d’écriture"
       }
-    ]
+    ],
+    "more": "Autres projets"
   },
   "demos": {
     "hint": "Données d'exemple locales. Rien ne quitte cette page.",
@@ -150,17 +159,33 @@
     "agent": {
       "label": "Mini workflow d'agent",
       "ready": "Prêt",
-      "gather": "Rassembler les sources",
-      "draft": "Préparer un brouillon",
-      "write": "Écrire dans les registres",
+      "gather": "Lire la tâche",
+      "draft": "Préparer la modification",
+      "write": "Écrire le fichier",
       "paused": "En pause avant l'écriture",
-      "waiting": "En attente de votre accord",
+      "waiting": "→ notes.md",
       "approve": "Approuver l'écriture",
       "reject": "Refuser",
-      "approved": "Approuvé. Le brouillon a été ajouté à l'exemple local.",
+      "approved": "Écriture simulée approuvée.",
       "rejected": "Refusé. Rien n'a été écrit.",
       "step": "Étape {n} sur 3",
       "run": "Lancer le workflow"
+    },
+    "evidence": {
+      "label": "Documents exemples",
+      "question": "Quand sort la V1 et que propose-t-elle ?",
+      "claims": [
+        {
+          "answer": "Sortie le 12 juin",
+          "source": "Planning",
+          "body": "La sortie de la V1 passe du 5 au 12 juin."
+        },
+        {
+          "answer": "Recherche et citations",
+          "source": "Compte rendu",
+          "body": "La V1 inclut la recherche locale et les citations. La collaboration viendra plus tard."
+        }
+      ]
     }
   },
   "about": {

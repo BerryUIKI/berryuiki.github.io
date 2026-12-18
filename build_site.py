@@ -293,7 +293,7 @@ def render_demo_agent(locale: str) -> str:
   <div class="agent-feedback">
     <p class="agent-note" data-agent-note aria-live="polite"></p>
     <div class="agent-trace" aria-hidden="true" hidden>
-      <code><b>await</b> quote.write(<i>draft</i>);</code>
+      <code><b>await</b> write(<i>"notes.md"</i>);</code>
       <code><i>✓</i> local.commit() <i>→ OK</i></code>
     </div>
   </div>
@@ -306,21 +306,38 @@ def render_demo_agent(locale: str) -> str:
 </div>"""
 
 
+def render_demo_evidence(locale: str) -> str:
+    example = T[locale]["demos"]["evidence"]
+    claims = "".join(
+        f'<details><summary>{esc(c["answer"])} <span>[{i}]</span></summary>'
+        f'<blockquote><strong>{esc(c["source"])}</strong> · {esc(c["body"])}</blockquote></details>'
+        for i, c in enumerate(example["claims"], 1)
+    )
+    return f"""
+<div class="demo demo--evidence" data-demo="evidence">
+  <div class="demo__bar">{esc(example["label"])} <span class="demo__status">Indexa</span></div>
+  <p>{esc(example["question"])}</p>
+  {claims}
+</div>"""
+
+
 def render_research(locale: str, posts: list) -> str:
     t = T[locale]
     r = t["research"]
     demos = {
-        "writing": ("Taleno", render_demo_writing),
+        "agent": ("CowBot", render_demo_agent),
+        "evidence": ("Indexa", render_demo_evidence),
         "collection": ("Omera", render_demo_collection),
-        "agent": ("Axiara", render_demo_agent),
+        "writing": ("Taleno", render_demo_writing),
     }
     links, cards = [], []
     if len(demos) != len(r["items"]):
         raise ValueError(f"Missing prototype translation for {locale}")
     for (key, (project, render_demo)), item in zip(demos.items(), r["items"]):
-        links.append(
-            f'<a href="#demo-{key}"><span>{esc(item["n"])} ↘</span>{esc(item["prototype"])}</a>'
-        )
+        if len(cards) < 3:
+            links.append(
+                f'<a href="#demo-{key}"><span>{esc(item["n"])} ↘</span>{project}</a>'
+            )
         related = "".join(
             f'<a class="case-link" href="{locale_path(locale, "/blog/" + post["slug"] + "/")}">{esc(post["title"])} →</a>'
             for post in posts if post["lang"] == locale and post.get("demo") == key
@@ -348,7 +365,11 @@ def render_research(locale: str, posts: list) -> str:
       <p class="section-sub">{esc(r["subtitle"])}</p>
     </div>
     <nav class="prototype-links" aria-label="{esc_attr(r["title"])}">{"".join(links)}</nav>
-    <div class="directions-grid">{"".join(cards)}</div>
+    <div class="directions-grid">{"".join(cards[:3])}</div>
+    <details class="more-projects">
+      <summary>{esc(r["more"])} · Taleno</summary>
+      <div class="directions-grid">{"".join(cards[3:])}</div>
+    </details>
   </div>
 </section>"""
 

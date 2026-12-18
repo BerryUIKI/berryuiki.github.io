@@ -68,7 +68,7 @@
       "help": "Befehle: /whoami, /help, /about, /research, /stack, /github, /contact, /love, /life, /clear",
       "whoami": "BerryUIKI — unabhängiger Forscher und Entwickler.",
       "about": "In Shanghai zu Hause. Ich baue Werkzeuge fürs Schreiben, kreatives Arbeiten und die Mensch-KI-Zusammenarbeit.",
-      "research": "01 Schreiboberflächen · 02 zurück zu einer Gruppe von Versuchen · 03 wo ein Agent anhalten sollte",
+      "research": "01 CowBot · 02 Indexa · 03 Omera · 04 Taleno",
       "stack": "Rust · Tauri · SQLite · SolidJS · Vue · Python · FastAPI · LangGraph · HTML · CSS · JavaScript",
       "github": "github.com/BerryUIKI — öffentliche Repositories und Beiträge werden auf dieser Seite gezeigt.",
       "contact": "berrywahlberg@gmail.com · Shanghai, CN",
@@ -86,19 +86,27 @@
     "terminalLabel": "Terminal öffnen: $ whoami"
   },
   "research": {
-    "title": "Ausgewählte Prototypen",
-    "subtitle": "Drei Gestaltungsfragen zum Ausprobieren. Alle Beispieldaten bleiben im Browser.",
+    "title": "Forschung und Projekte",
+    "subtitle": "Lokale Prototypen zeigen die Freigabe von Aktionen, Quellenbelege und Bildauswahl.",
     "items": [
       {
         "n": "01",
-        "title": "Kann eine Oberfläche der Aufmerksamkeit folgen?",
-        "desc": "Lesen, Entwerfen und Syntaxprüfung verlangen unterschiedliche Konzentration. Ich möchte, dass diese Wechsel sich anfühlen wie die Arbeit an einem Dokument – nicht wie der Wechsel zwischen drei getrennten Werkzeugen.",
+        "title": "Wer erlaubt den Schreibzugriff?",
+        "desc": "Im manuellen Modus von CowBot bereitet der Agent eine Änderung vor. Prüfe die Zieldatei und erlaube oder verweigere den Schreibzugriff.",
         "notesLabel": "Praxisnotiz",
-        "notes": "Ich habe ein lokal-first Desktop-Schreibwerkzeug gebaut, in dem Lese-, Schreib- und Quellansicht sich ein Dokument und einen ungespeicherten Zustand teilen; beim Speichern wird zuerst in eine temporäre Datei geschrieben und dann das Original ersetzt. Die Lehre: Nach dem Ansichtswechsel wieder beim eigenen Satz anzukommen ist wichtiger als noch eine Modus-Schaltfläche.",
-        "prototype": "Schreibansichten"
+        "notes": "Vorbereitung und Ausführung sind getrennt. Bei Ablehnung bleibt die Datei unverändert. CowBot protokolliert die Entscheidung.",
+        "prototype": "Freigabe für Agenten"
       },
       {
         "n": "02",
+        "title": "Wie lassen sich Aussagen prüfen?",
+        "desc": "Indexa durchsucht lokale Dokumente. Öffne die Belege und prüfe Termin und Umfang der Veröffentlichung.",
+        "notesLabel": "Praxisnotiz",
+        "notes": "Jede Aussage erhält einen eigenen Beleg. So lässt sie sich direkt mit der Quelle vergleichen.",
+        "prototype": "Quellen"
+      },
+      {
+        "n": "03",
         "title": "Wie kehrt man zu einer Gruppe von Versuchen zurück?",
         "desc": "Ein Prompt erzeugt eine Gruppe von Versuchen, nicht ein einzelnes Bild. Verwandte Varianten sollen wieder auffindbar, vergleichbar und nachverfolgbar sein.",
         "notesLabel": "Praxisnotiz",
@@ -106,14 +114,15 @@
         "prototype": "Bildfavoriten"
       },
       {
-        "n": "03",
-        "title": "Wo sollte ein Agent anhalten?",
-        "desc": "Informationen sammeln und ein Angebot vorbereiten ist das eine; zu entscheiden, was als offizieller Preis gilt, das andere. Diese Grenze möchte ich aufschreiben und in Datenrechten durchsetzen.",
+        "n": "04",
+        "title": "Kann eine Oberfläche der Aufmerksamkeit folgen?",
+        "desc": "Lesen, Entwerfen und Syntaxprüfung verlangen unterschiedliche Konzentration. Ich möchte, dass diese Wechsel sich anfühlen wie die Arbeit an einem Dokument – nicht wie der Wechsel zwischen drei getrennten Werkzeugen.",
         "notesLabel": "Praxisnotiz",
-        "notes": "Ich habe eine Agent-Arbeitsumgebung für Kostenabfragen und Angebote gebaut, die offizielle Grundlagen, historische Referenzen und Marktinformationen in drei Schichten mit unterschiedlichen Schreibrechten trennt. Der Agent darf sammeln und prüfen, aber keinen offiziellen Preis still überschreiben. Die Lehre: Nachvollziehbare Ergebnisse und ein klarer menschlicher Entscheidungspunkt sind mehr wert als volle Automatisierung.",
-        "prototype": "Freigabe für Agenten"
+        "notes": "Ich habe ein lokal-first Desktop-Schreibwerkzeug gebaut, in dem Lese-, Schreib- und Quellansicht sich ein Dokument und einen ungespeicherten Zustand teilen; beim Speichern wird zuerst in eine temporäre Datei geschrieben und dann das Original ersetzt. Die Lehre: Nach dem Ansichtswechsel wieder beim eigenen Satz anzukommen ist wichtiger als noch eine Modus-Schaltfläche.",
+        "prototype": "Schreibansichten"
       }
-    ]
+    ],
+    "more": "Weitere Projekte"
   },
   "demos": {
     "hint": "Lokale Beispieldaten. Nichts verlässt diese Seite.",
@@ -150,17 +159,33 @@
     "agent": {
       "label": "Mini-Agent-Workflow",
       "ready": "Bereit",
-      "gather": "Quellen sammeln",
-      "draft": "Entwurf vorbereiten",
-      "write": "In Datensätze schreiben",
+      "gather": "Aufgabe lesen",
+      "draft": "Änderung planen",
+      "write": "Datei schreiben",
       "paused": "Vor dem Schreiben pausiert",
-      "waiting": "Wartet auf deine Freigabe",
+      "waiting": "→ notes.md",
       "approve": "Schreiben freigeben",
       "reject": "Ablehnen",
-      "approved": "Freigegeben. Der Entwurf wurde dem lokalen Beispiel hinzugefügt.",
+      "approved": "Genehmigt. Schreibvorgang simuliert.",
       "rejected": "Abgelehnt. Es wurde nichts geschrieben.",
       "step": "Schritt {n} von 3",
       "run": "Workflow starten"
+    },
+    "evidence": {
+      "label": "Beispieldokumente",
+      "question": "Wann erscheint V1 und was enthält sie?",
+      "claims": [
+        {
+          "answer": "Am 12. Juni",
+          "source": "Projektplan",
+          "body": "Der Start von V1 verschiebt sich vom 5. auf den 12. Juni."
+        },
+        {
+          "answer": "Suche und Zitate",
+          "source": "Protokoll",
+          "body": "V1 bietet lokale Suche und Zitate. Teamfunktionen folgen später."
+        }
+      ]
     }
   },
   "about": {
