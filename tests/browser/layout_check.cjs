@@ -40,6 +40,10 @@ async function main() {
       const result = await page.evaluate(() => {
         const problems = [];
         const vw = innerWidth;
+        // Measure layout after the introduction animation has settled.
+        for (const animation of document.querySelector("#about").getAnimations({ subtree: true })) {
+          if (animation.effect.getTiming().iterations === 1) animation.finish();
+        }
         const about = document.querySelector(".about-grid").getBoundingClientRect();
         const copy = document.querySelector(".about-text").getBoundingClientRect();
         const portrait = document.querySelector(".about-portrait").getBoundingClientRect();
@@ -116,8 +120,11 @@ async function main() {
   if (Math.abs(before.y - after.y) > 1) failures.push("approval moved the controls");
   await page.click("#demo-agent [data-demo-reset]");
   if (await trace.isVisible()) failures.push("reset retained the approval trace");
-  await page.click('#demo-agent .case-link[href="/zh/blog/agent-approval/"]');
-  await page.click('.blog-post a[href="/zh/#demo-agent"]');
+  await page.click(".demo--evidence details:first-of-type summary");
+  if (!await page.locator("#demo-evidence blockquote").first().isVisible()) failures.push("missing source");
+  await page.goto("http://localhost/zh/#demo-writing");
+  await page.locator("#demo-writing").waitFor({ state: "visible", timeout: 3000 });
+  await page.goto("http://localhost/zh/#demo-agent");
   await page.waitForTimeout(150);
   const href = await page.evaluate(() => {
     const r = document.querySelector('.lang-switch a[data-lang="en"]');

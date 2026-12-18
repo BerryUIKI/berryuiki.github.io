@@ -49,10 +49,10 @@ T = {code: json.loads((I18N_SRC / f"{code}.json").read_text(encoding="utf-8")) f
 GITHUB_SNAPSHOT = json.loads((SRC / "content" / "github-public.json").read_text(encoding="utf-8"))
 CONTRIBUTIONS = load_snapshot()
 
-# Section order: Hero, Research, About, GitHub, Toolbox, Principles, Notes, Contact.
+# Section order: Hero, About, Research, Notes, Contributions, Toolbox, Principles, Contact.
 # Notes is hidden (and removed from navigation) until posts exist.
-ANCHORS = ["research", "about", "github", "toolbox", "principles", "notes", "contact"]
-SECTION_INDEX = {"research": 1, "about": 2, "github": 3, "toolbox": 4, "principles": 5, "notes": 6, "contact": 7}
+ANCHORS = ["about", "research", "notes", "github", "toolbox", "principles", "contact"]
+SECTION_INDEX = {anchor: i for i, anchor in enumerate(ANCHORS, 1)}
 
 # Brand guide chart standard: heatmap on a 24px pitch, square corners.
 HEAT_X0, HEAT_Y0 = 36, 30
@@ -293,7 +293,7 @@ def render_demo_agent(locale: str) -> str:
   <div class="agent-feedback">
     <p class="agent-note" data-agent-note aria-live="polite"></p>
     <div class="agent-trace" aria-hidden="true" hidden>
-      <code><b>await</b> quote.write(<i>draft</i>);</code>
+      <code><b>await</b> write(<i>"notes.md"</i>);</code>
       <code><i>✓</i> local.commit() <i>→ OK</i></code>
     </div>
   </div>
@@ -306,21 +306,38 @@ def render_demo_agent(locale: str) -> str:
 </div>"""
 
 
+def render_demo_evidence(locale: str) -> str:
+    example = T[locale]["demos"]["evidence"]
+    claims = "".join(
+        f'<details><summary>{esc(c["answer"])} <span>[{i}]</span></summary>'
+        f'<blockquote><strong>{esc(c["source"])}</strong> · {esc(c["body"])}</blockquote></details>'
+        for i, c in enumerate(example["claims"], 1)
+    )
+    return f"""
+<div class="demo demo--evidence" data-demo="evidence">
+  <div class="demo__bar">{esc(example["label"])} <span class="demo__status">Indexa</span></div>
+  <p>{esc(example["question"])}</p>
+  {claims}
+</div>"""
+
+
 def render_research(locale: str, posts: list) -> str:
     t = T[locale]
     r = t["research"]
     demos = {
-        "writing": ("Taleno", render_demo_writing),
+        "agent": ("CowBot", render_demo_agent),
+        "evidence": ("Indexa", render_demo_evidence),
         "collection": ("Omera", render_demo_collection),
-        "agent": ("Axiara", render_demo_agent),
+        "writing": ("Taleno", render_demo_writing),
     }
     links, cards = [], []
     if len(demos) != len(r["items"]):
         raise ValueError(f"Missing prototype translation for {locale}")
     for (key, (project, render_demo)), item in zip(demos.items(), r["items"]):
-        links.append(
-            f'<a href="#demo-{key}"><span>{esc(item["n"])} ↘</span>{esc(item["prototype"])}</a>'
-        )
+        if len(cards) < 3:
+            links.append(
+                f'<a href="#demo-{key}"><span>{esc(item["n"])} ↘</span>{project}</a>'
+            )
         related = "".join(
             f'<a class="case-link" href="{locale_path(locale, "/blog/" + post["slug"] + "/")}">{esc(post["title"])} →</a>'
             for post in posts if post["lang"] == locale and post.get("demo") == key
@@ -348,7 +365,11 @@ def render_research(locale: str, posts: list) -> str:
       <p class="section-sub">{esc(r["subtitle"])}</p>
     </div>
     <nav class="prototype-links" aria-label="{esc_attr(r["title"])}">{"".join(links)}</nav>
-    <div class="directions-grid">{"".join(cards)}</div>
+    <div class="directions-grid">{"".join(cards[:3])}</div>
+    <details class="more-projects">
+      <summary>{esc(r["more"])} · Taleno</summary>
+      <div class="directions-grid">{"".join(cards[3:])}</div>
+    </details>
   </div>
 </section>"""
 
@@ -454,7 +475,7 @@ def render_contributions(locale: str) -> str:
 })}</script>'''
 
 
-def render_github(locale: str) -> str:
+def render_github(locale: str, anchors: list) -> str:
     t = T[locale]
     g = t["github"]
     repositories = GITHUB_SNAPSHOT["repositories"]
@@ -481,7 +502,7 @@ def render_github(locale: str) -> str:
 <section class="section" id="github">
   <div class="container">
     <div class="section-head" data-reveal>
-      <p class="section-kicker">{esc(kicker(SECTION_INDEX["github"], "github", t))}</p>
+      <p class="section-kicker">{esc(kicker(anchors.index("github") + 1, "github", t))}</p>
       <h2 class="section-title">{esc(g["title"])}</h2>
       <p class="section-sub">{esc(g["subtitle"])}</p>
     </div>
@@ -493,7 +514,7 @@ def render_github(locale: str) -> str:
 </section>"""
 
 
-def render_toolbox(locale: str) -> str:
+def render_toolbox(locale: str, anchors: list) -> str:
     t = T[locale]
     tb = t["toolbox"]
     slot_names = ["desktop", "editing", "agents", "web"]
@@ -514,7 +535,7 @@ def render_toolbox(locale: str) -> str:
 <section class="section" id="toolbox">
   <div class="container">
     <div class="section-head" data-reveal>
-      <p class="section-kicker">{esc(kicker(SECTION_INDEX["toolbox"], "toolbox", t))}</p>
+      <p class="section-kicker">{esc(kicker(anchors.index("toolbox") + 1, "toolbox", t))}</p>
       <h2 class="section-title">{esc(tb["title"])}</h2>
       <p class="section-sub">{esc(tb["subtitle"])}</p>
     </div>
@@ -524,7 +545,7 @@ def render_toolbox(locale: str) -> str:
 </section>"""
 
 
-def render_principles(locale: str) -> str:
+def render_principles(locale: str, anchors: list) -> str:
     t = T[locale]
     p = t["principles"]
     rows = "".join(
@@ -537,7 +558,7 @@ def render_principles(locale: str) -> str:
 <section class="section" id="principles">
   <div class="container">
     <div class="section-head" data-reveal>
-      <p class="section-kicker">{esc(kicker(SECTION_INDEX["principles"], "principles", t))}</p>
+      <p class="section-kicker">{esc(kicker(anchors.index("principles") + 1, "principles", t))}</p>
       <h2 class="section-title">{esc(p["title"])}</h2>
       <p class="section-sub">{esc(p["subtitle"])}</p>
     </div>
@@ -961,12 +982,12 @@ def render_home(locale: str, posts: list) -> str:
         render_nav(locale, anchors=anchors)
         + '<main id="main-content">'
         + render_hero(locale)
-        + render_research(locale, posts)
         + render_about(locale)
-        + render_github(locale)
-        + render_toolbox(locale)
-        + render_principles(locale)
+        + render_research(locale, posts)
         + render_notes_preview(locale, posts)
+        + render_github(locale, anchors)
+        + render_toolbox(locale, anchors)
+        + render_principles(locale, anchors)
         + render_contact(locale, posts)
         + "</main>"
         + render_footer(locale, anchors)

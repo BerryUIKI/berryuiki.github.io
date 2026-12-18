@@ -170,10 +170,10 @@ class SiteTests(unittest.TestCase):
 
     def test_home_sections_follow_the_pixel_lab_structure(self):
         for code in self.codes:
-            expected = ["research", "about", "github", "toolbox", "principles"]
+            expected = ["about", "research"]
             if code in self.published:
                 expected.append("notes")
-            expected.append("contact")
+            expected.extend(["github", "toolbox", "principles", "contact"])
             route = self.home(code)
             page = self.pages[route]
             source = self.sources[route]
@@ -214,7 +214,7 @@ class SiteTests(unittest.TestCase):
             self.assertEqual(person["@id"], "https://berryuiki.com/#person")
             self.assertTrue(person["knowsAbout"])
             self.assertTrue((self.dist / urlsplit(person["image"]).path.lstrip("/")).is_file())
-            for key in ("writing", "collection", "agent"):
+            for key in ("agent", "evidence", "collection"):
                 self.assertIn("#demo-" + key, home.links)
         for post in self.posts:
             base = self.home(post["lang"])
@@ -282,7 +282,7 @@ class SiteTests(unittest.TestCase):
     def test_prototypes_link_to_their_public_repositories(self):
         for code in self.codes:
             home = self.sources[self.home(code)]
-            for key, repo in (("writing", "Taleno"), ("collection", "Omera"), ("agent", "Axiara")):
+            for key, repo in (("writing", "Taleno"), ("collection", "Omera"), ("agent", "CowBot"), ("evidence", "Indexa")):
                 card = home.split(f'id="demo-{key}"', 1)[1].split("</article>", 1)[0]
                 self.assertIn(f'href="https://github.com/BerryUIKI/{repo}"', card)
 
@@ -334,7 +334,7 @@ class SiteTests(unittest.TestCase):
             self.assertIn('id="notes"', zh_home)
             self.assertIn('/zh/#notes', zh_home)
             self.assertIn("第一篇笔记", zh_home)
-            self.assertIn("// 06 笔记", zh_home)
+            self.assertIn("// 03 笔记", zh_home)
             self.assertIn("// 07 联系", zh_home)
             en_home = (Path(dist_dir) / "en" / "index.html").read_text(encoding="utf-8")
             self.assertNotIn('id="notes"', en_home)
