@@ -49,10 +49,10 @@ T = {code: json.loads((I18N_SRC / f"{code}.json").read_text(encoding="utf-8")) f
 GITHUB_SNAPSHOT = json.loads((SRC / "content" / "github-public.json").read_text(encoding="utf-8"))
 CONTRIBUTIONS = load_snapshot()
 
-# Section order: Hero, Research, About, GitHub, Toolbox, Principles, Notes, Contact.
+# Section order: Hero, About, Research, Notes, Contributions, Toolbox, Principles, Contact.
 # Notes is hidden (and removed from navigation) until posts exist.
-ANCHORS = ["research", "about", "github", "toolbox", "principles", "notes", "contact"]
-SECTION_INDEX = {"research": 1, "about": 2, "github": 3, "toolbox": 4, "principles": 5, "notes": 6, "contact": 7}
+ANCHORS = ["about", "research", "notes", "github", "toolbox", "principles", "contact"]
+SECTION_INDEX = {anchor: i for i, anchor in enumerate(ANCHORS, 1)}
 
 # Brand guide chart standard: heatmap on a 24px pitch, square corners.
 HEAT_X0, HEAT_Y0 = 36, 30
@@ -454,7 +454,7 @@ def render_contributions(locale: str) -> str:
 })}</script>'''
 
 
-def render_github(locale: str) -> str:
+def render_github(locale: str, anchors: list) -> str:
     t = T[locale]
     g = t["github"]
     repositories = GITHUB_SNAPSHOT["repositories"]
@@ -481,7 +481,7 @@ def render_github(locale: str) -> str:
 <section class="section" id="github">
   <div class="container">
     <div class="section-head" data-reveal>
-      <p class="section-kicker">{esc(kicker(SECTION_INDEX["github"], "github", t))}</p>
+      <p class="section-kicker">{esc(kicker(anchors.index("github") + 1, "github", t))}</p>
       <h2 class="section-title">{esc(g["title"])}</h2>
       <p class="section-sub">{esc(g["subtitle"])}</p>
     </div>
@@ -493,7 +493,7 @@ def render_github(locale: str) -> str:
 </section>"""
 
 
-def render_toolbox(locale: str) -> str:
+def render_toolbox(locale: str, anchors: list) -> str:
     t = T[locale]
     tb = t["toolbox"]
     slot_names = ["desktop", "editing", "agents", "web"]
@@ -514,7 +514,7 @@ def render_toolbox(locale: str) -> str:
 <section class="section" id="toolbox">
   <div class="container">
     <div class="section-head" data-reveal>
-      <p class="section-kicker">{esc(kicker(SECTION_INDEX["toolbox"], "toolbox", t))}</p>
+      <p class="section-kicker">{esc(kicker(anchors.index("toolbox") + 1, "toolbox", t))}</p>
       <h2 class="section-title">{esc(tb["title"])}</h2>
       <p class="section-sub">{esc(tb["subtitle"])}</p>
     </div>
@@ -524,7 +524,7 @@ def render_toolbox(locale: str) -> str:
 </section>"""
 
 
-def render_principles(locale: str) -> str:
+def render_principles(locale: str, anchors: list) -> str:
     t = T[locale]
     p = t["principles"]
     rows = "".join(
@@ -537,7 +537,7 @@ def render_principles(locale: str) -> str:
 <section class="section" id="principles">
   <div class="container">
     <div class="section-head" data-reveal>
-      <p class="section-kicker">{esc(kicker(SECTION_INDEX["principles"], "principles", t))}</p>
+      <p class="section-kicker">{esc(kicker(anchors.index("principles") + 1, "principles", t))}</p>
       <h2 class="section-title">{esc(p["title"])}</h2>
       <p class="section-sub">{esc(p["subtitle"])}</p>
     </div>
@@ -961,12 +961,12 @@ def render_home(locale: str, posts: list) -> str:
         render_nav(locale, anchors=anchors)
         + '<main id="main-content">'
         + render_hero(locale)
-        + render_research(locale, posts)
         + render_about(locale)
-        + render_github(locale)
-        + render_toolbox(locale)
-        + render_principles(locale)
+        + render_research(locale, posts)
         + render_notes_preview(locale, posts)
+        + render_github(locale, anchors)
+        + render_toolbox(locale, anchors)
+        + render_principles(locale, anchors)
         + render_contact(locale, posts)
         + "</main>"
         + render_footer(locale, anchors)

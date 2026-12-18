@@ -170,10 +170,10 @@ class SiteTests(unittest.TestCase):
 
     def test_home_sections_follow_the_pixel_lab_structure(self):
         for code in self.codes:
-            expected = ["research", "about", "github", "toolbox", "principles"]
+            expected = ["about", "research"]
             if code in self.published:
                 expected.append("notes")
-            expected.append("contact")
+            expected.extend(["github", "toolbox", "principles", "contact"])
             route = self.home(code)
             page = self.pages[route]
             source = self.sources[route]
@@ -334,7 +334,7 @@ class SiteTests(unittest.TestCase):
             self.assertIn('id="notes"', zh_home)
             self.assertIn('/zh/#notes', zh_home)
             self.assertIn("第一篇笔记", zh_home)
-            self.assertIn("// 06 笔记", zh_home)
+            self.assertIn("// 03 笔记", zh_home)
             self.assertIn("// 07 联系", zh_home)
             en_home = (Path(dist_dir) / "en" / "index.html").read_text(encoding="utf-8")
             self.assertNotIn('id="notes"', en_home)
