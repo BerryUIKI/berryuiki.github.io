@@ -146,8 +146,12 @@ class SiteTests(unittest.TestCase):
             self.assertIn(f'alt="{esc(t["about"]["portraitAlt"])}"', hero, code)
             self.assertIn('width="720" height="720"', hero, code)
             self.assertIn(esc(hero_copy["eyebrow"]), hero, code)
-            self.assertIn(esc(hero_copy["title1"]), hero, code)
-            self.assertIn(esc(hero_copy["title2"]), hero, code)
+            self.assertIn(esc(hero_copy["title"]), hero, code)
+            if code in ("zh", "zh-hant"):
+                self.assertIn('花雨琦 <span>@BerryUIKI</span>', hero)
+            else:
+                self.assertIn('<span>BerryUIKI</span>', hero)
+                self.assertNotIn('花雨琦', source)
             self.assertIn(esc(hero_copy["subtitle"]), hero, code)
             self.assertIn(esc(hero_copy["subtitle2"]), hero, code)
             self.assertIn(esc(cta_text(hero_copy["cta1"])), hero, code)
@@ -155,16 +159,17 @@ class SiteTests(unittest.TestCase):
             self.assertIn(f'href="/{site.LOCALE_BY_CODE[code]["path"]}/#research"', hero)
             self.assertIn(f'href="/{site.LOCALE_BY_CODE[code]["path"]}/#contact"', hero)
             self.assertIn("data-open-terminal", hero, code)
-            self.assertIn("data-clock", hero, code)
+            self.assertNotIn("data-clock", source, code)
+            self.assertNotIn("UTC+8:00", source, code)
 
     def test_hero_copy_follows_approved_researcher_direction(self):
         zh = site.T["zh"]["hero"]
-        self.assertEqual((zh["title1"], zh["title2"]), ("写作界面", "与 Agent 的边界"))
+        self.assertEqual(zh["title"], "探索智能与创造力的交汇")
         self.assertEqual(zh["subtitle"], "Researcher & Intelligent Systems Architect")
-        self.assertEqual(zh["subtitle"] + "\n" + zh["subtitle2"], site.T["zh"]["meta"]["description"])
-        self.assertEqual(cta_text(zh["cta1"]), "体验交互演示")
+        self.assertIn("面向知识与创作", zh["subtitle2"])
+        self.assertEqual(cta_text(zh["cta1"]), "探索研究项目")
         en = site.T["en"]["hero"]
-        self.assertEqual((en["title1"], en["title2"]), ("Writing interfaces,", "and agent boundaries."))
+        self.assertEqual(en["title"], "Where Intelligence Meets Creativity")
         for code in self.codes:
             self.assertNotIn("能跟着注意力走", json.dumps(site.T[code]["hero"], ensure_ascii=False), code)
 
@@ -252,7 +257,7 @@ class SiteTests(unittest.TestCase):
             source = self.sources[self.home(code)]
             for hook in ("scroll-progress", "data-back-to-top", "data-palette", "data-terminal",
                          "data-pet", "data-copy-email", "data-theme-toggle", "data-sound-toggle",
-                         "data-open-terminal", "data-clock", "data-tilt", "logo-heart"):
+                         "data-open-terminal", "data-tilt", "logo-heart"):
                 self.assertIn(hook, source, (code, hook))
             payload = source.split('<script type="application/json" id="site-i18n">', 1)[1].split("</script>", 1)[0]
             payload = payload.replace("<\\/", "</")
@@ -453,7 +458,7 @@ class SiteTests(unittest.TestCase):
         for snippet in ("data-theme-toggle", "IntersectionObserver", "requestAnimationFrame",
                         "el.animate", "prefers-reduced-motion: reduce", "berry-theme",
                         "berry-sound", "berry-pet", "data-palette", "data-terminal",
-                        "navigator.clipboard", "execCommand('copy')", "Asia/Shanghai",
+                        "navigator.clipboard", "execCommand('copy')",
                         "aria-pressed"):
             self.assertIn(snippet, self.site_js)
         self.assertIn("@view-transition", self.sources[self.home("en")])

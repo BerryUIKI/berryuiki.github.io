@@ -153,21 +153,6 @@
       });
     }
 
-    // ---------- Shanghai clock (E5) ----------
-    var clockEl = document.querySelector('[data-clock-time]');
-    function tickClock() {
-      if (!clockEl) return;
-      try {
-        var formatted = new Intl.DateTimeFormat(lang, {
-          timeZone: 'Asia/Shanghai', hour: '2-digit', minute: '2-digit', hour12: false
-        }).format(new Date());
-        clockEl.textContent = formatted;
-        clockEl.setAttribute('datetime', new Date().toISOString());
-      } catch (e) {}
-    }
-    tickClock();
-    setInterval(tickClock, 20000);
-
     // ---------- Logo pixel heart (E6) ----------
     var logo = document.querySelector('.global-nav__logo');
     if (logo) {

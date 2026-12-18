@@ -18,7 +18,7 @@ Dark default with a light theme toggle: a sparse dot-grid canvas, pixel-art logo
 - **Home page sections** follow the navigation order. Hero, About, Research, Notes (when available), Contributions, Toolbox, Principles, Contact.
 - **Interactive demos** use local samples. CowBot demonstrates manual approval before a file write, Indexa links two claims to source excerpts, and Omera supports image selection. More projects contains the Taleno writing demo.
 - **GitHub contribution calendar** in the brand chart standard: 24px pitch, square corners, five pink opacity steps, hover/click/focus tooltips (Arrow keys move by day/week, Home/End), month filter buttons with totals, a status line, and an accessible summary; fits the column on desktop and touch-scrolls without a visible scrollbar on narrow screens
-- **Personalization** (all client-side, remembered in `localStorage`, all optional): light/dark theme (`berry-theme`), interface sounds **off by default** (`berry-sound`, opt-in), hideable pixel pet (`berry-pet`, rendered in the footer so it never covers content), command palette and simulated terminal, copy-email button with status feedback, Shanghai clock (`Asia/Shanghai`), reading progress bar and pixel back-to-top button, clickable logo heart (pulses while staying on the home link)
+- **Personalization** (all client-side, remembered in `localStorage`, all optional): light/dark theme (`berry-theme`), interface sounds **off by default** (`berry-sound`, opt-in), hideable pixel pet (`berry-pet`, rendered in the footer so it never covers content), command palette and simulated terminal, copy-email button with status feedback, reading progress bar and pixel back-to-top button, clickable logo heart (pulses while staying on the home link)
 - **Motion**: short staggered reveals (~320ms sections, 120–200ms controls), active-section nav highlight, card borders, arrow nudge on buttons, press feedback, avatar tilt ≤3° on fine pointers only; everything is disabled under `prefers-reduced-motion: reduce`; content stays readable if JavaScript fails (reveal styles only apply once JS marks elements)
 - **Commands and search** — Press `/` outside an editor to open the palette in command mode, or `Ctrl/⌘ K` for search. Both the palette and the Hero terminal accept English slash prefixes in every locale. Use ↑/↓ and Enter or click a result. Search without a slash matches localized labels, section text in the palette and answers in the terminal. Palette commands include section IDs, `/copy`, `/theme`, `/sound`, `/pet` and `/terminal`. The terminal supports `/whoami`, `/help`, `/about`, `/research`, `/stack`, `/github`, `/contact`, `/love`, `/life` (30 generations of Conway’s Game of Life) and `/clear`.
 - **Pixel details**: pixel-art favicon, a pixel hand on toolbox items and the pet toggle for fine pointers only, and an original pixel-art 404 page linking to all seven locale home pages
@@ -83,7 +83,7 @@ The build writes the generated site to `dist/`. This directory is ignored by Git
 │   │   ├── en.json … fr.json     # One copy file per locale, identical key structure
 │   ├── motion.js                 # Hero particles, decorative scroll movement and card edges
 │   ├── portrait.js               # About portrait / avatar switcher (particles)
-│   ├── site.js                   # Theme, sound, pet, palette, terminal, demos, heatmap, clock, copy, progress…
+│   ├── site.js                   # Theme, sound, pet, palette, terminal, demos, heatmap, copy, progress…
 │   ├── styles/
 │   │   └── global.css            # Shared responsive design system (Pixel Lab)
 │   └── fonts/                    # Original TTF and license for WOFF2 conversion
@@ -98,13 +98,13 @@ The build writes the generated site to `dist/`. This directory is ignored by Git
 ### Copy and translations (i18n)
 
 - `src/i18n/locales.json` defines the locale order, URL path, `<html lang>`, `hreflang` value, full switcher label, and compact switcher label (`short`) for each language. `default` (currently `en`) is used for `x-default` and the static 404 page.
-- Each `src/i18n/<code>.json` holds all copy for that locale: `meta`, `nav`, `ui` (theme/progress/back-to-top/palette/clock/sound/pet/copy/terminal), `hero`, `research`, `demos` (agent/evidence/collection/writing), `about`, `github` (stats + `heatmap`), `toolbox` (4 slots × 2 items), `principles`, `blog`, `contact`, `footer`, `notFound`.
+- Each `src/i18n/<code>.json` holds all copy for that locale: `meta`, `nav`, `ui` (theme/progress/back-to-top/palette/sound/pet/copy/terminal), `hero`, `research`, `demos` (agent/evidence/collection/writing), `about`, `github` (stats + `heatmap`), `toolbox` (4 slots × 2 items), `principles`, `blog`, `contact`, `footer`, `notFound`.
 - All seven files must keep the **same key structure**. Placeholders such as `{total}`, `{date}`, `{count}`, `{cmd}`, `{month}`, `{n}`, `{range}` must survive translation. `tests/test_site.py` compares the flattened key lists and placeholder sets, so a missing or extra key fails the build tests.
 - Localized navigation labels double as section kickers: `build_site.py` renders `// 01 <nav label>` (e.g. `// 01 About`, `// 01 关于`). When a locale has no posts, the Notes section is omitted and Contact takes slot `// 06`; once a locale has posts, Contact is `// 07`. Renaming a `nav` key changes both the menu and the kicker, so update `ANCHORS` / `SECTION_INDEX` in `build_site.py` if an anchor id changes.
 - `hero.cta1`, `hero.cta2`, and `contact.cta` must end with NBSP + `▸`; the build splits the label and the animated arrow into separate spans (`cta_label()`).
 - `contact.email` is stored per locale but must stay `berrywahlberg@gmail.com`; the contact section is the only place the site invites contact — there is no availability, process, or pricing copy.
 - The signature is `花雨琦 @BerryUIKI` in `zh` and `zh-hant`, and `BerryUIKI` in the other five locales (`footer.signature`).
-- The approved source copy for Chinese and English is recorded in `docs/i18n-redesign-draft.md`. It is a design record, not loaded by the build — edit the JSON files for live changes. The hero copy follows the approved researcher direction (方案A): `写作界面 / 与 Agent 的边界`, `Writing interfaces, / and agent boundaries.`
+- The approved source copy for Chinese and English is recorded in `docs/i18n-redesign-draft.md`. It is a design record, not loaded by the build — edit the JSON files for live changes. The hero pairs a localized headline with a pink handle. Only the Simplified and Traditional Chinese pages include the Chinese name.
 
 ### Content rules
 
@@ -170,7 +170,7 @@ python3 build_site.py
 python3 -m unittest discover -s tests -v
 ```
 
-The tests build into a temporary directory and check every locale page, i18n key and placeholder parity, language-switcher and hreflang wiring, the hero and About layout invariants, the feature markup (demos, palette, terminal, clock, theme/sound/pet controls, copy button, scroll progress, back-to-top), sound being off by default, absence of old freelance and project content, internal links and fragments, canonical URLs and structured data, the sitemap, the multilingual 404, the heatmap geometry and enhancements, CTA arrow pairing, and the font/licensing rules. They do not claim to verify browser layout or JavaScript behavior.
+The tests build into a temporary directory and check every locale page, i18n key and placeholder parity, language-switcher and hreflang wiring, the hero and About layout invariants, the feature markup (demos, palette, terminal, theme/sound/pet controls, copy button, scroll progress, back-to-top), sound being off by default, absence of old freelance and project content, internal links and fragments, canonical URLs and structured data, the sitemap, the multilingual 404, the heatmap geometry and enhancements, CTA arrow pairing, and the font/licensing rules. They do not claim to verify browser layout or JavaScript behavior.
 
 An optional Playwright check covers the browser-side layout contract: no clipping or horizontal overflow in any locale at 320, 390, 768, 860, 861, 960, 961, 1024 and 1440px, mutually exclusive menus, Escape focus restoration and fragment-preserving language links. It is not part of the Python suite or CI:
 

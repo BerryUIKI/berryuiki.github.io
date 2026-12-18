@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "BerryUIKI — Writing interfaces and agent boundaries",
-    "description": "Personal site of BerryUIKI, an independent researcher and developer studying interaction design for writing and creative tools, information organization, decision authority and agent boundaries."
+    "title": "BerryUIKI — Where Intelligence Meets Creativity",
+    "description": "I study how people collaborate with autonomous agents and build intelligent systems for knowledge work and creative practice."
   },
   "nav": {
     "research": "Research",
@@ -38,9 +38,6 @@
       "actions": "Actions",
       "shortcut": "Ctrl / ⌘ K"
     },
-    "clock": {
-      "label": "Shanghai time"
-    },
     "sound": {
       "label": "Interface sounds",
       "on": "Turn interface sounds on",
@@ -66,8 +63,8 @@
       "clear": "Clear terminal",
       "unknown": "command not found: {cmd}. Type /help for the list.",
       "help": "Commands: /whoami, /help, /about, /research, /stack, /github, /contact, /love, /life, /clear",
-      "whoami": "BerryUIKI — independent researcher and developer.",
-      "about": "Based in Shanghai. I make tools for writing, creative work and human–AI collaboration.",
+      "whoami": "BerryUIKI · Researcher & Intelligent Systems Architect",
+      "about": "I study how people collaborate with autonomous agents and build intelligent systems for knowledge work and creative practice.",
       "research": "01 CowBot · 02 Indexa · 03 Omera · 04 Taleno",
       "stack": "Rust · Tauri · SQLite · SolidJS · Vue · Python · FastAPI · LangGraph · HTML · CSS · JavaScript",
       "github": "github.com/BerryUIKI — public repositories and contributions are shown on this page.",
@@ -77,13 +74,13 @@
   },
   "hero": {
     "eyebrow": "$ whoami",
-    "title1": "Writing interfaces,",
-    "title2": "and agent boundaries.",
-    "subtitle": "BerryUIKI, independent researcher and developer.",
-    "subtitle2": "I design writing tools, AI image workspaces and agent workflows. I study how people stay focused and keep control of key decisions.",
-    "cta1": "Try the demos ▸",
+    "subtitle": "Researcher & Intelligent Systems Architect",
+    "subtitle2": "I study how people collaborate with autonomous agents and build intelligent systems for knowledge work and creative practice.",
+    "cta1": "Explore research ▸",
     "cta2": "Get in touch ▸",
-    "terminalLabel": "Open terminal: $ whoami"
+    "terminalLabel": "Open terminal: $ whoami",
+    "title": "Where Intelligence Meets Creativity",
+    "name": "BerryUIKI"
   },
   "research": {
     "title": "Research and projects",
@@ -190,13 +187,14 @@
   },
   "about": {
     "title": "About",
-    "subtitle": "Based in Shanghai. Curious about how things work, and how they could work better.",
-    "p1": "I'm BerryUIKI, an independent researcher and developer. I like making tools because a small improvement can change the feel of an entire task: fewer repeated steps, a file that is easy to find, an idea you can pick up again. I also like following an idea all the way down, from a button on the interface to the code underneath.",
-    "p2": "I get particular about quiet details: whether a save feels certain, whether a shortcut keeps your train of thought, and whether an AI result shows where it came from. Lately I keep coming back to two questions: how an interface can follow a person's attention, and where an agent's room to act should end.",
+    "subtitle": "I’m BerryUIKI, a researcher and intelligent systems architect.",
+    "p1": "I study how people and autonomous agents take on complex tasks together. How do agents divide the work? What evidence supports an answer? How do creators choose among generated alternatives?",
+    "p2": "I explore these questions through interactive prototypes, software systems and open-source projects. I design for people who want to inspect the reasoning behind a decision, intervene at critical steps and trace the outcome.",
     "chips": [
-      "Aries",
-      "ENFP · Happy Pup",
-      "Gentle Bottom"
+      "Multi-agent systems",
+      "Human–AI collaboration",
+      "Knowledge systems",
+      "Computational creativity"
     ],
     "portraitLabel": "Portrait",
     "avatarLabel": "Avatar",
@@ -347,7 +345,7 @@
     "location": "Shanghai, CN"
   },
   "footer": {
-    "tagline": "Exploring writing interfaces and agent boundaries, and building tools along the way.",
+    "tagline": "Human × Intelligence",
     "navTitle": "Navigation",
     "socialTitle": "Social",
     "contactTitle": "Contact",

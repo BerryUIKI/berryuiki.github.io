@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "花雨琦 @BerryUIKI — 寫作介面與 Agent 的邊界",
-    "description": "花雨琦（BerryUIKI）的個人網站。獨立研究者與開發者，關注寫作與創作工具的互動設計，研究人機協作中的資訊組織、決策權限與 Agent 行為邊界。"
+    "title": "花雨琦@BerryUIKI的首頁",
+    "description": "研究人與自主智慧代理的協作機制，設計並建構支援知識工作與創作的智慧系統。"
   },
   "nav": {
     "research": "研究",
@@ -38,9 +38,6 @@
       "actions": "操作",
       "shortcut": "Ctrl / ⌘ K"
     },
-    "clock": {
-      "label": "上海時間"
-    },
     "sound": {
       "label": "介面音效",
       "on": "開啟介面音效",
@@ -66,8 +63,8 @@
       "clear": "清除終端機畫面",
       "unknown": "找不到指令：{cmd}。輸入 /help 查看列表。",
       "help": "指令：/whoami、/help、/about、/research、/stack、/github、/contact、/love、/life、/clear",
-      "whoami": "花雨琦 @BerryUIKI —— 獨立研究者與開發者。",
-      "about": "住在上海。我做幫助寫作、創作與人機協作的工具。",
+      "whoami": "花雨琦 @BerryUIKI · Researcher & Intelligent Systems Architect",
+      "about": "研究人與自主智慧代理的協作機制，設計並建構支援知識工作與創作的智慧系統。",
       "research": "01 CowBot · 02 Indexa · 03 Omera · 04 Taleno",
       "stack": "Rust · Tauri · SQLite · SolidJS · Vue · Python · FastAPI · LangGraph · HTML · CSS · JavaScript",
       "github": "github.com/BerryUIKI —— 公開倉庫與貢獻紀錄見本頁。",
@@ -77,13 +74,13 @@
   },
   "hero": {
     "eyebrow": "$ whoami",
-    "title1": "寫作介面",
-    "title2": "與 Agent 的邊界",
-    "subtitle": "花雨琦 @BerryUIKI，獨立研究者與開發者。",
-    "subtitle2": "我設計寫作工具、AI 圖像工作台和 Agent 系統，研究如何讓人專注創作、掌握關鍵決定。",
-    "cta1": "體驗互動示範 ▸",
+    "subtitle": "Researcher & Intelligent Systems Architect",
+    "subtitle2": "研究人與自主智慧代理的協作機制，設計並建構支援知識工作與創作的智慧系統。",
+    "cta1": "探索研究專案 ▸",
     "cta2": "聯絡我 ▸",
-    "terminalLabel": "開啟終端：$ whoami"
+    "terminalLabel": "開啟終端：$ whoami",
+    "title": "探索智慧與創造力的交會",
+    "name": "花雨琦"
   },
   "research": {
     "title": "研究與專案",
@@ -190,13 +187,14 @@
   },
   "about": {
     "title": "關於我",
-    "subtitle": "住在上海。喜歡琢磨事情是怎麼運轉的，也想讓它們變得更好用。",
-    "p1": "我是花雨琦（BerryUIKI），獨立研究者與開發者。我喜歡做工具，因為一點小改進，就能改變做一件事的心情：少幾次重複操作，更容易找到一個檔案，讓上次的想法能順著繼續——這些都值得認真做成一個產品。我也喜歡順著一個想法往下走，從介面上的一個按鈕，一直做到背後的程式碼。",
-    "p2": "我會對一些不起眼的細節較真：儲存有沒有明確回饋，快速鍵會不會打斷思路，AI 給出的結果能不能找到依據。最近在琢磨兩件事：介面怎樣跟著人的注意力走，以及 Agent 的行動邊界應該畫在哪裡。",
+    "subtitle": "我是花雨琦（BerryUIKI），研究者與智慧系統架構師。",
+    "p1": "我研究人與自主智慧代理如何共同完成複雜任務。我關注代理之間如何分工、系統如何為回答提供證據，以及創作者如何在多個生成結果之間做出選擇。",
+    "p2": "我透過設計互動原型、建構軟體系統和參與開源專案來研究這些問題。我尤其關注使用者能否理解系統的判斷依據，在關鍵步驟介入，並追溯操作結果。",
     "chips": [
-      "牡羊座",
-      "ENFP · 快樂小狗",
-      "溫柔受"
+      "多代理系統",
+      "人機協作",
+      "知識系統",
+      "計算創造力"
     ],
     "portraitLabel": "真人肖像",
     "avatarLabel": "虛擬形象",
@@ -347,7 +345,7 @@
     "location": "中國 · 上海"
   },
   "footer": {
-    "tagline": "研究寫作介面與 Agent 邊界，也做一些工具。",
+    "tagline": "Human × Intelligence",
     "navTitle": "導覽",
     "socialTitle": "社群",
     "contactTitle": "聯絡",

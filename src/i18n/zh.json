@@ -38,9 +38,6 @@
       "actions": "操作",
       "shortcut": "Ctrl / ⌘ K"
     },
-    "clock": {
-      "label": "上海时间"
-    },
     "sound": {
       "label": "界面音效",
       "on": "打开界面音效",
@@ -67,7 +64,7 @@
       "unknown": "未找到命令：{cmd}。输入 /help 查看列表。",
       "help": "命令：/whoami、/help、/about、/research、/stack、/github、/contact、/love、/life、/clear",
       "whoami": "花雨琦 @BerryUIKI · Researcher & Intelligent Systems Architect",
-      "about": "花雨琦，研究者与智能系统架构师，现居上海。研究方向包括创作工具与人机协作。",
+      "about": "研究人与自主智能体的协作机制，设计并构建面向知识与创作的智能系统。",
       "research": "01 CowBot · 02 Indexa · 03 Omera · 04 Taleno",
       "stack": "Rust · Tauri · SQLite · SolidJS · Vue · Python · FastAPI · LangGraph · HTML · CSS · JavaScript",
       "github": "github.com/BerryUIKI —— 公开仓库与贡献记录见本页。",
@@ -77,13 +74,13 @@
   },
   "hero": {
     "eyebrow": "$ whoami",
-    "title1": "写作界面",
-    "title2": "与 Agent 的边界",
     "subtitle": "Researcher & Intelligent Systems Architect",
-    "subtitle2": "研究人与自主智能体的协作机制，设计并构建面向创作的智能系统。",
-    "cta1": "体验交互演示 ▸",
+    "subtitle2": "研究人与自主智能体的协作机制，设计并构建面向知识与创作的智能系统。",
+    "cta1": "探索研究项目 ▸",
     "cta2": "联系我 ▸",
-    "terminalLabel": "打开终端：$ whoami"
+    "terminalLabel": "打开终端：$ whoami",
+    "title": "探索智能与创造力的交汇",
+    "name": "花雨琦"
   },
   "research": {
     "title": "研究与项目",
@@ -190,13 +187,14 @@
   },
   "about": {
     "title": "关于我",
-    "subtitle": "我是花雨琦（BerryUIKI），研究者与智能系统架构师，现居上海。",
-    "p1": "我研究创作者如何与自主智能体协作。写作时，人会在起草、通读和修订之间切换。处理生成图像时，人也会反复比较不同版本。我关注这些切换中容易丢失的信息，例如上一次改动的内容，以及保留某个版本的理由。",
-    "p2": "我的工作从交互原型延伸到系统架构。以报价审批为例，我会先确定审批人需要看到哪些依据，再设计数据的读写权限。界面上的每一次确认，都应该对应一项范围明确、可以追溯的操作。",
+    "subtitle": "我是花雨琦（BerryUIKI），研究者与智能系统架构师。",
+    "p1": "我的研究聚焦于人与自主智能体如何共同完成复杂任务。我关注智能体之间如何分工、系统如何为回答提供证据，以及创作者如何在多个生成结果之间做出选择。",
+    "p2": "我通过设计交互原型、构建软件系统和参与开源实践来研究这些问题。设计时，我尤其关注人能否看清系统的判断依据，在关键步骤介入，并追溯操作的结果。",
     "chips": [
-      "人机交互",
-      "智能创作工具",
-      "智能体系统架构"
+      "多智能体系统",
+      "人机协作",
+      "知识系统",
+      "计算创造力"
     ],
     "portraitLabel": "真人肖像",
     "avatarLabel": "虚拟形象",
@@ -347,7 +345,7 @@
     "location": "中国 · 上海"
   },
   "footer": {
-    "tagline": "研究人机协作，设计并构建智能创作工具。",
+    "tagline": "Human × Intelligence",
     "navTitle": "导航",
     "socialTitle": "社交",
     "contactTitle": "联系",
