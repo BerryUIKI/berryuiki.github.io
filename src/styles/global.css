@@ -701,10 +701,6 @@ html:lang(ko) .hero__title { word-break: keep-all; }
   color: var(--ink-soft);
 }
 
-.hero__meta-sep {
-  color: var(--dimmer);
-}
-
 .hero__portrait {
   position: relative;
   margin: 0;

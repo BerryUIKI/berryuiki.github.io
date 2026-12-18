@@ -104,7 +104,7 @@ The build writes the generated site to `dist/`. This directory is ignored by Git
 - `hero.cta1`, `hero.cta2`, and `contact.cta` must end with NBSP + `▸`; the build splits the label and the animated arrow into separate spans (`cta_label()`).
 - `contact.email` is stored per locale but must stay `berrywahlberg@gmail.com`; the contact section is the only place the site invites contact — there is no availability, process, or pricing copy.
 - The signature is `花雨琦 @BerryUIKI` in `zh` and `zh-hant`, and `BerryUIKI` in the other five locales (`footer.signature`).
-- The approved source copy for Chinese and English is recorded in `docs/i18n-redesign-draft.md`. It is a design record, not loaded by the build — edit the JSON files for live changes. The hero copy follows the approved researcher direction (方案A): `写作界面 / 与 Agent 的边界`, `Writing interfaces, / and agent boundaries.`
+- The approved source copy for Chinese and English is recorded in `docs/i18n-redesign-draft.md`. It is a design record, not loaded by the build — edit the JSON files for live changes. The hero pairs a localized headline with a pink handle. Only the Simplified and Traditional Chinese pages include the Chinese name.
 
 ### Content rules
 

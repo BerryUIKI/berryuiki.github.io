@@ -212,8 +212,6 @@ def render_hero(locale: str) -> str:
         </div>
         <p class="hero__meta">
           <span class="clock" data-clock><span class="clock__label">{esc(t["ui"]["clock"]["label"])}</span> <time data-clock-time>--:--</time></span>
-          <span class="hero__meta-sep" aria-hidden="true">·</span>
-          <span>{esc(t["contact"]["location"])}</span>
         </p>
       </div>
       <figure class="hero__portrait" data-tilt>
