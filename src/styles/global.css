@@ -866,7 +866,30 @@ html:lang(zh-Hans) .hero__subtitle2 {
 }
 
 .direction-card__head {
-  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: -8px 0 6px;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 10px;
+  font: 14px var(--font-mono);
+  color: var(--ink);
+}
+
+.project-link span {
+  font-size: 12px;
+  color: var(--accent-2);
+}
+
+.project-link:hover {
+  color: var(--accent);
+  text-decoration: underline;
 }
 
 .direction-card__n {

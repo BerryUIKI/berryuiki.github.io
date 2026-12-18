@@ -279,8 +279,15 @@ class SiteTests(unittest.TestCase):
         self.assertIn("aria-pressed", self.site_js)
         self.assertNotIn("autoplay", self.site_js.lower())
 
-    def test_old_freelance_and_old_projects_are_gone(self):
-        forbidden = ("SEND IDEA", "I SHIP CODE", "END TO END", "Taleno", "Berry AI Studio", "Axiara",
+    def test_prototypes_link_to_their_public_repositories(self):
+        for code in self.codes:
+            home = self.sources[self.home(code)]
+            for key, repo in (("writing", "Taleno"), ("collection", "Omera"), ("agent", "Axiara")):
+                card = home.split(f'id="demo-{key}"', 1)[1].split("</article>", 1)[0]
+                self.assertIn(f'href="https://github.com/BerryUIKI/{repo}"', card)
+
+    def test_old_freelance_and_old_project_pages_are_gone(self):
+        forbidden = ("SEND IDEA", "I SHIP CODE", "END TO END", "Berry AI Studio",
                      "OPEN FOR NEW", "过程不黑箱", "先方案后报价", "方案先行", "分期付款", "源码归你")
         for route, source in self.sources.items():
             for term in forbidden:
