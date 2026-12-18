@@ -639,6 +639,10 @@ ol {
   white-space: nowrap;
 }
 
+:root:not([data-theme="light"]) .hero__identity {
+  color: var(--ink-soft);
+}
+
 .hero__identity span {
   color: var(--accent);
   letter-spacing: -0.025em;
