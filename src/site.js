@@ -110,12 +110,15 @@
     // ---------- Pixel pet (E10) ----------
     var petEl = document.querySelector('[data-pet]');
     var petButtons = document.querySelectorAll('[data-pet-toggle]');
+    var petScreen = window.matchMedia('(orientation: landscape) and (min-width: 1280px)');
+    petScreen.addEventListener('change', syncPet);
     function petVisible() { return load('berry-pet') !== 'hidden'; }
     function syncPet() {
       var visible = petVisible();
       var pu = data.pet || {};
-      if (petEl) petEl.hidden = !visible;
+      if (petEl) petEl.hidden = !visible || !petScreen.matches;
       each(petButtons, function (btn) {
+        btn.hidden = !petScreen.matches;
         btn.setAttribute('aria-pressed', visible ? 'true' : 'false');
         btn.setAttribute('aria-label', visible ? (pu.hide || 'Hide pet') : (pu.show || 'Show pet'));
         btn.textContent = (pu.label || 'Pet') + ' · ' + (visible ? '●' : '○');
@@ -589,6 +592,7 @@
         var email = btn.getAttribute('data-copy-email') || '';
         var status = btn.parentNode ? btn.parentNode.querySelector('[data-copy-status]') : null;
         function report(ok) {
+          if (ok && petEl) petEl.dispatchEvent(new Event('berry-copy'));
           if (!status) return;
           status.textContent = ok ? btn.getAttribute('data-copy-done') : btn.getAttribute('data-copy-failed');
           status.setAttribute('data-state', ok ? 'ok' : 'error');
@@ -790,7 +794,7 @@
         setTheme(currentTheme() === 'dark' ? 'light' : 'dark');
       } });
       paletteItems.push({ command: 'sound', group: actGroup, label: soundOn() ? ((data.sound && data.sound.off) || 'Sound off') : ((data.sound && data.sound.on) || 'Sound on'), run: toggleSound });
-      paletteItems.push({ command: 'pet', group: actGroup, label: petVisible() ? ((data.pet && data.pet.hide) || 'Hide pet') : ((data.pet && data.pet.show) || 'Show pet'), run: togglePet });
+      if (petScreen.matches) paletteItems.push({ command: 'pet', group: actGroup, label: petVisible() ? ((data.pet && data.pet.hide) || 'Hide pet') : ((data.pet && data.pet.show) || 'Show pet'), run: togglePet });
       paletteItems.push({ command: 'terminal', group: actGroup, label: (data.terminal && data.terminal.open) || 'Open terminal', run: function () { openTerminal(lastFocus); } });
       var languageLabel = (data.language && data.language.label) || 'Switch language';
       var languageUsage = (data.language && data.language.usage) || 'Use /lang -en or /language -English.';

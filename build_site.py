@@ -129,10 +129,7 @@ def pixel_icon(rows, label="") -> str:
     return f'<svg class="pixel-icon" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true" focusable="false">{"".join(rects)}</svg>'
 
 
-def pixel_pet() -> str:
-    return pixel_icon([
-        "..W...W.", ".WWWWWWW", ".WPWWPW.", ".WWWWWWW", "..WWWWW.", "..WWWWW.", "..W...W.", "........",
-    ])
+BERRY_MOO = (SRC / "berrymoo.html").read_text(encoding="utf-8")
 
 
 def slot_icon(name: str) -> str:
@@ -696,7 +693,6 @@ def render_footer(locale: str, anchors=None) -> str:
       <button type="button" class="tool-button" data-pet-toggle aria-pressed="true" aria-label="{esc_attr(ui["pet"]["hide"])}">{esc(ui["pet"]["label"])}</button>
       <button type="button" class="tool-button" data-open-palette aria-keyshortcuts="Control+k Meta+k">{esc(ui["palette"]["title"])} <kbd>{esc(ui["palette"]["shortcut"])}</kbd></button>
     </div>
-    <div class="footer__pet"><div class="pet" data-pet aria-hidden="true">{pixel_pet()}</div></div>
     <div class="footer__bottom"><span>{esc(t["footer"]["copyright"])}</span><span>{esc(t["footer"]["signature"])}</span></div>
   </div>
 </footer>"""
@@ -742,6 +738,8 @@ def render_widgets(locale: str, anchors=None, has_hero: bool = True, locale_path
     }
     data = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
     return f"""
+<button id="pet" type="button" data-pet hidden aria-label="{esc_attr(ui["pet"]["label"])}">{BERRY_MOO}</button>
+<canvas id="pet-dust" aria-hidden="true"></canvas>
 <button class="back-to-top" type="button" aria-label="{esc_attr(ui["backToTop"])}" data-back-to-top hidden><span aria-hidden="true">▲</span></button>
 <div class="overlay" data-palette hidden>
   <div class="palette card" role="dialog" aria-modal="true" aria-label="{esc_attr(ui["palette"]["title"])}">
@@ -1592,6 +1590,7 @@ def main():
         + "\n" + (SRC / "portrait.js").read_text(encoding="utf-8")
         + "\n" + (SRC / "motion.js").read_text(encoding="utf-8")
         + "\n" + (SRC / "site.js").read_text(encoding="utf-8")
+        + "\n" + (SRC / "berrymoo.js").read_text(encoding="utf-8")
     )
     (DIST / "styles.css").write_text(css, encoding="utf-8")
     (DIST / "script.js").write_text(js, encoding="utf-8")
