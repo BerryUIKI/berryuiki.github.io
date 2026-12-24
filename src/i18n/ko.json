@@ -86,7 +86,8 @@
     "cta2": "연락하기 ▸",
     "terminalLabel": "터미널 열기: $ whoami",
     "title": "지능과 창의성의 교차점을 탐구하다",
-    "name": "BerryUIKI"
+    "name": "BerryUIKI",
+    "scroll": "아래로 스크롤"
   },
   "research": {
     "title": "연구와 프로젝트",

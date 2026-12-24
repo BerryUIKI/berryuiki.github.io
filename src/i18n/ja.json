@@ -86,7 +86,8 @@
     "cta2": "連絡する ▸",
     "terminalLabel": "ターミナルを開く：$ whoami",
     "title": "知能と創造性の交わりを探る",
-    "name": "BerryUIKI"
+    "name": "BerryUIKI",
+    "scroll": "下へスクロール"
   },
   "research": {
     "title": "研究とプロジェクト",

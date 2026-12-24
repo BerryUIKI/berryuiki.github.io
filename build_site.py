@@ -235,6 +235,10 @@ def render_hero(locale: str) -> str:
       </figure>
     </div>
   </div>
+  <a class="hero__scroll" href="#about" data-scroll-hint aria-label="{esc_attr(hero["scroll"])}">
+    <svg class="hero__scroll-pointer" width="18" height="18" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 1h2v5H5zM2 6h8v1H2zM3 7h6v1H3zM4 8h4v1H4zM5 9h2v1H5z"/></svg>
+    <span aria-hidden="true">scroll</span>
+  </a>
 </section>"""
 
 
@@ -1018,6 +1022,12 @@ def page_shell(locale: str, title: str, desc: str, body: str, suffix: str = "/",
         schema = graph_schema(person_node, website_node)
     structured_data = json.dumps(schema, ensure_ascii=False, separators=(",", ":"))
 
+    font_preloads = f'<link rel="preload" href="{BASE}/fonts/PixelifySans.woff2" as="font" type="font/woff2" crossorigin />'
+    if locale in ("zh", "zh-hant", "ja"):
+        font_preloads += f'\n  <link rel="preload" href="{BASE}/fonts/NotoSansSC-Headings.woff2" as="font" type="font/woff2" crossorigin />'
+    elif locale == "ko":
+        font_preloads += f'\n  <link rel="preload" href="{BASE}/fonts/NotoSansKR-Headings.woff2" as="font" type="font/woff2" crossorigin />'
+
     return f"""<!doctype html>
 <html lang="{esc_attr(loc["htmlLang"])}">
 <head>
@@ -1064,6 +1074,7 @@ def page_shell(locale: str, title: str, desc: str, body: str, suffix: str = "/",
   <link rel="apple-touch-icon" sizes="180x180" href="{BASE}/apple-touch-icon.png" />
   <link rel="manifest" href="{BASE}/site.webmanifest" />
   <link rel="preload" href="{BASE}/fonts/PressStart2P.woff2" as="font" type="font/woff2" crossorigin />
+  {font_preloads}
   <link rel="stylesheet" href="{BASE}/styles.css?v={CSS_V}" />
   <script type="application/ld+json">{structured_data}</script>
 </head>
