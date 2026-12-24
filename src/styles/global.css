@@ -2877,6 +2877,32 @@ html:lang(ko) .hero__title { word-break: keep-all; }
   color: var(--ink);
 }
 
+.research-recent {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin-top: 14px;
+  font: 13px var(--font-mono);
+  color: var(--dim);
+  overflow-wrap: anywhere;
+}
+
+.research-recent > span:first-child {
+  color: var(--accent-2);
+  letter-spacing: 0.06em;
+}
+
+.research-recent a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.research-recent a:hover {
+  color: var(--accent);
+}
+
 .research-hero {
   padding-bottom: 56px;
 }

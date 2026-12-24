@@ -15,9 +15,9 @@ Dark default with a light theme toggle: a sparse dot-grid canvas, pixel-art logo
 - **Root language detection**: `/` (and `/m/`) redirects via a small inline script to a saved choice (`localStorage` key `berry-lang`), then the browser's preferred language, then English; the redirect page also lists every locale as a plain link
 - Every locale page is written entirely in its own language — headline, navigation, section labels, research directions, demos, toolboxes, principles, heatmap captions, contact, footer, and the 404 page — with the intentional exception of the universal `About Me` section title
 - **Personal introduction, not a services page**: no availability status, process, or promises — only a contact entry point
-- **Home page sections** follow the navigation order. Hero, About, Research, Notes (when available), Contributions, Toolbox, Principles, Contact.
+- **Home page sections** follow the navigation order. Hero, About, Research, Notes, Contributions, Toolbox, Principles, Contact. Notes is shown in every locale once that locale has at least one post; all seven locales currently publish the same three research notes.
 - **Interactive demos** use local samples and are explicitly labelled as local concepts, not live product capabilities. CowBot demonstrates manual approval before a file write, Indexa links two claims to source excerpts, and Omera supports image selection. More projects contains the Taleno writing demo.
-- **Research project pages** for CowBot, Indexa and Omera at `/<locale>/research/<project>/`, with localized status, project evidence, architecture, stack, implemented vs. exploring lists, repository/document links and links to related notes. Root paths `/research/<project>/` redirect by saved/browser language.
+- **Research project pages** for CowBot, Indexa and Omera at `/<locale>/research/<project>/`, with localized status, project evidence, architecture, stack, implemented vs. exploring lists, repository/document links and links to related notes. The home Research section also shows a localized recent-updates line built from each project's `recentDate` and `recent` copy. Root paths `/research/<project>/` redirect by saved/browser language.
 - **GitHub contribution calendar** in the brand chart standard: 24px pitch, square corners, five pink opacity steps, hover/click/focus tooltips (Arrow keys move by day/week, Home/End), month filter buttons with totals, a status line, and an accessible summary; fits the column on desktop and touch-scrolls without a visible scrollbar on narrow screens
 - **Personalization** (all client-side, remembered in `localStorage`, all optional): light/dark theme (`berry-theme`), interface sounds **off by default** (`berry-sound`, opt-in), hideable pixel pet (`berry-pet`, rendered in the footer so it never covers content), command palette and simulated terminal, copy-email button with status feedback, reading progress bar and pixel back-to-top button, clickable logo heart (pulses while staying on the home link)
 - **Motion**: short staggered reveals (~320ms sections, 120–200ms controls), active-section nav highlight, card borders, arrow nudge on buttons, press feedback, avatar tilt ≤3° on fine pointers only; everything is disabled under `prefers-reduced-motion: reduce`; content stays readable if JavaScript fails (reveal styles only apply once JS marks elements)
@@ -25,7 +25,7 @@ Dark default with a light theme toggle: a sparse dot-grid canvas, pixel-art logo
 - **Pixel details**: pixel-art favicon, a pixel hand on toolbox items and the pet toggle for fine pointers only, and an original pixel-art 404 page linking to all seven locale home pages
 - Auditable public-repository statistics from a dated, checked-in GitHub snapshot
 - Markdown blog with localized indexes, per-article Open Graph images, and RSS/Atom feeds at `/rss.xml` and `/atom.xml`
-- Canonical URLs, hreflang, project-aware social images, Twitter cards, Person JSON-LD with verified social profiles, sitemap, robots, and a multilingual static 404 page
+- Canonical URLs, hreflang, per-locale 1200×630 home share cards, project- and article-aware social images, Twitter cards, Person + WebSite JSON-LD with verified social profiles, BreadcrumbList on article and project pages, sitemap, robots, and a multilingual static 404 page
 - Minified CSS and JavaScript plus content-hashed asset URLs
 
 ## Tech stack
@@ -66,10 +66,11 @@ The build writes the generated site to `dist/`. This directory is ignored by Git
 ├── docs/
 │   └── i18n-redesign-draft.md    # Approved zh/en copy and structure record
 ├── public/
-│   ├── favicon.svg
+│   ├── favicon.svg, favicon.ico, favicon-32x32.png # Avatar-based favicons
+│   ├── apple-touch-icon.png, icon-*.png            # Avatar-based app icons
 │   ├── fonts/                     # Press Start 2P (SIL OFL) + license text
 │   ├── og.png                     # Default social sharing image (1200×630)
-│   ├── og/                        # Per-article and per-project social cards
+│   ├── og/                        # Home (home-<locale>.png), article and project cards
 │   ├── research/                  # Project evidence images and system maps
 │   └── site.webmanifest
 ├── src/
@@ -116,7 +117,7 @@ The build writes the generated site to `dist/`. This directory is ignored by Git
 - Link each research prototype to its public repository. Keep field notes free of private client names and commercial details.
 - Demo copy (`demos.writing.sample`, `demos.collection.items`, `demos.agent.*`) is local sample data — no real projects, clients, or network calls.
 - Do not reintroduce the old freelance positioning (availability status, "start a project", process promises) or the old project case pages.
-- The About portrait shows `src/assets/portrait.webp` (real portrait) by default and switches to `src/assets/illustration.webp` (virtual avatar) on click with a 520ms wind-driven pixel dissolve over the full-resolution destination; both are cover-cropped top-aligned into a 4:5 frame. The hero keeps `src/assets/avatar.webp`, converted from the brand poster avatar. Only `.webp` files in `src/assets/` are published.
+- The About portrait shows `src/assets/portrait.webp` (real portrait) by default and switches to `src/assets/illustration.webp` (virtual avatar) on click with a 520ms wind-driven pixel dissolve over the full-resolution destination; both are cover-cropped top-aligned into a 4:5 frame. The hero, favicons, PWA/iOS icons and home share-card avatar use `src/assets/avatar.webp`, converted from the GitHub pixel avatar. Only `.webp` files in `src/assets/` are published.
 
 ### Repository statistics
 
@@ -167,7 +168,7 @@ description: 'A short summary for metadata.'
 ## A heading
 ```
 
-`lang` must be one of `en`, `zh`, `zh-hant`, `ja`, `ko`, `de`, `fr`. The optional `slug` overrides the filename as the URL segment, which lets translated files with language-suffixed names publish under the same slug; it must contain lowercase ASCII letters, digits and single hyphens and must be unique within a language. Translated versions are separate files and may use different slugs; give them the same `translation` key so the language switcher and `hreflang` links lead to the matching article. Keep one article per language per key.
+`lang` must be one of `en`, `zh`, `zh-hant`, `ja`, `ko`, `de`, `fr`. The optional `slug` overrides the filename as the URL segment, which lets translated files with language-suffixed names publish under the same slug; it must contain lowercase ASCII letters, digits and single hyphens and must be unique within a language. Translated versions are separate files and may use different slugs; give them the same `translation` key so the language switcher and `hreflang` links lead to the matching article. Keep one article per language per key. The three current notes exist in all seven locales (`<slug>-<lang>.md`) and each translated file needs its own 1200×630 social card at `public/og/<slug>-<lang>.png`.
 
 `date` is the original publication date; optional `updated` records a revision without rewriting publication history. Lists sort by the most recent update, and article metadata includes both dates.
 
@@ -175,7 +176,7 @@ Use the optional `demo` field (`agent`, `evidence`, `collection`, or `writing`) 
 
 The built-in Markdown renderer supports second-level headings, paragraphs, unordered lists, blockquotes, fenced code blocks, bold text, emphasis, inline code, external links, and root-relative internal links. Fenced code blocks receive `tabindex="0"` so wide architecture diagrams remain keyboard-scrollable. Empty blog indexes use `noindex,follow` and stay out of the sitemap. Publishing the first post in a language makes its blog index indexable and adds both the index and the post to the sitemap.
 
-For a post's social image, place a 1200×630 PNG at `public/og/<slug>-<lang>.png` (or set `og_image` in frontmatter). The build automatically attaches it to that article's Open Graph and Twitter metadata. `/rss.xml` and `/atom.xml` include every published post across languages, and every page links to both feeds in its head.
+For a post's social image, place a 1200×630 PNG at `public/og/<slug>-<lang>.png` (or set `og_image` in frontmatter). The build automatically attaches it to that article's Open Graph and Twitter metadata. Home pages use `public/og/home-<locale>.png` (1200×630, with the pixel avatar); other pages without a dedicated card fall back to `public/og.png`. `/rss.xml` and `/atom.xml` include every published post across languages, and every page links to both feeds in its head.
 
 ### Verification
 

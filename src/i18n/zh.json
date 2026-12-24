@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "花雨琦@BerryUIKI的主页",
+    "title": "花雨琦 BerryUIKI - 探索智能与创造力的交汇",
     "description": "Researcher & Intelligent Systems Architect\n研究人与自主智能体的协作机制，设计并构建面向创作的智能系统。"
   },
   "nav": {
@@ -68,7 +68,7 @@
       "research": "01 CowBot · 02 Indexa · 03 Omera · 04 Taleno",
       "stack": "Rust · Tauri · SQLite · SolidJS · Vue · Python · FastAPI · LangGraph · HTML · CSS · JavaScript",
       "github": "github.com/BerryUIKI —— 公开仓库与贡献记录见本页。",
-      "contact": "berrywahlberg@gmail.com · 中国 · 上海",
+      "contact": "berrywahlberg@gmail.com",
       "love": "谢谢你路过，送你一个像素。✦"
     },
     "language": {
@@ -91,6 +91,7 @@
   "research": {
     "title": "研究与项目",
     "subtitle": "通过交互原型探索智能体的操作权限、知识检索中的证据和生成图像的筛选。所有演示均在本地运行。",
+    "recent": "最近动态",
     "items": [
       {
         "n": "01",
@@ -350,8 +351,7 @@
     "subtitle": "欢迎就智能创作工具、智能体权限设计或开源项目合作与我联系。",
     "cta": "写邮件 ▸",
     "email": "berrywahlberg@gmail.com",
-    "emailLabel": "邮箱",
-    "location": "中国 · 上海"
+    "emailLabel": "邮箱"
   },
   "footer": {
     "tagline": "Human × Intelligence",

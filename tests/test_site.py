@@ -69,6 +69,18 @@ def cta_text(value):
     return value.split("\xa0")[0]
 
 
+def schema_nodes(page):
+    data = json.loads("".join(page.schema_text))
+    return data["@graph"] if "@graph" in data else [data]
+
+
+def schema_node(page, type_name):
+    for node in schema_nodes(page):
+        if node.get("@type") == type_name:
+            return node
+    raise AssertionError(f"Missing {type_name} in structured data")
+
+
 class SiteTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -229,19 +241,27 @@ class SiteTests(unittest.TestCase):
     def test_prototypes_and_author_identity(self):
         for code in self.codes:
             home = self.pages[self.home(code)]
-            person = json.loads("".join(home.schema_text))
+            person = schema_node(home, "Person")
             self.assertEqual(person["@id"], "https://berryuiki.com/#person")
             self.assertTrue(person["knowsAbout"])
             self.assertEqual(person["sameAs"], site.SOCIAL_PROFILES)
             self.assertTrue((self.dist / urlsplit(person["image"]).path.lstrip("/")).is_file())
+            website = schema_node(home, "WebSite")
+            self.assertEqual(website["url"], "https://berryuiki.com/")
+            self.assertEqual(website["publisher"]["@id"], site.PERSON_ID)
+            self.assertEqual(website["inLanguage"], site.LOCALE_BY_CODE[code]["htmlLang"])
             for key in ("agent", "evidence", "collection"):
                 self.assertIn("#demo-" + key, home.links)
         for post in self.posts:
             base = self.home(post["lang"])
             url = base + "blog/" + post["slug"] + "/"
             article = self.pages[url]
-            schema = json.loads("".join(article.schema_text))
+            schema = schema_node(article, "BlogPosting")
             self.assertEqual(schema["author"]["@id"], site.PERSON_ID)
+            trail = schema_node(article, "BreadcrumbList")["itemListElement"]
+            self.assertEqual([item["position"] for item in trail], [1, 2, 3])
+            self.assertEqual(trail[0]["item"], site.SITE_URL + base)
+            self.assertEqual(trail[-1]["item"], site.SITE_URL + url)
             if post["demo"]:
                 self.assertIn(base + "#demo-" + post["demo"], article.links)
                 self.assertIn('class="case-link" href="' + url + '"', self.sources[base])
@@ -411,11 +431,11 @@ class SiteTests(unittest.TestCase):
                 else:
                     self.assertTrue((self.dist / path.lstrip("/")).is_file(), (route, href))
 
-    def test_chinese_home_share_card(self):
+    def test_home_share_cards(self):
         page = self.pages["/zh/"]
         meta = {a.get("property") or a.get("name"): a["content"]
                 for tag, a in page.elements if tag == "meta" and "content" in a}
-        title = "花雨琦@BerryUIKI的主页"
+        title = "花雨琦 BerryUIKI - 探索智能与创造力的交汇"
         self.assertIn(f"<title>{title}</title>", self.sources["/zh/"])
         self.assertEqual(meta["og:url"], "https://berryuiki.com/zh/")
         self.assertNotIn("花雨琦", meta["description"])
@@ -423,10 +443,56 @@ class SiteTests(unittest.TestCase):
         for prefix in ("og", "twitter"):
             self.assertEqual(meta[prefix + ":title"], title)
             self.assertEqual(meta[prefix + ":description"], meta["description"])
-            self.assertEqual(meta[prefix + ":image"], "https://berryuiki.com/share-avatar.jpg")
-        self.assertEqual(meta["og:image:width"], "720")
-        self.assertEqual(meta["og:image:height"], "720")
-        self.assertTrue((self.dist / "share-avatar.jpg").is_file())
+        self.assertFalse((self.dist / "share-avatar.jpg").exists())
+        for code in self.codes:
+            home = self.pages[self.home(code)]
+            home_meta = {a.get("property") or a.get("name"): a["content"]
+                         for tag, a in home.elements if tag == "meta" and "content" in a}
+            expected = f"https://berryuiki.com/og/home-{code}.png"
+            for prefix in ("og", "twitter"):
+                self.assertEqual(home_meta[prefix + ":image"], expected, code)
+            self.assertEqual(home_meta["twitter:card"], "summary_large_image", code)
+            self.assertEqual(home_meta["og:image:width"], "1200", code)
+            self.assertEqual(home_meta["og:image:height"], "630", code)
+            card = (self.dist / "og" / f"home-{code}.png").read_bytes()
+            self.assertEqual(card[:8], b"\x89PNG\r\n\x1a\n", code)
+            self.assertEqual(struct.unpack(">II", card[16:24]), (1200, 630), code)
+        self.assertEqual(meta["og:image"], "https://berryuiki.com/og/home-zh.png")
+        default_card = (self.dist / "og.png").read_bytes()
+        self.assertEqual(struct.unpack(">II", default_card[16:24]), (1200, 630))
+
+    def test_icons_and_manifest_publish_the_avatar(self):
+        manifest = json.loads((self.dist / "site.webmanifest").read_text(encoding="utf-8"))
+        self.assertEqual({icon["src"] for icon in manifest["icons"]},
+                         {"/icon-192.png", "/icon-512.png", "/icon-maskable-512.png"})
+        for name in ("apple-touch-icon.png", "favicon-32x32.png", "favicon.ico",
+                     "icon-192.png", "icon-512.png", "icon-maskable-512.png"):
+            self.assertTrue((self.dist / name).is_file(), name)
+        self.assertIn(b"data:image/png;base64,", (self.dist / "favicon.svg").read_bytes())
+        for code in self.codes:
+            home = self.sources[self.home(code)]
+            for snippet in ('rel="apple-touch-icon"', 'href="/favicon.ico"', 'rel="manifest"'):
+                self.assertIn(snippet, home, (code, snippet))
+
+    def test_contact_has_no_location_and_research_shows_recent_updates(self):
+        for code in self.codes:
+            self.assertNotIn("location", site.T[code]["contact"])
+            source = self.sources[self.home(code)]
+            for place in ("Shanghai", "上海", "상하이"):
+                self.assertNotIn(place, source, (code, place))
+            research = source.split('id="research"', 1)[1].split("</section>", 1)[0]
+            self.assertIn('class="research-recent"', research, code)
+            self.assertIn(site.esc(site.T[code]["research"]["recent"]), research, code)
+            for project in site.RESEARCH_PROJECTS:
+                self.assertIn(site.esc(project["locales"][code]["recent"]), research, (code, project["slug"]))
+            notes = source.split('id="notes"', 1)[1].split("</section>", 1)[0]
+            self.assertIn('href="/rss.xml"', notes, code)
+            self.assertIn('href="/atom.xml"', notes, code)
+        self.assertEqual(self.published, set(self.codes))
+        for project in site.RESEARCH_PROJECTS:
+            self.assertIn("recentDate", project)
+            for code in self.codes:
+                self.assertTrue(project["locales"][code]["recent"].strip(), (project["slug"], code))
 
     def test_production_domain(self):
         self.assertEqual(site.SITE_URL, "https://berryuiki.com")
@@ -445,8 +511,12 @@ class SiteTests(unittest.TestCase):
             self.assertIn('name="description" content="', source)
             self.assertIn('property="og:image"', source)
             schema = json.loads("".join(page.schema_text))
-            expected_url = site.SITE_URL if schema["@type"] == "Person" else site.SITE_URL + route
-            self.assertEqual(schema["url"], expected_url, route)
+            nodes = schema["@graph"] if "@graph" in schema else [schema]
+            main = next(node for node in nodes if node.get("@type") != "BreadcrumbList")
+            expected_url = site.SITE_URL if main["@type"] == "Person" else site.SITE_URL + route
+            self.assertEqual(main["url"], expected_url, route)
+            if route not in {self.home(code) for code in self.codes}:
+                self.assertTrue(any(node.get("@type") == "BreadcrumbList" for node in nodes), route)
             self.assertIn("main-content", page.ids)
             for tag, attrs in page.elements:
                 if tag == "link" and attrs.get("rel") == "alternate":
@@ -526,10 +596,14 @@ class SiteTests(unittest.TestCase):
                 self.assertIn('tabindex="0"><code>', source, route)
                 self.assertIn(site.locale_path(code, f'/#demo-{project["demo"]}'), source, route)
                 self.assertIn(f'rel="canonical" href="{site.SITE_URL}{route}"', source, route)
-                schema = json.loads("".join(page.schema_text))
+                schema = schema_node(page, "SoftwareSourceCode")
                 self.assertEqual(schema["@type"], "SoftwareSourceCode", route)
                 self.assertEqual(schema["codeRepository"], project["repo"], route)
                 self.assertEqual(schema["author"]["sameAs"], site.SOCIAL_PROFILES, route)
+                trail = schema_node(page, "BreadcrumbList")["itemListElement"]
+                self.assertEqual([item["position"] for item in trail], [1, 2, 3], route)
+                self.assertEqual(trail[0]["item"], site.SITE_URL + self.home(code), route)
+                self.assertEqual(trail[-1]["item"], site.SITE_URL + route, route)
                 for other in site.LOCALES:
                     self.assertIn(site.locale_path(other["code"], f"/research/{slug}/"), source, (route, other["code"]))
                 home = self.sources[self.home(code)]

@@ -68,7 +68,7 @@
       "research": "01 CowBot · 02 Indexa · 03 Omera · 04 Taleno",
       "stack": "Rust · Tauri · SQLite · SolidJS · Vue · Python · FastAPI · LangGraph · HTML · CSS · JavaScript",
       "github": "github.com/BerryUIKI — public repositories and contributions are shown on this page.",
-      "contact": "berrywahlberg@gmail.com · Shanghai, CN",
+      "contact": "berrywahlberg@gmail.com",
       "love": "Thanks for stopping by. Have a pixel. ✦"
     },
     "language": {
@@ -91,6 +91,7 @@
   "research": {
     "title": "Research and projects",
     "subtitle": "Explore agent permissions, evidence in search results and image selection with local interactive prototypes.",
+    "recent": "Recent",
     "items": [
       {
         "n": "01",
@@ -350,8 +351,7 @@
     "subtitle": "Happy to talk about research directions, open-source collaboration, or just say hello.",
     "cta": "Send an email ▸",
     "email": "berrywahlberg@gmail.com",
-    "emailLabel": "Email",
-    "location": "Shanghai, CN"
+    "emailLabel": "Email"
   },
   "footer": {
     "tagline": "Human × Intelligence",
