@@ -425,8 +425,8 @@ def render_about(locale: str) -> str:
     </div>
     <figure class="about-portrait card" data-reveal>
       <div class="portrait-stage" data-tilt>
-        <img src="{BASE}/assets/portrait.webp?v={PORTRAIT_V}" alt="{esc_attr(a["portraitAlt"])}" width="958" height="1278" loading="lazy" />
-        <img src="{BASE}/assets/illustration.webp" alt="{esc_attr(a["avatarAlt"])}" width="960" height="1280" loading="lazy" hidden />
+        <img src="{BASE}/assets/portrait.webp?v={PORTRAIT_V}" alt="{esc_attr(a["portraitAlt"])}" width="960" height="1200" loading="lazy" />
+        <img src="{BASE}/assets/illustration.webp" alt="{esc_attr(a["avatarAlt"])}" width="960" height="1200" loading="lazy" hidden />
         <canvas aria-hidden="true" hidden></canvas>
       </div>
       <figcaption hidden>
