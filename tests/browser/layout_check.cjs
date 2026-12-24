@@ -156,7 +156,7 @@ async function main() {
   if (await page.evaluate(() => localStorage.getItem("berry-lang")) !== "en") failures.push("palette /language did not save language");
 
   if (process.argv.includes("--axe")) {
-    const routes = [...LOCALES, "zh/blog/agent-approval", "en/blog"];
+    const routes = [...LOCALES, "zh/blog/cowbot-agent-approval", "en/blog"];
     for (const theme of ["dark", "light"]) {
       await page.evaluate(value => localStorage.setItem("berry-theme", value), theme);
       for (const width of [390, 1440]) {

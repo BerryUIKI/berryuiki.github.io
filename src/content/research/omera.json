@@ -10,6 +10,7 @@
   "mediaAlt": "Omera 1.0 studio application screenshot",
   "ogImage": "/og/research/omera.png",
   "accent": "teal",
+  "recentDate": "2026-12-13",
   "stack": [
     "Rust",
     "Tauri",
@@ -47,6 +48,7 @@
     "en": {
       "role": "Local asset manager and prompt studio for AI-generated images",
       "status": "v1.0.0 shipped · 2026-12-13",
+      "recent": "Omera v1.0.0 shipped · 2026-12-13",
       "summary": "Omera helps people return to the set of attempts behind a generated image. It indexes large local libraries, reads prompts and generation parameters from the files themselves, and keeps the path back to ComfyUI or WebUI without moving originals by default.",
       "mediaLabel": "Application screenshot",
       "mediaCaption": "Omera 1.0 studio screenshot from the project repository, showing the indexed gallery, inspector, prompt metadata and generation parameters.",
@@ -64,6 +66,7 @@
     "zh": {
       "role": "面向 AI 生成图像的本地资产管理器与提示词工作室",
       "status": "v1.0.0 已发布 · 2026-12-13",
+      "recent": "Omera v1.0.0 已发布 · 2026-12-13",
       "summary": "Omera 帮助使用者回到一张生成图背后的整组尝试。它为大规模本地图库建立索引，直接从文件本身读取提示词和生成参数，并在默认不移动原始文件的前提下保留返回 ComfyUI 或 WebUI 的路径。",
       "mediaLabel": "应用截图",
       "mediaCaption": "来自项目仓库的 Omera 1.0 工作室截图，展示索引后的画廊、检查器、提示词元数据与生成参数。",
@@ -81,6 +84,7 @@
     "zh-hant": {
       "role": "面向 AI 生成圖像的本地資產管理器與提示詞工作室",
       "status": "v1.0.0 已發布 · 2026-12-13",
+      "recent": "Omera v1.0.0 已發布 · 2026-12-13",
       "summary": "Omera 幫助使用者回到一張生成圖背後的整組嘗試。它為大規模本地圖庫建立索引，直接從檔案本身讀取提示詞與生成參數，並在預設不移動原始檔案的前提下保留返回 ComfyUI 或 WebUI 的路徑。",
       "mediaLabel": "應用截圖",
       "mediaCaption": "來自專案倉庫的 Omera 1.0 工作室截圖，展示索引後的畫廊、檢查器、提示詞中繼資料與生成參數。",
@@ -98,6 +102,7 @@
     "ja": {
       "role": "AI 生成画像のためのローカル資産管理とプロンプトスタジオ",
       "status": "v1.0.0 リリース済み · 2026-12-13",
+      "recent": "Omera v1.0.0 リリース済み · 2026-12-13",
       "summary": "Omera は、生成画像の背後にある一連の試行へ戻る手助けをします。大規模なローカルライブラリを索引化し、ファイル自体からプロンプトと生成パラメータを読み取り、元ファイルを既定で移動せず ComfyUI や WebUI へ戻る経路を保ちます。",
       "mediaLabel": "アプリのスクリーンショット",
       "mediaCaption": "プロジェクトリポジトリの Omera 1.0 スタジオ画面です。索引化されたギャラリー、インスペクター、プロンプトメタデータ、生成パラメータを示しています。",
@@ -115,6 +120,7 @@
     "ko": {
       "role": "AI 생성 이미지를 위한 로컬 자산 관리자 및 프롬프트 스튜디오",
       "status": "v1.0.0 출시 · 2026-12-13",
+      "recent": "Omera v1.0.0 출시 · 2026-12-13",
       "summary": "Omera는 생성된 이미지 뒤에 있는 여러 시도로 다시 돌아가도록 돕습니다. 대규모 로컬 라이브러리를 인덱싱하고 파일 자체에서 프롬프트와 생성 매개변수를 읽으며, 원본을 기본적으로 이동하지 않고 ComfyUI 또는 WebUI로 돌아가는 경로를 유지합니다.",
       "mediaLabel": "애플리케이션 스크린샷",
       "mediaCaption": "프로젝트 저장소의 Omera 1.0 스튜디오 스크린샷입니다. 인덱싱된 갤러리, 인스펙터, 프롬프트 메타데이터, 생성 매개변수를 보여줍니다.",
@@ -132,6 +138,7 @@
     "de": {
       "role": "Lokaler Asset-Manager und Prompt-Studio für KI-generierte Bilder",
       "status": "v1.0.0 veröffentlicht · 2026-12-13",
+      "recent": "Omera v1.0.0 veröffentlicht · 2026-12-13",
       "summary": "Omera hilft dabei, zu der Gruppe von Versuchen hinter einem generierten Bild zurückzukehren. Die Anwendung indexiert große lokale Bibliotheken, liest Prompts und Generierungsparameter aus den Dateien selbst und bewahrt den Weg zurück zu ComfyUI oder WebUI, ohne Originale standardmäßig zu verschieben.",
       "mediaLabel": "Anwendungs-Screenshot",
       "mediaCaption": "Omera-1.0-Studio-Screenshot aus dem Projekt-Repository mit indexierter Galerie, Inspektor, Prompt-Metadaten und Generierungsparametern.",
@@ -149,6 +156,7 @@
     "fr": {
       "role": "Gestionnaire local d’actifs et studio de prompts pour images générées par IA",
       "status": "v1.0.0 publiée · 2026-12-13",
+      "recent": "Omera v1.0.0 publiée · 2026-12-13",
       "summary": "Omera aide à revenir à la série d’essais derrière une image générée. Il indexe de grandes bibliothèques locales, lit les prompts et paramètres de génération directement dans les fichiers et conserve le chemin vers ComfyUI ou WebUI sans déplacer les originaux par défaut.",
       "mediaLabel": "Capture de l’application",
       "mediaCaption": "Capture du studio Omera 1.0 issue du dépôt du projet, montrant la galerie indexée, l’inspecteur, les métadonnées de prompt et les paramètres de génération.",

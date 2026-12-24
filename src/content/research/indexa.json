@@ -10,6 +10,7 @@
   "mediaAlt": "Indexa engineering-base system map",
   "ogImage": "/og/research/indexa.png",
   "accent": "pink",
+  "recentDate": "2026-12-19",
   "stack": [
     "Python",
     "Rust",
@@ -42,7 +43,8 @@
   "locales": {
     "en": {
       "role": "Local-first AI knowledge workspace",
-      "status": "Engineering base · G3 complete",
+      "status": "Engineering base · G3 complete · G4 in progress",
+      "recent": "Indexa entered G4 · 2026-12-19",
       "summary": "Indexa asks what a citation needs to remain verifiable after parsing, re-indexing and source changes. It is currently building the invariants first: isolated Knowledge Bases, a stable file identity chain, citation anchors and a model that distinguishes source claims from AI inference.",
       "mediaLabel": "Architecture snapshot",
       "mediaCaption": "A system map drawn from Indexa’s repository and accepted ADRs. The project is at its engineering base and does not have a product UI screenshot yet.",
@@ -52,14 +54,15 @@
         "Accepted ADRs for file identity, immutable extractions, citation anchors, Claim–Evidence links and index consistency."
       ],
       "exploring": [
-        "G4 retrieval and indexing features; hybrid retrieval, reranking and user-facing cited answers are not shipped yet.",
+        "G4 retrieval and indexing are under way: ingestion, parsing and indexing pipelines are on main; hybrid retrieval, reranking and user-facing cited answers are not shipped yet.",
         "Claim extraction timing, semantic verification thresholds, ClaimCluster grouping and how much evidence graph to expose.",
         "Server-edition tenancy and stronger data isolation beyond the local single-user architecture."
       ]
     },
     "zh": {
       "role": "本地优先的 AI 知识工作空间",
-      "status": "工程基础 · G3 已完成",
+      "status": "工程基础 · G3 已完成 · G4 进行中",
+      "recent": "Indexa 进入 G4 · 2026-12-19",
       "summary": "Indexa 关注一条引用在解析、重建索引和来源变化之后如何仍然可验证。它目前先建立不变量：隔离的知识库、稳定的文件身份链、引用锚点，以及区分来源陈述与 AI 推断的模型。",
       "mediaLabel": "架构快照",
       "mediaCaption": "根据 Indexa 仓库与已接受 ADR 绘制的系统图。项目处于工程基础阶段，目前还没有产品界面截图。",
@@ -69,14 +72,15 @@
         "已接受的 ADR：文件身份、不可变 extraction、引用锚点、Claim–Evidence 关系与索引一致性。"
       ],
       "exploring": [
-        "G4 检索与索引功能；混合检索、重排和面向用户的带引用回答尚未发布。",
+        "G4 检索与索引正在推进：入库、解析与索引管线已进入主分支；混合检索、重排和面向用户的带引用回答尚未发布。",
         "Claim 抽取时机、语义验证阈值、ClaimCluster 分组方式，以及首版界面应暴露多少证据图。",
         "本地单用户架构之外的服务器版租户隔离与更强数据边界。"
       ]
     },
     "zh-hant": {
       "role": "本地優先的 AI 知識工作空間",
-      "status": "工程基礎 · G3 已完成",
+      "status": "工程基礎 · G3 已完成 · G4 進行中",
+      "recent": "Indexa 進入 G4 · 2026-12-19",
       "summary": "Indexa 關注一條引用在解析、重建索引與來源變更之後，如何仍然可以驗證。它目前先建立不變量：隔離的知識庫、穩定的檔案身分鏈、引用錨點，以及區分來源陳述與 AI 推論的模型。",
       "mediaLabel": "架構快照",
       "mediaCaption": "根據 Indexa 倉庫與已接受的 ADR 繪製的系統圖。專案處於工程基礎階段，目前尚未有產品介面截圖。",
@@ -86,14 +90,15 @@
         "已接受的 ADR：檔案身分、不可變 extraction、引用錨點、Claim–Evidence 關係與索引一致性。"
       ],
       "exploring": [
-        "G4 檢索與索引功能；混合檢索、重排與面向使用者的附引用回答尚未發布。",
+        "G4 檢索與索引正在推進：入庫、解析與索引管線已進入主分支；混合檢索、重排與面向使用者的附引用回答尚未發布。",
         "Claim 擷取時機、語意驗證門檻、ClaimCluster 分組方式，以及首版介面應揭露多少證據圖。",
         "本機單使用者架構之外的伺服器版租戶隔離與更強資料邊界。"
       ]
     },
     "ja": {
       "role": "ローカルファーストの AI ナレッジワークスペース",
-      "status": "エンジニアリング基盤 · G3 完了",
+      "status": "エンジニアリング基盤 · G3 完了 · G4 進行中",
+      "recent": "Indexa が G4 に着手 · 2026-12-19",
       "summary": "Indexa は、解析や再インデックス、元文書の変更後も引用を検証可能に保つには何が必要かを問います。現在は不変条件を先に構築しており、隔離されたナレッジベース、安定したファイル同一性連鎖、引用アンカー、そして出典の主張と AI 推論を区別するモデルを扱います。",
       "mediaLabel": "アーキテクチャ概要",
       "mediaCaption": "Indexa のリポジトリと承認済み ADR から作成したシステム図です。プロジェクトはエンジニアリング基盤段階にあり、製品 UI のスクリーンショットはまだありません。",
@@ -103,14 +108,15 @@
         "ファイル同一性、不可変 extraction、引用アンカー、Claim–Evidence 関係、索引一貫性に関する承認済み ADR。"
       ],
       "exploring": [
-        "G4 の検索・インデックス機能。ハイブリッド検索、再ランキング、引用付き回答 UI は未出荷です。",
+        "G4 の検索・インデックスは進行中です。取り込み・解析・インデックスのパイプラインは main に入っていますが、ハイブリッド検索、再ランキング、引用付き回答 UI は未出荷です。",
         "Claim 抽出のタイミング、意味検証の閾値、ClaimCluster のまとめ方、公開する証拠グラフの範囲。",
         "ローカル単一ユーザー構成を超えるサーバー版のテナント分離と、より強いデータ境界。"
       ]
     },
     "ko": {
       "role": "로컬 우선 AI 지식 작업 공간",
-      "status": "엔지니어링 기반 · G3 완료",
+      "status": "엔지니어링 기반 · G3 완료 · G4 진행 중",
+      "recent": "Indexa, G4 착수 · 2026-12-19",
       "summary": "Indexa는 파싱, 재인덱싱, 원본 변경 이후에도 인용이 검증 가능하려면 무엇이 필요한지 묻습니다. 현재는 격리된 지식 베이스, 안정적인 파일 신원 체인, 인용 앵커, 출처 주장과 AI 추론을 구분하는 모델 같은 불변 조건을 먼저 구축하고 있습니다.",
       "mediaLabel": "아키텍처 스냅샷",
       "mediaCaption": "Indexa 저장소와 승인된 ADR을 바탕으로 만든 시스템 지도입니다. 프로젝트는 엔지니어링 기반 단계이며 아직 제품 UI 스크린샷이 없습니다.",
@@ -120,14 +126,15 @@
         "파일 신원, 불변 extraction, 인용 앵커, Claim–Evidence 연결, 인덱스 일관성에 대한 승인된 ADR."
       ],
       "exploring": [
-        "G4 검색 및 인덱싱 기능. 하이브리드 검색, 재순위화, 사용자용 인용 답변은 아직 출시되지 않았습니다.",
+        "G4 검색 및 인덱싱이 진행 중입니다. 수집, 파싱, 인덱싱 파이프라인은 main에 반영되었지만 하이브리드 검색, 재순위화, 사용자용 인용 답변은 아직 출시되지 않았습니다.",
         "Claim 추출 시점, 의미 검증 임계값, ClaimCluster 묶음 방식, 증거 그래프를 UI에 얼마나 노출할지.",
         "로컬 단일 사용자 구조를 넘어서는 서버 에디션 테넌시와 더 강한 데이터 격리."
       ]
     },
     "de": {
       "role": "Lokaler KI-Wissensarbeitsbereich",
-      "status": "Engineering-Basis · G3 abgeschlossen",
+      "status": "Engineering-Basis · G3 abgeschlossen · G4 in Arbeit",
+      "recent": "Indexa startet in G4 · 2026-12-19",
       "summary": "Indexa fragt, was eine Zitation braucht, um auch nach Parsing, Re-Indexierung und Quelländerungen prüfbar zu bleiben. Zuerst entstehen die Invarianten: isolierte Wissensbasen, eine stabile Dateiidentitätskette, Zitationsanker und ein Modell, das Quellaussagen von KI-Inferenzen trennt.",
       "mediaLabel": "Architekturüberblick",
       "mediaCaption": "Eine Systemkarte aus dem Indexa-Repository und den akzeptierten ADRs. Das Projekt befindet sich in der Engineering-Basis und hat noch keinen Screenshot einer Produktoberfläche.",
@@ -137,14 +144,15 @@
         "Akzeptierte ADRs für Dateiidentität, unveränderliche Extraktionen, Zitationsanker, Claim–Evidence-Verknüpfungen und Indexkonsistenz."
       ],
       "exploring": [
-        "G4-Funktionen für Abruf und Indexierung; Hybridsuche, Reranking und zitierte Antworten für Nutzer sind noch nicht veröffentlicht.",
+        "G4 für Abruf und Indexierung läuft: Aufnahme-, Parsing- und Indexierungspipelines sind auf main; Hybridsuche, Reranking und zitierte Antworten für Nutzer sind noch nicht veröffentlicht.",
         "Zeitpunkt der Claim-Extraktion, Schwellenwerte der semantischen Prüfung, ClaimCluster-Gruppierung und Umfang des Evidenzgraphen.",
         "Mandantenfähigkeit der Server-Edition und stärkere Datenisolation jenseits der lokalen Einzelbenutzerarchitektur."
       ]
     },
     "fr": {
       "role": "Espace de travail documentaire IA local-first",
-      "status": "Base d’ingénierie · G3 terminé",
+      "status": "Base d’ingénierie · G3 terminé · G4 en cours",
+      "recent": "Indexa entame la phase G4 · 2026-12-19",
       "summary": "Indexa cherche ce qu’une citation doit conserver pour rester vérifiable après le parsing, la réindexation et la modification des sources. Il construit d’abord les invariants : bases de connaissances isolées, chaîne stable d’identité des fichiers, ancres de citation et modèle distinguant les affirmations sources des inférences IA.",
       "mediaLabel": "Vue d’architecture",
       "mediaCaption": "Schéma système construit à partir du dépôt Indexa et des ADR acceptés. Le projet est au stade de base d’ingénierie et ne dispose pas encore de capture d’interface produit.",
@@ -154,7 +162,7 @@
         "ADR acceptés pour l’identité des fichiers, les extractions immuables, les ancres de citation, les liens Claim–Evidence et la cohérence de l’index."
       ],
       "exploring": [
-        "Fonctions G4 de récupération et d’indexation ; recherche hybride, reranking et réponses citées ne sont pas encore livrés.",
+        "La phase G4 de récupération et d’indexation est en cours : les pipelines d’ingestion, d’analyse et d’indexation sont sur main ; la recherche hybride, le reranking et les réponses citées ne sont pas encore livrés.",
         "Moment de l’extraction des claims, seuils de vérification sémantique, regroupement ClaimCluster et niveau de détail du graphe de preuves.",
         "Multi-locataires pour l’édition serveur et isolation plus forte au-delà de l’architecture locale mono-utilisateur."
       ]

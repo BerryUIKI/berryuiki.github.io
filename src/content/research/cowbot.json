@@ -10,6 +10,7 @@
   "mediaAlt": "CowBot workspace concept illustration",
   "ogImage": "/og/research/cowbot.png",
   "accent": "teal",
+  "recentDate": "2026-12-13",
   "stack": [
     "Rust",
     "Tauri",
@@ -42,7 +43,8 @@
   "locales": {
     "en": {
       "role": "Open-source, local-first multi-agent collaboration platform",
-      "status": "Phase 2 in progress",
+      "status": "v0.1.24 shipped · 2026-12-13 · Phase 2 in progress",
+      "recent": "CowBot v0.1.24 shipped · 2026-12-13",
       "summary": "CowBot brings role-based agent teams, tasks and channels into one Rust workspace. It separates preparing a change from applying it, and records tool approvals and audit events whether the workspace runs locally or on a self-hosted server.",
       "mediaLabel": "Design concept",
       "mediaCaption": "Illustration from the CowBot repository. It shows the intended engineering workspace and is explicitly labelled as a concept, not a screenshot of the shipped desktop shell.",
@@ -59,7 +61,8 @@
     },
     "zh": {
       "role": "开源、本地优先的多智能体协作平台",
-      "status": "第二阶段进行中",
+      "status": "v0.1.24 已发布 · 2026-12-13 · 第二阶段进行中",
+      "recent": "CowBot v0.1.24 已发布 · 2026-12-13",
       "summary": "CowBot 把基于角色的智能体团队、任务和频道放进一个 Rust 工作空间。它把准备变更与执行写入分开，并记录工具审批与审计事件；工作空间既可以本地运行，也可以部署为自托管团队服务器。",
       "mediaLabel": "设计概念",
       "mediaCaption": "来自 CowBot 仓库的概念插图，展示目标中的工程工作空间。图中已明确标注为概念，并非已发布桌面壳的真实截图。",
@@ -76,7 +79,8 @@
     },
     "zh-hant": {
       "role": "開源、本地優先的多智慧體協作平台",
-      "status": "第二階段進行中",
+      "status": "v0.1.24 已發布 · 2026-12-13 · 第二階段進行中",
+      "recent": "CowBot v0.1.24 已發布 · 2026-12-13",
       "summary": "CowBot 將以角色為基礎的智慧體團隊、任務與頻道放入同一個 Rust 工作空間。它把準備變更與執行寫入分開，並記錄工具審批與稽核事件；工作空間可以在本機執行，也可以部署為自託管團隊伺服器。",
       "mediaLabel": "設計概念",
       "mediaCaption": "來自 CowBot 倉庫的概念插圖，展示目標中的工程工作空間。圖中已明確標示為概念，並非已發布桌面殼的真實截圖。",
@@ -93,7 +97,8 @@
     },
     "ja": {
       "role": "オープンソースのローカルファースト・マルチエージェント協働基盤",
-      "status": "フェーズ 2 進行中",
+      "status": "v0.1.24 リリース済み · 2026-12-13 · フェーズ 2 進行中",
+      "recent": "CowBot v0.1.24 リリース済み · 2026-12-13",
       "summary": "CowBot は、役割ベースのエージェントチーム、タスク、チャネルを一つの Rust ワークスペースにまとめます。変更の準備と実行を分離し、ツール承認と監査イベントを記録します。ローカル実行とセルフホストのチームサーバーの両方を想定しています。",
       "mediaLabel": "設計コンセプト",
       "mediaCaption": "CowBot リポジトリの概念イラストです。想定されるエンジニアリングワークスペースを示しており、出荷済みデスクトップシェルのスクリーンショットではないと明記されています。",
@@ -110,7 +115,8 @@
     },
     "ko": {
       "role": "오픈소스 로컬 우선 멀티 에이전트 협업 플랫폼",
-      "status": "2단계 진행 중",
+      "status": "v0.1.24 출시 · 2026-12-13 · 2단계 진행 중",
+      "recent": "CowBot v0.1.24 출시 · 2026-12-13",
       "summary": "CowBot은 역할 기반 에이전트 팀, 작업, 채널을 하나의 Rust 작업 공간에 모읍니다. 변경 준비와 적용을 분리하고 도구 승인과 감사 이벤트를 기록하며, 로컬 실행과 자체 호스팅 팀 서버를 모두 지원합니다.",
       "mediaLabel": "디자인 개념",
       "mediaCaption": "CowBot 저장소의 개념 일러스트입니다. 목표로 하는 엔지니어링 작업 공간을 보여주며, 출시된 데스크톱 셸의 실제 스크린샷이 아니라고 명시되어 있습니다.",
@@ -127,7 +133,8 @@
     },
     "de": {
       "role": "Open-Source-Plattform für lokale Multi-Agenten-Zusammenarbeit",
-      "status": "Phase 2 in Arbeit",
+      "status": "v0.1.24 veröffentlicht · 2026-12-13 · Phase 2 in Arbeit",
+      "recent": "CowBot v0.1.24 veröffentlicht · 2026-12-13",
       "summary": "CowBot vereint rollenbasierte Agententeams, Aufgaben und Kanäle in einem Rust-Arbeitsbereich. Vorbereitung und Ausführung einer Änderung sind getrennt; Tool-Freigaben und Audit-Ereignisse werden aufgezeichnet. Der Arbeitsbereich läuft lokal oder auf einem selbst gehosteten Teamserver.",
       "mediaLabel": "Designkonzept",
       "mediaCaption": "Illustration aus dem CowBot-Repository. Sie zeigt den beabsichtigten Engineering-Arbeitsbereich und ist ausdrücklich als Konzept gekennzeichnet, nicht als Screenshot der ausgelieferten Desktop-Shell.",
@@ -144,7 +151,8 @@
     },
     "fr": {
       "role": "Plateforme open source et locale de collaboration multi-agents",
-      "status": "Phase 2 en cours",
+      "status": "v0.1.24 publiée · 2026-12-13 · Phase 2 en cours",
+      "recent": "CowBot v0.1.24 publiée · 2026-12-13",
       "summary": "CowBot réunit des équipes d’agents basées sur des rôles, des tâches et des canaux dans un même espace de travail Rust. La préparation d’une modification est séparée de son application, et les validations d’outils ainsi que les événements d’audit sont consignés, en local ou sur un serveur auto-hébergé.",
       "mediaLabel": "Concept de conception",
       "mediaCaption": "Illustration du dépôt CowBot. Elle montre l’espace de travail d’ingénierie envisagé et est explicitement présentée comme un concept, pas comme une capture de l’application livrée.",

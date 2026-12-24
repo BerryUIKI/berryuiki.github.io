@@ -68,7 +68,7 @@
       "research": "01 CowBot · 02 Indexa · 03 Omera · 04 Taleno",
       "stack": "Rust · Tauri · SQLite · SolidJS · Vue · Python · FastAPI · LangGraph · HTML · CSS · JavaScript",
       "github": "github.com/BerryUIKI — les dépôts publics et les contributions sont présentés sur cette page.",
-      "contact": "berrywahlberg@gmail.com · Shanghai, CN",
+      "contact": "berrywahlberg@gmail.com",
       "love": "Merci de votre visite. Un pixel pour la route. ✦"
     },
     "language": {
@@ -91,6 +91,7 @@
   "research": {
     "title": "Recherche et projets",
     "subtitle": "Testez en local les autorisations des agents, la vérification des sources et la sélection d’images.",
+    "recent": "Actualités",
     "items": [
       {
         "n": "01",
@@ -350,8 +351,7 @@
     "subtitle": "Pour parler d'axes de recherche, de collaboration open source, ou simplement dire bonjour.",
     "cta": "Envoyer un e-mail ▸",
     "email": "berrywahlberg@gmail.com",
-    "emailLabel": "E-mail",
-    "location": "Shanghai, CN"
+    "emailLabel": "E-mail"
   },
   "footer": {
     "tagline": "Human × Intelligence",

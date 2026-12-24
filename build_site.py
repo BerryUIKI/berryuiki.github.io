@@ -387,6 +387,18 @@ def render_research(locale: str, posts: list) -> str:
             f'<div class="direction-card__demo">{render_demo(locale)}</div>'
             f"</article>"
         )
+    recent_projects = sorted(
+        (p for p in RESEARCH_PROJECTS if p.get("recentDate") and p["locales"][locale].get("recent")),
+        key=lambda p: p["recentDate"], reverse=True,
+    )
+    recent_links = ' <span aria-hidden="true">·</span> '.join(
+        f'<a href="{locale_path(locale, f"/research/{p["slug"]}/")}">{esc(p["locales"][locale]["recent"])}</a>'
+        for p in recent_projects
+    )
+    recent_line = (
+        f'<p class="research-recent"><span>{esc(r["recent"])}</span>{recent_links}</p>'
+        if recent_links else ""
+    )
     return f"""
 <section class="section" id="research">
   <div class="container">
@@ -395,6 +407,7 @@ def render_research(locale: str, posts: list) -> str:
       <h2 class="section-title">{esc(r["title"])}</h2>
       <p class="section-sub">{esc(r["subtitle"])}</p>
       <p class="research-disclosure"><strong>{esc(ui["concept"])}</strong> · {esc(ui["conceptDisclosure"])}</p>
+      {recent_line}
     </div>
     <nav class="prototype-links" aria-label="{esc_attr(r["title"])}">{"".join(links)}</nav>
     <div class="directions-grid">{"".join(cards[:3])}</div>
@@ -630,6 +643,7 @@ def render_notes_preview(locale: str, posts: list) -> str:
     </div>
     <div class="blog-teaser__grid">{cards}</div>
     <a class="blog-teaser__all" href="{BASE}/{path}/blog/">{esc(t["blog"]["all"])} →</a>
+    <p class="blog-feed"><a href="{BASE}/rss.xml">RSS</a> <span aria-hidden="true">·</span> <a href="{BASE}/atom.xml">Atom</a></p>
   </div>
 </section>"""
 
@@ -658,7 +672,6 @@ def render_contact(locale: str, posts: list) -> str:
           <div><dt>{esc(c["emailLabel"])}</dt><dd><a href="mailto:{esc_attr(c["email"])}">{esc(c["email"])}</a></dd></div>
           <div><dt>GitHub</dt><dd><a href="https://github.com/BerryUIKI">@BerryUIKI ↗</a></dd></div>
           <div><dt>X</dt><dd><a href="https://x.com/BerryUIKI">@BerryUIKI ↗</a></dd></div>
-          <div><dt>{esc(t["footer"]["contactTitle"])}</dt><dd>{esc(c["location"])}</dd></div>
         </dl>
       </div>
     </div>
@@ -673,7 +686,6 @@ def render_footer(locale: str, anchors=None) -> str:
     nav_links = "".join(f'<a href="{BASE}/{path}/#{a}">{esc(t["nav"][a])}</a>' for a in anchors)
     contact_col = (
         f'<a href="mailto:{esc_attr(t["contact"]["email"])}">{esc(t["contact"]["email"])}</a>'
-        f'<span>{esc(t["contact"]["location"])}</span>'
     )
     ui = t["ui"]
     return f"""
@@ -918,6 +930,22 @@ INDEX_REDIRECT = f"""<!doctype html>
 </html>"""
 
 
+def graph_schema(*nodes) -> dict:
+    return {"@context": "https://schema.org", "@graph": list(nodes)}
+
+
+def breadcrumb_node(locale: str, trail: list) -> dict:
+    """BreadcrumbList node. The localized home page is always the first item."""
+    items = [("BerryUIKI", f"{SITE_URL}{locale_path(locale, '/')}")] + trail
+    return {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": index, "name": name, "item": url}
+            for index, (name, url) in enumerate(items, 1)
+        ],
+    }
+
+
 def page_shell(locale: str, title: str, desc: str, body: str, suffix: str = "/",
                alternate_paths=None, schema=None, og_type: str = "website",
                robots: str = INDEX_ROBOTS, anchors=None,
@@ -929,14 +957,12 @@ def page_shell(locale: str, title: str, desc: str, body: str, suffix: str = "/",
     description = desc or meta["description"]
     canonical_path = locale_path(locale, suffix)
     canonical_url = f"{SITE_URL}{canonical_path}"
-    use_avatar = locale == "zh" and suffix == "/"
-    default_avatar = use_avatar and not og_image
     if og_image:
         share_path = og_image
         share_alt = og_image_alt or title or "BerryUIKI"
-    elif use_avatar:
-        share_path = "/share-avatar.jpg"
-        share_alt = t["about"]["avatarAlt"]
+    elif suffix == "/":
+        share_path = f"/og/home-{locale}.png"
+        share_alt = t["hero"]["title"]
     else:
         share_path = "/og.png"
         share_alt = "BerryUIKI"
@@ -948,7 +974,7 @@ def page_shell(locale: str, title: str, desc: str, body: str, suffix: str = "/",
         share_type = "image/webp"
     else:
         share_type = "image/png"
-    share_width, share_height = (720, 720) if default_avatar else (1200, 630)
+    share_width, share_height = 1200, 630
 
     alternates = alternate_paths if alternate_paths is not None else switch_paths(suffix)
     widget_paths = {code: alternates.get(code, locale_path(code, "/")) for code in LOCALE_CODES}
@@ -965,8 +991,7 @@ def page_shell(locale: str, title: str, desc: str, body: str, suffix: str = "/",
             f'href="{SITE_URL}{esc_attr(alternates[DEFAULT_LOCALE])}" />\n'
         )
 
-    person_schema = {
-        "@context": "https://schema.org",
+    person_node = {
         "@type": "Person",
         "@id": PERSON_ID,
         "image": f"{SITE_URL}/assets/avatar.webp",
@@ -978,9 +1003,20 @@ def page_shell(locale: str, title: str, desc: str, body: str, suffix: str = "/",
         "sameAs": SOCIAL_PROFILES,
         "jobTitle": "Researcher & Intelligent Systems Architect",
     }
-    if t["hero"]["name"] != person_schema["name"]:
-        person_schema["alternateName"] = t["hero"]["name"]
-    structured_data = json.dumps(schema or person_schema, ensure_ascii=False, separators=(",", ":"))
+    if t["hero"]["name"] != person_node["name"]:
+        person_node["alternateName"] = t["hero"]["name"]
+    if schema is None:
+        website_node = {
+            "@type": "WebSite",
+            "@id": f"{SITE_URL}/#website",
+            "name": "BerryUIKI",
+            "url": f"{SITE_URL}/",
+            "description": t["hero"]["subtitle2"],
+            "inLanguage": loc["htmlLang"],
+            "publisher": {"@id": PERSON_ID},
+        }
+        schema = graph_schema(person_node, website_node)
+    structured_data = json.dumps(schema, ensure_ascii=False, separators=(",", ":"))
 
     return f"""<!doctype html>
 <html lang="{esc_attr(loc["htmlLang"])}">
@@ -1012,7 +1048,7 @@ def page_shell(locale: str, title: str, desc: str, body: str, suffix: str = "/",
 <meta property="og:image:alt" content="{esc_attr(share_alt)}" />
 <meta property="og:image:width" content="{share_width}" />
 <meta property="og:image:height" content="{share_height}" />
-<meta name="twitter:card" content="{"summary" if default_avatar else "summary_large_image"}" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="{esc(full_title)}" />
 <meta name="twitter:description" content="{esc(description)}" />
 <meta name="twitter:image" content="{share_image}" />
@@ -1023,6 +1059,9 @@ def page_shell(locale: str, title: str, desc: str, body: str, suffix: str = "/",
 {alternate_links}  <link rel="alternate" type="application/rss+xml" title="BerryUIKI Notes · RSS" href="{SITE_URL}/rss.xml" />
   <link rel="alternate" type="application/atom+xml" title="BerryUIKI Notes · Atom" href="{SITE_URL}/atom.xml" />
   <link rel="icon" type="image/svg+xml" href="{BASE}/favicon.svg" />
+  <link rel="icon" href="{BASE}/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="{BASE}/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="{BASE}/apple-touch-icon.png" />
   <link rel="manifest" href="{BASE}/site.webmanifest" />
   <link rel="preload" href="{BASE}/fonts/PressStart2P.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="{BASE}/styles.css?v={CSS_V}" />
@@ -1208,8 +1247,12 @@ def render_blog_index(locale: str, posts: list) -> str:
         + f'<div class="blog-list">{items}</div></div></section></main>'
         + render_footer(locale, anchors)
     )
-    schema = {"@context": "https://schema.org", "@type": "Blog", "name": t["blog"]["title"],
-              "description": t["blog"]["sub"], "url": f"{SITE_URL}{locale_path(locale, '/blog/')}"}
+    blog_url = f"{SITE_URL}{locale_path(locale, '/blog/')}"
+    schema = graph_schema(
+        {"@type": "Blog", "name": t["blog"]["title"], "description": t["blog"]["sub"],
+         "url": blog_url, "inLanguage": LOCALE_BY_CODE[locale]["htmlLang"]},
+        breadcrumb_node(locale, [(t["blog"]["title"], blog_url)]),
+    )
     return page_shell(locale, t["blog"]["title"], t["blog"]["sub"], body, "/blog/",
                       schema=schema, anchors=anchors, robots=INDEX_ROBOTS if mine else "noindex,follow",
                       alternate_paths={p["lang"]: locale_path(p["lang"], "/blog/") for p in posts} if mine else {})
@@ -1237,14 +1280,20 @@ def render_blog_post(locale: str, post: dict, posts: list) -> str:
         + render_footer(locale, anchors)
     )
     post_url = f"{SITE_URL}{locale_path(locale, '/blog/' + post['slug'] + '/')}"
-    schema = {
-        "@context": "https://schema.org", "@type": "BlogPosting", "headline": post["title"],
-        "description": post.get("description", ""), "datePublished": post["date"].isoformat(),
-        "dateModified": post["updated"].isoformat(),
-        "inLanguage": LOCALE_BY_CODE[locale]["htmlLang"],
-        "url": post_url,
-        "author": {"@type": "Person", "@id": PERSON_ID, "name": "BerryUIKI", "url": SITE_URL, "sameAs": SOCIAL_PROFILES},
-    }
+    schema = graph_schema(
+        {
+            "@type": "BlogPosting", "headline": post["title"],
+            "description": post.get("description", ""), "datePublished": post["date"].isoformat(),
+            "dateModified": post["updated"].isoformat(),
+            "inLanguage": LOCALE_BY_CODE[locale]["htmlLang"],
+            "url": post_url,
+            "author": {"@type": "Person", "@id": PERSON_ID, "name": "BerryUIKI", "url": SITE_URL, "sameAs": SOCIAL_PROFILES},
+        },
+        breadcrumb_node(locale, [
+            (t["blog"]["title"], f"{SITE_URL}{locale_path(locale, '/blog/')}"),
+            (post["title"], post_url),
+        ]),
+    )
     return page_shell(locale, post["title"], post.get("description", ""), body,
                       f'/blog/{post["slug"]}/', alternate_paths=translations,
                       schema=schema, og_type="article", anchors=anchors,
@@ -1358,17 +1407,22 @@ def render_research_project(locale: str, project: dict, posts: list) -> str:
         + render_footer(locale, anchors)
     )
     project_url = f"{SITE_URL}{locale_path(locale, f'/research/{slug}/')}"
-    schema = {
-        "@context": "https://schema.org",
-        "@type": "SoftwareSourceCode",
-        "name": project["name"],
-        "description": copy["summary"],
-        "url": project_url,
-        "codeRepository": project["repo"],
-        "programmingLanguage": project["stack"],
-        "inLanguage": LOCALE_BY_CODE[locale]["htmlLang"],
-        "author": {"@type": "Person", "@id": PERSON_ID, "name": "BerryUIKI", "url": SITE_URL, "sameAs": SOCIAL_PROFILES},
-    }
+    schema = graph_schema(
+        {
+            "@type": "SoftwareSourceCode",
+            "name": project["name"],
+            "description": copy["summary"],
+            "url": project_url,
+            "codeRepository": project["repo"],
+            "programmingLanguage": project["stack"],
+            "inLanguage": LOCALE_BY_CODE[locale]["htmlLang"],
+            "author": {"@type": "Person", "@id": PERSON_ID, "name": "BerryUIKI", "url": SITE_URL, "sameAs": SOCIAL_PROFILES},
+        },
+        breadcrumb_node(locale, [
+            (T[locale]["nav"]["research"], f"{SITE_URL}{locale_path(locale, '/')}#research"),
+            (project["name"], project_url),
+        ]),
+    )
     return page_shell(locale, project["name"], copy["summary"], body,
                       f"/research/{slug}/", alternate_paths=alt_paths,
                       schema=schema, anchors=anchors,
@@ -1555,6 +1609,8 @@ def render_not_found() -> str:
 <meta name="robots" content="noindex,follow" />
 <meta name="theme-color" content="#07080C" />
 <link rel="icon" type="image/svg+xml" href="{BASE}/favicon.svg" />
+<link rel="icon" href="{BASE}/favicon.ico" sizes="any" />
+<link rel="apple-touch-icon" sizes="180x180" href="{BASE}/apple-touch-icon.png" />
 <link rel="stylesheet" href="{BASE}/styles.css?v={CSS_V}" />
 </head>
 <body>

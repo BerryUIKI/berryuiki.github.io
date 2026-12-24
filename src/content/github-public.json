@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-18",
+  "checked_on": "2026-12-24",
   "source": "https://github.com/BerryUIKI?tab=repositories",
   "scope": "Public repositories, including forks, archived and empty repositories. A non-fork is not necessarily an original or completed product.",
   "repositories": [
@@ -62,6 +62,12 @@
       "isFork": false,
       "name": "berry-ai-harness",
       "url": "https://github.com/BerryUIKI/berry-ai-harness"
+    },
+    {
+      "isArchived": false,
+      "isFork": false,
+      "name": "Berry-Visual-Review-Studio",
+      "url": "https://github.com/BerryUIKI/Berry-Visual-Review-Studio"
     },
     {
       "isArchived": false,
@@ -332,6 +338,12 @@
       "isFork": true,
       "name": "skills-anthropics",
       "url": "https://github.com/BerryUIKI/skills-anthropics"
+    },
+    {
+      "isArchived": false,
+      "isFork": false,
+      "name": "smart-trader",
+      "url": "https://github.com/BerryUIKI/smart-trader"
     },
     {
       "isArchived": false,

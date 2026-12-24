@@ -68,7 +68,7 @@
       "research": "01 CowBot · 02 Indexa · 03 Omera · 04 Taleno",
       "stack": "Rust · Tauri · SQLite · SolidJS · Vue · Python · FastAPI · LangGraph · HTML · CSS · JavaScript",
       "github": "github.com/BerryUIKI — 公開リポジトリとコントリビューションはこのページに表示しています。",
-      "contact": "berrywahlberg@gmail.com · 中国 · 上海",
+      "contact": "berrywahlberg@gmail.com",
       "love": "来てくれてありがとう。ピクセルをひとつどうぞ。✦"
     },
     "language": {
@@ -91,6 +91,7 @@
   "research": {
     "title": "研究とプロジェクト",
     "subtitle": "エージェントの権限、検索結果の根拠、生成画像の選別をローカルで試せます。",
+    "recent": "最近の更新",
     "items": [
       {
         "n": "01",
@@ -350,8 +351,7 @@
     "subtitle": "研究テーマ、オープンソースの協働、あるいはただの挨拶でも。気軽にどうぞ。",
     "cta": "メールを送る ▸",
     "email": "berrywahlberg@gmail.com",
-    "emailLabel": "メール",
-    "location": "中国 · 上海"
+    "emailLabel": "メール"
   },
   "footer": {
     "tagline": "Human × Intelligence",

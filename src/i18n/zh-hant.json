@@ -68,7 +68,7 @@
       "research": "01 CowBot · 02 Indexa · 03 Omera · 04 Taleno",
       "stack": "Rust · Tauri · SQLite · SolidJS · Vue · Python · FastAPI · LangGraph · HTML · CSS · JavaScript",
       "github": "github.com/BerryUIKI —— 公開倉庫與貢獻紀錄見本頁。",
-      "contact": "berrywahlberg@gmail.com · 中國 · 上海",
+      "contact": "berrywahlberg@gmail.com",
       "love": "謝謝你路過，送你一個像素。✦"
     },
     "language": {
@@ -91,6 +91,7 @@
   "research": {
     "title": "研究與專案",
     "subtitle": "透過互動原型探索智慧代理的操作權限、知識檢索的證據與生成圖像的篩選。所有示範都在本機執行。",
+    "recent": "最近動態",
     "items": [
       {
         "n": "01",
@@ -350,8 +351,7 @@
     "subtitle": "歡迎交流研究方向、開源協作，或者只是打個招呼。",
     "cta": "寫信給我 ▸",
     "email": "berrywahlberg@gmail.com",
-    "emailLabel": "電子郵件",
-    "location": "中國 · 上海"
+    "emailLabel": "電子郵件"
   },
   "footer": {
     "tagline": "Human × Intelligence",
