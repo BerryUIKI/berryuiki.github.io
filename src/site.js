@@ -137,6 +137,15 @@
     var progressBar = document.querySelector('.scroll-progress');
     var progressFill = progressBar ? progressBar.querySelector('span') : null;
     var backTop = document.querySelector('[data-back-to-top]');
+    var scrollHint = document.querySelector('[data-scroll-hint]');
+    function toggleScrollHint() {
+      if (!scrollHint) return;
+      var hidden = window.scrollY > 80;
+      scrollHint.classList.toggle('is-hidden', hidden);
+      scrollHint.tabIndex = hidden ? -1 : 0;
+      if (hidden) scrollHint.setAttribute('aria-hidden', 'true');
+      else scrollHint.removeAttribute('aria-hidden');
+    }
     function onScroll() {
       var doc = document.documentElement;
       var max = doc.scrollHeight - window.innerHeight;
@@ -144,6 +153,7 @@
       if (progressFill) progressFill.style.transform = 'scaleX(' + ratio + ')';
       if (progressBar) progressBar.setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
       if (backTop) backTop.hidden = window.scrollY < 480;
+      toggleScrollHint();
     }
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);

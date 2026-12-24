@@ -86,7 +86,8 @@
     "cta2": "Kontakt aufnehmen ▸",
     "terminalLabel": "Terminal öffnen: $ whoami",
     "title": "Wo Intelligenz auf Kreativität trifft",
-    "name": "BerryUIKI"
+    "name": "BerryUIKI",
+    "scroll": "Nach unten scrollen"
   },
   "research": {
     "title": "Forschung und Projekte",

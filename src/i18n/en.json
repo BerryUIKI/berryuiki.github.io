@@ -86,7 +86,8 @@
     "cta2": "Get in touch ▸",
     "terminalLabel": "Open terminal: $ whoami",
     "title": "Where Intelligence Meets Creativity",
-    "name": "BerryUIKI"
+    "name": "BerryUIKI",
+    "scroll": "Scroll to explore"
   },
   "research": {
     "title": "Research and projects",

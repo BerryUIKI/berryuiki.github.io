@@ -732,16 +732,61 @@ class SiteTests(unittest.TestCase):
                 self.assertIn(site.esc(name), github, code)
 
     def test_fonts_are_ofl_and_no_zpix_is_published(self):
-        font = self.dist / "fonts" / "PressStart2P.woff2"
-        self.assertEqual(font.read_bytes()[:4], b"wOF2")
-        self.assertFalse((self.dist / "fonts" / "PressStart2P.ttf").exists())
-        self.assertIn('/fonts/PressStart2P.woff2', self.css)
+        for name in ("PressStart2P.woff2", "PixelifySans.woff2",
+                     "NotoSansSC-Headings.woff2", "NotoSansKR-Headings.woff2"):
+            font = self.dist / "fonts" / name
+            self.assertEqual(font.read_bytes()[:4], b"wOF2", name)
+            self.assertIn(f"/fonts/{name}", self.css)
+        self.assertFalse([p for p in (self.dist / "fonts").iterdir() if p.suffix == ".ttf"])
+        for name in ("OFL-PressStart2P.txt", "OFL-PixelifySans.txt",
+                     "OFL-NotoSansSC.txt", "OFL-NotoSansKR.txt"):
+            self.assertTrue((self.dist / "fonts" / name).is_file(), name)
+        self.assertIn('--font-display: "Pixelify Sans", "Noto Sans SC Headings", "Noto Sans KR Headings"', self.css)
+        self.assertIn('--font-mono: "Cascadia Code", "Cascadia Mono"', self.css)
         for code in self.codes:
             home = self.sources[self.home(code)]
-            self.assertIn('as="font" type="font/woff2" crossorigin', home)
+            self.assertIn('/fonts/PressStart2P.woff2" as="font" type="font/woff2" crossorigin', home)
+            self.assertIn('/fonts/PixelifySans.woff2" as="font" type="font/woff2" crossorigin', home)
             self.assertIn('fetchpriority="high"', home)
-        self.assertTrue((self.dist / "fonts" / "OFL-PressStart2P.txt").is_file())
+            if code in ("zh", "zh-hant", "ja"):
+                self.assertIn("/fonts/NotoSansSC-Headings.woff2", home)
+                self.assertNotIn("NotoSansKR-Headings.woff2", home)
+            elif code == "ko":
+                self.assertIn("/fonts/NotoSansKR-Headings.woff2", home)
+                self.assertNotIn("NotoSansSC-Headings.woff2", home)
+            else:
+                self.assertNotIn("NotoSansSC-Headings.woff2", home)
+                self.assertNotIn("NotoSansKR-Headings.woff2", home)
         self.assertFalse([p for p in self.dist.rglob("*") if "zpix" in p.name.lower()])
+
+    def test_display_typography_theme_and_scroll_hint(self):
+        for selector in (".hero__title {", ".section-title {", ".direction-card__title {",
+                         ".principle h3 {", ".blog-post h1 {", ".blog-post__body h2 {",
+                         ".research-panel h2 {", ".concept-card h2 {"):
+            start = self.css.index(selector)
+            block = self.css[start:self.css.index("}", start)]
+            self.assertIn("font-family: var(--font-display)", block, selector)
+            self.assertIn("font-weight: 700", block, selector)
+        kicker = self.css[self.css.index(".section-kicker {"):]
+        kicker = kicker[:kicker.index("}")]
+        self.assertIn("font-family: var(--font-mono)", kicker)
+        self.assertNotIn("--font-pixel", kicker)
+        for snippet in ("text-autospace: normal", "text-wrap: pretty", "--dimmer: #5a6274",
+                        "mask-image: linear-gradient(to bottom, #000 calc(100% - 56px), transparent 100%)",
+                        ".portrait-stage::after",
+                        ".hero__scroll-pointer",
+                        "scroll-pointer 1.6s steps(4) infinite"):
+            self.assertIn(snippet, self.css)
+        self.assertIn("@media (prefers-reduced-motion: no-preference) {\n  .hero__scroll {", self.css)
+        for code in self.codes:
+            home = self.sources[self.home(code)]
+            self.assertIn('data-scroll-hint', home)
+            self.assertIn('href="#about"', home)
+            self.assertIn(f'aria-label="{site.esc_attr(site.T[code]["hero"]["scroll"])}"', home)
+            blog = f"/{site.LOCALE_BY_CODE[code]['path']}/blog/"
+            self.assertNotIn("data-scroll-hint", self.sources[blog])
+        self.assertIn("data-scroll-hint", self.site_js)
+        self.assertIn("is-hidden", self.site_js)
 
     def test_cta_arrows_stay_with_their_label(self):
         for code in self.codes:

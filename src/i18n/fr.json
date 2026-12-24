@@ -86,7 +86,8 @@
     "cta2": "Me contacter ▸",
     "terminalLabel": "Ouvrir le terminal : $ whoami",
     "title": "À la croisée de l’intelligence et de la créativité",
-    "name": "BerryUIKI"
+    "name": "BerryUIKI",
+    "scroll": "Faire défiler"
   },
   "research": {
     "title": "Recherche et projets",
