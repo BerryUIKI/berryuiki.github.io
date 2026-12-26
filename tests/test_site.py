@@ -532,9 +532,15 @@ class SiteTests(unittest.TestCase):
             path = self.home(code) + "creations/"
             self.assertIn(f'href="{path}"', self.sources[self.home(code)])
             gallery = self.sources[path]
-            self.assertEqual(gallery.count('src="/creations/daily/'), 24)
-            for number in range(1, 25):
-                self.assertIn(f'href="/creations/daily/{number:02}.png"', gallery)
+            self.assertNotIn("/creations/daily/", gallery)
+            pet = self.sources[path + "pets/huayuqi/"]
+            self.assertIn("huayuqi-desktop.zip", pet)
+            self.assertIn("CODEX_HOME", pet)
+            for key, (character, _) in site.ALBUMS.items():
+                target = path + "stickers/" + key + "/"
+                self.assertIn(target, gallery)
+                self.assertIn(target, self.sources[path + "characters/" + character + "/"])
+                self.assertIn(f'/creations/{key}.jpg', self.sources[target])
             for other in self.codes:
                 self.assertIn(f'href="{self.home(other)}creations/"', gallery)
 
@@ -544,7 +550,7 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(len(urls), len(set(urls)))
         expected = {self.home(code) for code in self.codes}
         expected.update(self.home(code) + f'research/{project["slug"]}/' for code in self.codes for project in site.RESEARCH_PROJECTS)
-        expected.update(self.home(code) + "creations/" for code in self.codes)
+        expected.update(self.home(code) + "creations/" + route for code in self.codes for route in site.GALLERY_ROUTES)
         expected.update(self.home(code) + "blog/" for code in self.published)
         expected.update(self.home(p["lang"]) + f'blog/{p["slug"]}/' for p in self.posts)
         self.assertEqual(set(urls), {"https://berryuiki.com" + path for path in expected})
