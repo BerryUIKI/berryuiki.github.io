@@ -61,7 +61,7 @@ CONTRIBUTIONS = load_snapshot()
 
 # Section order: Hero, About, Research, Notes, Contributions, Toolbox, Principles, Contact.
 # Notes is hidden (and removed from navigation) until posts exist.
-ANCHORS = ["about", "research", "notes", "github", "toolbox", "principles", "contact"]
+ANCHORS = ["about", "research", "notes", "github", "toolbox", "creations", "principles", "contact"]
 SECTION_INDEX = {anchor: i for i, anchor in enumerate(ANCHORS, 1)}
 
 # Brand guide chart standard: heatmap on a 24px pitch, square corners.
@@ -450,6 +450,7 @@ def render_about(locale: str) -> str:
         <button type="button" aria-pressed="true">{esc(a["portraitLabel"])}</button>
         <button type="button" aria-pressed="false">{esc(a["avatarLabel"])}</button>
       </figcaption>
+      <a class="album-link" href="{locale_path(locale, '/creations/')}">{esc(t["gallery"]["link"])} →</a>
     </figure>
   </div>
 </section>"""
@@ -592,6 +593,57 @@ def render_toolbox(locale: str, anchors: list) -> str:
     <p class="toolbox-hint">{esc(tb["hint"])}</p>
   </div>
 </section>"""
+
+
+def render_creations(locale: str, anchors: list, full=False) -> str:
+    t = T[locale]
+    gallery = t["gallery"]
+    title = esc(gallery["title"])
+    suffix = "/creations/"
+    path = locale_path(locale, suffix)
+    if not full:
+        previews = "".join(
+            f'<img src="{BASE}/creations/daily/{i:02}.png" alt="" loading="lazy" width="240" height="240">'
+            for i in (17, 2, 19, 24)
+        )
+        return f"""
+<section class="section" id="creations">
+  <div class="container">
+    <p class="section-kicker">{esc(kicker(anchors.index("creations") + 1, "creations", t))}</p>
+    <a class="album-preview" href="{path}">
+      <div><h2 class="section-title">{title}</h2>
+        <span class="album-link">{esc(gallery["link"])} →</span></div>
+      <div class="album-strip">{previews}</div>
+    </a>
+  </div>
+</section>"""
+
+    cards = "".join(
+        f'<li><a href="{BASE}/creations/daily/{i:02}.png">'
+        f'<img src="{BASE}/creations/daily/{i:02}.png" alt="" loading="lazy" width="240" height="240">'
+        f'<span>{esc(label)}</span></a></li>'
+        for i, label in enumerate(gallery["labels"], 1)
+    )
+    body = render_nav(locale, switch_paths(suffix), anchors) + f"""
+<main id="main-content">
+  <section class="section page-intro">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-kicker">{esc(t["nav"]["creations"])}</p>
+        <h1 class="section-title">{title}</h1>
+        <p class="section-sub">{esc(gallery["description"])}</p>
+      </div>
+      <ul class="album-grid">{cards}</ul>
+    </div>
+  </section>
+</main>""" + render_footer(locale, anchors)
+    url = SITE_URL + path
+    schema = graph_schema(
+        {"@type": "CollectionPage", "name": gallery["title"], "url": url},
+        breadcrumb_node(locale, [(gallery["title"], url)]),
+    )
+    return page_shell(locale, gallery["title"], gallery["description"], body, suffix,
+                      alternate_paths=switch_paths(suffix), schema=schema, anchors=anchors)
 
 
 def render_principles(locale: str, anchors: list) -> str:
@@ -1098,6 +1150,7 @@ def render_home(locale: str, posts: list) -> str:
         + render_notes_preview(locale, posts)
         + render_github(locale, anchors)
         + render_toolbox(locale, anchors)
+        + render_creations(locale, anchors)
         + render_principles(locale, anchors)
         + render_contact(locale, posts)
         + "</main>"
@@ -1440,10 +1493,9 @@ def render_research_project(locale: str, project: dict, posts: list) -> str:
                       og_image=project["ogImage"], og_image_alt=f'{project["name"]} — {copy["role"]}')
 
 
-def render_project_redirect(slug: str) -> str:
-    project = RESEARCH_BY_SLUG[slug]
+def render_locale_redirect(route: str, title: str) -> str:
     links = " · ".join(
-        f'<a href="/{LOCALE_BY_CODE[code]["path"]}/research/{slug}/">{esc(LOCALE_BY_CODE[code]["label"])}</a>'
+        f'<a href="/{LOCALE_BY_CODE[code]["path"]}/{route}/">{esc(LOCALE_BY_CODE[code]["label"])}</a>'
         for code in LOCALE_CODES
     )
     return f'''<!doctype html>
@@ -1451,7 +1503,7 @@ def render_project_redirect(slug: str) -> str:
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>{esc(project["name"])} · BerryUIKI</title>
+<title>{esc(title)} · BerryUIKI</title>
 <meta name="robots" content="noindex" />
 <script>
 (function () {{
@@ -1474,7 +1526,7 @@ def render_project_redirect(slug: str) -> str:
     }}
   }}
   if (!target) target = DEFAULT;
-  location.replace('/' + target + '/research/{slug}/');
+  location.replace('/' + target + '/{route}/');
 }})();
 </script>
 </head>
@@ -1575,7 +1627,7 @@ def build_sitemap(posts: list) -> str:
     urls = []
     for loc in LOCALES:
         code = loc["code"]
-        urls.append(locale_path(code, "/"))
+        urls.extend([locale_path(code, "/"), locale_path(code, "/creations/")])
         urls.extend(locale_path(code, f'/research/{project["slug"]}/') for project in RESEARCH_PROJECTS)
         if not any(post["lang"] == code for post in posts):
             continue
@@ -1689,6 +1741,11 @@ def main():
             project_dir.mkdir(parents=True, exist_ok=True)
             (project_dir / "index.html").write_text(render_research_project(code, project, posts), encoding="utf-8")
 
+        gallery_dir = d / "creations"
+        gallery_dir.mkdir(exist_ok=True)
+        gallery = render_creations(code, active_anchors(posts, code), full=True)
+        (gallery_dir / "index.html").write_text(gallery, encoding="utf-8")
+
         blog_dir = d / "blog"
         blog_dir.mkdir(exist_ok=True)
         (blog_dir / "index.html").write_text(render_blog_index(code, posts), encoding="utf-8")
@@ -1700,8 +1757,10 @@ def main():
     for project in RESEARCH_PROJECTS:
         redirect_dir = DIST / "research" / project["slug"]
         redirect_dir.mkdir(parents=True, exist_ok=True)
-        (redirect_dir / "index.html").write_text(render_project_redirect(project["slug"]), encoding="utf-8")
+        (redirect_dir / "index.html").write_text(render_locale_redirect("research/" + project["slug"], project["name"]), encoding="utf-8")
 
+    (DIST / "creations" / "index.html").write_text(
+        render_locale_redirect("creations", "Creations"), encoding="utf-8")
     (DIST / "sitemap.xml").write_text(build_sitemap(posts), encoding="utf-8")
     (DIST / "rss.xml").write_text(build_rss(posts), encoding="utf-8")
     (DIST / "atom.xml").write_text(build_atom(posts), encoding="utf-8")

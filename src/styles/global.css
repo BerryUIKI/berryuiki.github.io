@@ -2703,6 +2703,9 @@ html:lang(ko) .hero__title { word-break: keep-all; }
     width: 148px;
   }
 
+}
+
+@media (max-width: 1080px) {
   .global-nav__links {
     display: none;
   }
@@ -2754,6 +2757,9 @@ html:lang(ko) .hero__title { word-break: keep-all; }
     color: var(--accent);
   }
 
+}
+
+@media (max-width: 960px) {
   #research .section-head { margin-bottom: 16px; }
   .prototype-links { gap: 6px; margin-bottom: 16px; }
   .prototype-links a {
@@ -3449,4 +3455,46 @@ html:lang(ko) .hero__title { word-break: keep-all; }
   .research-panel {
     padding: 18px;
   }
+}
+
+/* Character gallery */
+.album-link {
+  display: block;
+  margin-top: 1rem;
+  color: var(--accent-2);
+  font-size: .9rem;
+}
+.about-portrait .album-link { text-align: center; }
+.album-preview {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  align-items: center;
+  gap: 1rem;
+  padding: clamp(16px, 3vw, 36px);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.album-strip, .album-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.album-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(140px, 44%), 1fr));
+  list-style: none;
+  padding: 0;
+}
+.album-grid a {
+  display: grid;
+  gap: .6rem;
+  padding: 12px;
+  text-align: center;
+  color: var(--ink-soft);
+  background: var(--bg-sunken);
+  border: 1px solid var(--line);
+}
+.album-strip img, .album-grid img { width: 100%; height: auto; }
+.album-preview:hover, .album-grid a:hover { border-color: var(--accent); }
+@media (max-width: 720px) {
+  .album-preview { grid-template-columns: 1fr; }
 }

@@ -191,7 +191,7 @@ class SiteTests(unittest.TestCase):
             expected = ["about", "research"]
             if code in self.published:
                 expected.append("notes")
-            expected.extend(["github", "toolbox", "principles", "contact"])
+            expected.extend(["github", "toolbox", "creations", "principles", "contact"])
             route = self.home(code)
             page = self.pages[route]
             source = self.sources[route]
@@ -402,10 +402,10 @@ class SiteTests(unittest.TestCase):
             self.assertIn('/zh/#notes', zh_home)
             self.assertIn("第一篇笔记", zh_home)
             self.assertIn("// 03 笔记", zh_home)
-            self.assertIn("// 07 联系", zh_home)
+            self.assertIn("// 08 联系", zh_home)
             en_home = (Path(dist_dir) / "en" / "index.html").read_text(encoding="utf-8")
             self.assertNotIn('id="notes"', en_home)
-            self.assertIn("// 06 Contact", en_home)
+            self.assertIn("// 07 Contact", en_home)
             self.assertIn("第一篇笔记", (Path(dist_dir) / "zh" / "blog" / "first-note" / "index.html").read_text(encoding="utf-8"))
             sitemap = (Path(dist_dir) / "sitemap.xml").read_text(encoding="utf-8")
             self.assertIn("/zh/blog/first-note/", sitemap)
@@ -526,12 +526,25 @@ class SiteTests(unittest.TestCase):
                     else:
                         self.assertIn(target, self.pages, route)
 
+    def test_creations_gallery(self):
+        self.assertIn("location.replace('/' + target + '/creations/')", self.sources["/creations/"])
+        for code in self.codes:
+            path = self.home(code) + "creations/"
+            self.assertIn(f'href="{path}"', self.sources[self.home(code)])
+            gallery = self.sources[path]
+            self.assertEqual(gallery.count('src="/creations/daily/'), 24)
+            for number in range(1, 25):
+                self.assertIn(f'href="/creations/daily/{number:02}.png"', gallery)
+            for other in self.codes:
+                self.assertIn(f'href="{self.home(other)}creations/"', gallery)
+
     def test_sitemap_lists_all_locales_and_only_current_pages(self):
         tree = ET.fromstring((self.dist / "sitemap.xml").read_text(encoding="utf-8"))
         urls = [node.text for node in tree.findall(".//{*}loc")]
         self.assertEqual(len(urls), len(set(urls)))
         expected = {self.home(code) for code in self.codes}
         expected.update(self.home(code) + f'research/{project["slug"]}/' for code in self.codes for project in site.RESEARCH_PROJECTS)
+        expected.update(self.home(code) + "creations/" for code in self.codes)
         expected.update(self.home(code) + "blog/" for code in self.published)
         expected.update(self.home(p["lang"]) + f'blog/{p["slug"]}/' for p in self.posts)
         self.assertEqual(set(urls), {"https://berryuiki.com" + path for path in expected})
