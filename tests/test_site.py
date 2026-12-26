@@ -540,7 +540,14 @@ class SiteTests(unittest.TestCase):
                 target = path + "stickers/" + key + "/"
                 self.assertIn(target, gallery)
                 self.assertIn(target, self.sources[path + "characters/" + character + "/"])
-                self.assertIn(f'/creations/{key}.jpg', self.sources[target])
+                art = key
+                if key == "office":
+                    art = {"zh": "office", "zh-hant": "office", "en": "office-en"}.get(code, "office-neutral")
+                self.assertIn(f'/creations/{art}.jpg', self.sources[target])
+                for page in (gallery, self.sources[path + "characters/" + character + "/"]):
+                    self.assertIn(f'/creations/{art}-cover.jpg', page)
+                for other in self.codes:
+                    self.assertIn(f'href="{self.home(other)}creations/stickers/{key}/"', self.sources[target])
             for other in self.codes:
                 self.assertIn(f'href="{self.home(other)}creations/"', gallery)
 

@@ -607,6 +607,12 @@ GALLERY_ROUTES = ["", "pets/huayuqi/", "characters/huayuqi/", "characters/spirit
 GALLERY_ROUTES.extend(f"stickers/{key}/" for key in ALBUMS)
 
 
+def album_art(key, locale):
+    if key != "office" or locale in ("zh", "zh-hant"):
+        return key
+    return "office-en" if locale == "en" else "office-neutral"
+
+
 def render_creations(locale, anchors, route=None):
     t = T[locale]
     g = {key: esc(value) for key, value in t["gallery"].items()}
@@ -661,7 +667,7 @@ def render_creations(locale, anchors, route=None):
             link, qr = WECHAT[key]
             content += f"""<a class="btn btn-primary" href="{esc_attr(link)}">{g['wechat']}</a>
 <img width="180" src="{esc_attr(qr)}" alt="{g['wechat']}">"""
-        content += f"""<img class="studio-poster" src="{media}{key}.jpg" alt="{title} · {count} {g['stickers']}">
+        content += f"""<img class="studio-poster" src="{media}{album_art(key, locale)}.jpg" alt="{title} · {count} {g['stickers']}">
 <p>© BerryUIKI</p><button type="button" data-share-album hidden>{g['share']}</button>"""
     else:
         selected = route.split("/")[1] if route else "all"
@@ -677,7 +683,7 @@ def render_creations(locale, anchors, route=None):
             if selected not in ("all", character):
                 continue
             cards.append(f"""<a href="{root}stickers/{key}/">
-<img loading="lazy" width="1080" height="567" src="{media}{key}-cover.jpg" alt="">
+<img loading="lazy" width="1080" height="567" src="{media}{album_art(key, locale)}-cover.jpg" alt="">
 <strong>{g[key]} ↗</strong><small>{g[character]} · {count}</small></a>""")
         content = f'<div class="studio-tabs">{"".join(filters)}</div><div class="studio-grid">{"".join(cards)}</div>'
 
