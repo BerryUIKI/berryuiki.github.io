@@ -541,8 +541,9 @@ class SiteTests(unittest.TestCase):
                 self.assertIn(target, gallery)
                 self.assertIn(target, self.sources[path + "characters/" + character + "/"])
                 art = key
-                if key == "office":
-                    art = {"zh": "office", "zh-hant": "office", "en": "office-en"}.get(code, "office-neutral")
+                if key in ("office", "daily"):
+                    art = key + {"zh": "", "zh-hant": "", "en": "-en"}.get(code, "-neutral")
+                    self.assertIn("https://t.me/addstickers/", self.sources[target])
                 self.assertIn(f'/creations/{art}.jpg', self.sources[target])
                 for page in (gallery, self.sources[path + "characters/" + character + "/"]):
                     self.assertIn(f'/creations/{art}-cover.jpg', page)
