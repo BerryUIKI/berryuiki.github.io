@@ -1,4 +1,26 @@
 ;(function () {
+  const dialog = document.querySelector('.poster-dialog');
+  if (dialog && typeof dialog.showModal === 'function') {
+    const poster = document.querySelector('.studio-poster');
+    const zoom = document.querySelector('[data-zoom]');
+    const viewport = dialog.querySelector('.poster-scroll');
+    zoom.hidden = false;
+    function enlarge() {
+      if (!viewport.firstChild) {
+        const image = poster.cloneNode();
+        image.removeAttribute('class');
+        viewport.appendChild(image);
+      }
+      dialog.showModal();
+      viewport.scrollTo(0, 0);
+    }
+    zoom.onclick = enlarge;
+    poster.onclick = enlarge;
+    dialog.onclick = function (event) {
+      if (event.target === dialog) dialog.close();
+    };
+    dialog.onkeydown = function (event) { event.stopPropagation(); };
+  }
   const copy = document.querySelector('[data-share-album], [data-copy-prompt]');
   if (copy && navigator.clipboard) {
     copy.hidden = false;

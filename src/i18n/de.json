@@ -4,6 +4,9 @@
     "description": "Ich erforsche die Zusammenarbeit von Menschen und autonomen Agenten und entwickle intelligente Systeme für Wissensarbeit und kreative Prozesse."
   },
   "gallery": {
+    "newTab": "Öffnet in neuem Tab",
+    "zoom": "Poster vergrößern",
+    "closePreview": "Vorschau schließen",
     "title": "Figuren und Werke",
     "stickers": "Sticker",
     "pets": "Desktop-Pets",

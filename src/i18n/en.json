@@ -4,6 +4,9 @@
     "description": "I study how people collaborate with autonomous agents and build intelligent systems for knowledge work and creative practice."
   },
   "gallery": {
+    "newTab": "Opens in a new tab",
+    "zoom": "Enlarge poster",
+    "closePreview": "Close preview",
     "title": "Characters & creations",
     "stickers": "Stickers",
     "pets": "Desktop pets",

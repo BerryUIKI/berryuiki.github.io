@@ -4,6 +4,9 @@
     "description": "J’étudie la collaboration entre humains et agents autonomes et je conçois des systèmes intelligents pour la recherche et la création."
   },
   "gallery": {
+    "newTab": "Ouvre un nouvel onglet",
+    "zoom": "Agrandir l’affiche",
+    "closePreview": "Fermer l’aperçu",
     "title": "Personnages et créations",
     "stickers": "Stickers",
     "pets": "Compagnons de bureau",
