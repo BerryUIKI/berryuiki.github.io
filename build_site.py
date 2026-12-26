@@ -608,9 +608,9 @@ GALLERY_ROUTES.extend(f"stickers/{key}/" for key in ALBUMS)
 
 
 def album_art(key, locale):
-    if key != "office" or locale in ("zh", "zh-hant"):
+    if key not in ("office", "daily") or locale in ("zh", "zh-hant"):
         return key
-    return "office-en" if locale == "en" else "office-neutral"
+    return key + ("-en" if locale == "en" else "-neutral")
 
 
 def render_creations(locale, anchors, route=None):
@@ -625,7 +625,7 @@ def render_creations(locale, anchors, route=None):
   <div class="container">
     <p class="section-kicker">{esc(kicker(anchors.index("creations") + 1, "creations", t))}</p>
     <div class="studio-home">
-      <a href="{root}"><img loading="lazy" src="{media}daily-cover.jpg" alt=""><strong>{g['stickers']} ↗</strong></a>
+      <a href="{root}"><img loading="lazy" src="{media}{album_art('daily', locale)}-cover.jpg" alt=""><strong>{g['stickers']} ↗</strong></a>
       <a href="{root}characters/spirit/"><img loading="lazy" src="{media}ghost-cover.jpg" alt=""><strong>{g['spirit']} ↗</strong></a>
       <a href="{pet}"><video muted playsinline preload="metadata" src="{media}pet.mp4#t=0.2" aria-hidden="true"></video><strong>Codex · {g['pets']} ↗</strong></a>
     </div>
@@ -643,7 +643,7 @@ def render_creations(locale, anchors, route=None):
 <div class="pet-stage">
   <div><div class="pet-frame" role="img" aria-label="{title}"></div>
     <div class="studio-tabs" id="pet-moves" hidden>{moves}</div></div>
-  <div><p class="section-kicker">Pets V2 · v1.0.0</p>
+  <div><p class="section-kicker">Pets V2 · v1.0.1</p>
     <a class="btn btn-primary" href="{PET_REPO}/releases/latest/download/huayuqi-desktop.zip">{g['download']} ↓</a>
     <a class="album-link" href="{PET_REPO}">GitHub ↗</a>
     <p>{g['rights']}</p>
@@ -663,6 +663,11 @@ def render_creations(locale, anchors, route=None):
         character, count = ALBUMS[key]
         title = g[key]
         content = f"""<a class="album-link" href="{root}characters/{character}/">{g[character]} · {count} ↗</a>"""
+        if key in ("daily", "office"):
+            variant = {"zh": "ZH", "zh-hant": "ZH", "en": "EN"}.get(locale, "NoText")
+            # Published Telegram short names remain stable across display name changes.
+            slug = "PixelOffice" if key == "office" else ("BerryUIKIDaily" if variant == "ZH" else "HuayuqiDaily")
+            content += f'<a class="btn btn-primary" href="https://t.me/addstickers/{slug}_{variant}_by_BerryUIKI_bot">Telegram ↗</a>'
         if key in WECHAT:
             link, qr = WECHAT[key]
             content += f"""<a class="btn btn-primary" href="{esc_attr(link)}">{g['wechat']}</a>
