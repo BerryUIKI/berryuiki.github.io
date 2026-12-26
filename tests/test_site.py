@@ -528,41 +528,18 @@ class SiteTests(unittest.TestCase):
 
     def test_gallery_navigation(self):
         for code in self.codes:
-            path = self.home(code) + "creations/"
-            attrs = site.new_tab_attrs(code)
-            self.assertIn(f'href="{path}" {attrs}', self.sources[self.home(code)])
-            self.assertIn(f'href="{path}characters/spirit/">', self.sources[path])
-            for key in site.ALBUMS:
-                album = path + "stickers/" + key + "/"
-                self.assertIn(f'href="{album}" {attrs}', self.sources[path])
-                self.assertIn('<dialog class="poster-dialog"', self.sources[album])
-                self.assertIn(f'href="{path}" aria-current="page"', self.sources[album])
+            target = f"{site.GALLERY}/{code}/"
+            home = self.sources[self.home(code)]
+            self.assertIn(f'href="{target}" {site.new_tab_attrs(code)}', home)
+            self.assertIn(site.T[code]["gallery"]["enter"], home)
 
-    def test_creations_gallery(self):
-        self.assertIn("location.replace('/' + target + '/creations/')", self.sources["/creations/"])
+    def test_gallery_redirects(self):
         for code in self.codes:
-            path = self.home(code) + "creations/"
-            self.assertIn(f'href="{path}"', self.sources[self.home(code)])
-            gallery = self.sources[path]
-            self.assertNotIn("/creations/daily/", gallery)
-            pet = self.sources[path + "pets/huayuqi/"]
-            self.assertIn("huayuqi-desktop.zip", pet)
-            self.assertIn("CODEX_HOME", pet)
-            for key, (character, _) in site.ALBUMS.items():
-                target = path + "stickers/" + key + "/"
-                self.assertIn(target, gallery)
-                self.assertIn(target, self.sources[path + "characters/" + character + "/"])
-                art = key
-                if key in ("office", "daily"):
-                    art = key + {"zh": "", "zh-hant": "", "en": "-en"}.get(code, "-neutral")
-                    self.assertIn("https://t.me/addstickers/", self.sources[target])
-                self.assertIn(f'/creations/{art}.jpg', self.sources[target])
-                for page in (gallery, self.sources[path + "characters/" + character + "/"]):
-                    self.assertIn(f'/creations/{art}-cover.jpg', page)
-                for other in self.codes:
-                    self.assertIn(f'href="{self.home(other)}creations/stickers/{key}/"', self.sources[target])
-            for other in self.codes:
-                self.assertIn(f'href="{self.home(other)}creations/"', gallery)
+            for route in site.GALLERY_ROUTES:
+                legacy = self.sources[self.home(code) + "creations/" + route]
+                self.assertIn(f'location.replace("{site.GALLERY}/{code}/{route}"', legacy)
+                self.assertIn("location.search + location.hash", legacy)
+        self.assertIn(site.GALLERY, self.sources["/creations/"])
 
     def test_sitemap_lists_all_locales_and_only_current_pages(self):
         tree = ET.fromstring((self.dist / "sitemap.xml").read_text(encoding="utf-8"))
@@ -570,7 +547,6 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(len(urls), len(set(urls)))
         expected = {self.home(code) for code in self.codes}
         expected.update(self.home(code) + f'research/{project["slug"]}/' for code in self.codes for project in site.RESEARCH_PROJECTS)
-        expected.update(self.home(code) + "creations/" + route for code in self.codes for route in site.GALLERY_ROUTES)
         expected.update(self.home(code) + "blog/" for code in self.published)
         expected.update(self.home(p["lang"]) + f'blog/{p["slug"]}/' for p in self.posts)
         self.assertEqual(set(urls), {"https://berryuiki.com" + path for path in expected})

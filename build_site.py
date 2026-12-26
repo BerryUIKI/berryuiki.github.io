@@ -455,7 +455,7 @@ def render_about(locale: str) -> str:
         <button type="button" aria-pressed="true">{esc(a["portraitLabel"])}</button>
         <button type="button" aria-pressed="false">{esc(a["avatarLabel"])}</button>
       </figcaption>
-      <a class="album-link" href="{locale_path(locale, '/creations/')}" {new_tab_attrs(locale)}>{esc(t["gallery"]["title"])} ↗</a>
+      <a class="album-link" href="{GALLERY}/{locale}/" {new_tab_attrs(locale)}>{esc(t["gallery"]["title"])} ↗</a>
     </figure>
   </div>
 </section>"""
@@ -600,128 +600,37 @@ def render_toolbox(locale: str, anchors: list) -> str:
 </section>"""
 
 
-PET_REPO = "https://github.com/BerryUIKI/Huayuqi-Pet-Releases"
-ALBUMS = {
-    "daily": ("huayuqi", 24), "ghost": ("spirit", 24),
-    "code": ("huayuqi", 24), "ai": ("huayuqi", 24),
-    "office": ("huayuqi", 24), "debug": ("huayuqi", 12),
-}
-# Populate only with verified WeChat album URLs and matching QR artwork.
-WECHAT = {}
+GALLERY = "https://creations.berryuiki.com"
 GALLERY_ROUTES = ["", "pets/huayuqi/", "characters/huayuqi/", "characters/spirit/"]
-GALLERY_ROUTES.extend(f"stickers/{key}/" for key in ALBUMS)
+GALLERY_ROUTES.extend(f"stickers/{key}/" for key in ("daily", "office", "code", "debug", "ai", "ghost"))
 
 
-def album_art(key, locale):
-    if key not in ("office", "daily") or locale in ("zh", "zh-hant"):
-        return key
-    return key + ("-en" if locale == "en" else "-neutral")
-
-
-def render_creations(locale, anchors, route=None):
+def render_creations(locale, anchors):
     t = T[locale]
-    g = {key: esc(value) for key, value in t["gallery"].items()}
-    root = locale_path(locale, "/creations/")
-    new_tab = new_tab_attrs(locale)
-    pet = root + "pets/huayuqi/"
-    media = BASE + "/creations/"
-    if route is None:
-        return f"""
+    g = t["gallery"]
+    return f"""
 <section class="section" id="creations">
   <div class="container">
     <p class="section-kicker">{esc(kicker(anchors.index("creations") + 1, "creations", t))}</p>
-    <div class="studio-home">
-      <a href="{root}" {new_tab}><img loading="lazy" src="{media}{album_art('daily', locale)}-cover.jpg" alt=""><strong>{g['stickers']} ↗</strong></a>
-      <a href="{root}characters/spirit/" {new_tab}><img loading="lazy" src="{media}ghost-cover.jpg" alt=""><strong>{g['spirit']} ↗</strong></a>
-      <a href="{pet}" {new_tab}><video muted playsinline preload="metadata" src="{media}pet.mp4#t=0.2" aria-hidden="true"></video><strong>Codex · {g['pets']} ↗</strong></a>
-    </div>
+    <a class="gallery-portal" href="{GALLERY}/{locale}/" {new_tab_attrs(locale)}>
+      <div><h2 class="section-title">{esc(g['home'])}</h2>
+      <p>{esc(g['intro'])}</p>
+      <span class="btn btn-primary">{esc(g['enter'])} ↗</span></div>
+      <div class="gallery-world" aria-hidden="true"></div>
+    </a>
   </div>
 </section>"""
 
-    suffix = "/creations/" + route
-    title = g["title"]
-    content = ""
-    if route == "pets/huayuqi/":
-        title = g["huayuqi"] + " · Codex"
-        moves = "".join(f'<button type="button" data-move="{row}">{name}</button>'
-                        for row, name in zip((0, 1, 3, 4, 6, 7), g["moves"].split()))
-        content = f"""
-<div class="pet-stage">
-  <div><div class="pet-frame" role="img" aria-label="{title}"></div>
-    <div class="studio-tabs" id="pet-moves" hidden>{moves}</div></div>
-  <div><p class="section-kicker">Pets V2 · v1.0.1</p>
-    <a class="btn btn-primary" href="{PET_REPO}/releases/latest/download/huayuqi-desktop.zip">{g['download']} ↓</a>
-    <a class="album-link" href="{PET_REPO}" {new_tab}>GitHub ↗</a>
-    <p>{g['rights']}</p>
-  </div>
-</div>
-<h2>{g['install']}</h2>
-<ol class="pet-steps"><li>{g['copy']}
-  <p>macOS <code>~/.codex/pets/</code></p>
-  <p>Windows <code>%USERPROFILE%\\.codex\\pets\\</code></p>
-  <p>CODEX_HOME <code>$CODEX_HOME/pets/</code></p></li>
-  <li>{g['select']}</li></ol>
-<details><summary>Codex · {g['install']}</summary><p id="pet-prompt">{g['prompt']}</p>
-<button type="button" data-copy-prompt hidden>⧉ Codex</button></details>
-<a class="album-link" href="https://learn.chatgpt.com/docs/pets" {new_tab}>OpenAI · Pets ↗</a>"""
-    elif route.startswith("stickers/"):
-        key = route.split("/")[1]
-        character, count = ALBUMS[key]
-        title = g[key]
-        content = f"""<a class="album-link" href="{root}characters/{character}/">← {g[character]} · {count}</a>"""
-        if key in ("daily", "office"):
-            variant = {"zh": "ZH", "zh-hant": "ZH", "en": "EN"}.get(locale, "NoText")
-            # Published Telegram short names remain stable across display name changes.
-            slug = "PixelOffice" if key == "office" else ("BerryUIKIDaily" if variant == "ZH" else "HuayuqiDaily")
-            content += f'<a class="btn btn-primary" href="https://t.me/addstickers/{slug}_{variant}_by_BerryUIKI_bot" {new_tab}>Telegram ↗</a>'
-        if key in WECHAT:
-            link, qr = WECHAT[key]
-            content += f"""<a class="btn btn-primary" href="{esc_attr(link)}" {new_tab}>{g['wechat']}</a>
-<img width="180" src="{esc_attr(qr)}" alt="{g['wechat']}">"""
-        content += f"""
-<div class="poster-tools">
-  <button type="button" data-zoom hidden aria-haspopup="dialog">＋ {g['zoom']}</button>
-  <button type="button" data-share-album hidden>{g['share']}</button>
-</div>
-<dialog class="poster-dialog" aria-label="{title}">
-  <form method="dialog"><button autofocus>× {g['closePreview']}</button></form>
-  <div class="poster-scroll" tabindex="0"></div>
-</dialog>
-<img class="studio-poster" width="1080" height="{988 if count == 12 else 1745}" src="{media}{album_art(key, locale)}.jpg" alt="{title} · {count} {g['stickers']}">
-<p>© BerryUIKI</p>"""
-    else:
-        selected = route.split("/")[1] if route else "all"
-        if route:
-            title = g[selected]
-        filters = []
-        for name in ("all", "huayuqi", "spirit"):
-            href = root if name == "all" else root + f"characters/{name}/"
-            current = ' aria-current="page"' if selected == name else ""
-            filters.append(f'<a href="{href}"{current}>{g[name]}</a>')
-        cards = []
-        for key, (character, count) in ALBUMS.items():
-            if selected not in ("all", character):
-                continue
-            cards.append(f"""<a href="{root}stickers/{key}/" {new_tab}>
-<img loading="lazy" width="1080" height="567" src="{media}{album_art(key, locale)}-cover.jpg" alt="">
-<strong>{g[key]} ↗</strong><small>{g[character]} · {count}</small></a>""")
-        content = f'<div class="studio-tabs">{"".join(filters)}</div><div class="studio-grid">{"".join(cards)}</div>'
 
-    sticker_active = ' aria-current="page"' if route != "pets/huayuqi/" else ""
-    pet_active = ' aria-current="page"' if not sticker_active else ""
-    body = render_nav(locale, switch_paths(suffix), anchors) + f"""
-<main id="main-content"><section class="section page-intro"><div class="container">
-<div class="studio-tabs"><a href="{root}"{sticker_active}>{g['stickers']}</a><a href="{pet}"{pet_active}>Codex · {g['pets']}</a></div>
-<h1 class="section-title">{title}</h1>
-{content}
-</div></section></main>""" + render_footer(locale, anchors)
-    url = SITE_URL + locale_path(locale, suffix)
-    label = html_mod.unescape(title)
-    schema = graph_schema(
-        {"@type": "CollectionPage" if not route or route.startswith("characters/") else "WebPage",
-         "name": label, "url": url}, breadcrumb_node(locale, [(label, url)]))
-    return page_shell(locale, label, label + " · BerryUIKI", body, suffix,
-                      alternate_paths=switch_paths(suffix), schema=schema, anchors=anchors)
+def gallery_redirect(locale="", route=""):
+    target = GALLERY + "/" + (locale + "/" if locale else "") + route
+    return f"""<!doctype html><html lang="{locale or 'en'}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>BerryUIKI Creations</title><meta name="robots" content="noindex,follow">
+<link rel="canonical" href="{target}">
+<script>location.replace("{target}" + location.search + location.hash)</script>
+<meta http-equiv="refresh" content="0;url={target}">
+</head><body><a href="{target}">BerryUIKI Creations ↗</a></body></html>"""
 
 
 def render_principles(locale: str, anchors: list) -> str:
@@ -1706,7 +1615,6 @@ def build_sitemap(posts: list) -> str:
     for loc in LOCALES:
         code = loc["code"]
         urls.append(locale_path(code, "/"))
-        urls.extend(locale_path(code, "/creations/" + route) for route in GALLERY_ROUTES)
         urls.extend(locale_path(code, f'/research/{project["slug"]}/') for project in RESEARCH_PROJECTS)
         if not any(post["lang"] == code for post in posts):
             continue
@@ -1787,7 +1695,6 @@ def main():
         SCRIPT_JS
         + "\n" + (SRC / "portrait.js").read_text(encoding="utf-8")
         + "\n" + (SRC / "motion.js").read_text(encoding="utf-8")
-        + "\n" + (SRC / "gallery.js").read_text(encoding="utf-8")
         + "\n" + (SRC / "site.js").read_text(encoding="utf-8")
         + "\n" + (SRC / "berrymoo.js").read_text(encoding="utf-8")
     )
@@ -1824,7 +1731,7 @@ def main():
         for route in GALLERY_ROUTES:
             gallery_dir = d / "creations" / route
             gallery_dir.mkdir(parents=True, exist_ok=True)
-            gallery = render_creations(code, active_anchors(posts, code), route)
+            gallery = gallery_redirect(code, route)
             (gallery_dir / "index.html").write_text(gallery, encoding="utf-8")
 
         blog_dir = d / "blog"
@@ -1840,8 +1747,9 @@ def main():
         redirect_dir.mkdir(parents=True, exist_ok=True)
         (redirect_dir / "index.html").write_text(render_locale_redirect("research/" + project["slug"], project["name"]), encoding="utf-8")
 
+    (DIST / "creations").mkdir(exist_ok=True)
     (DIST / "creations" / "index.html").write_text(
-        render_locale_redirect("creations", "Creations"), encoding="utf-8")
+        gallery_redirect(), encoding="utf-8")
     (DIST / "sitemap.xml").write_text(build_sitemap(posts), encoding="utf-8")
     (DIST / "rss.xml").write_text(build_rss(posts), encoding="utf-8")
     (DIST / "atom.xml").write_text(build_atom(posts), encoding="utf-8")
