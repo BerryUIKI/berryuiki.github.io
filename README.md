@@ -10,7 +10,7 @@ Dark default with a light theme toggle: a sparse dot-grid canvas, pixel-art logo
 
 ## Creations
 
-The gallery publishes composite posters only. Do not add individual transparent sticker files. Add verified WeChat album URLs and the corresponding QR images together in WECHAT. The desktop preview uses the public BerryUIKI V2 runtime atlas. Artwork and characters are © BerryUIKI, all rights reserved. The MIT license in the [pet repository](https://github.com/BerryUIKI/Huayuqi-Pet-Releases) covers its installer only.
+[BerryUIKI Creations](https://creations.berryuiki.com/) lives in [berry-creations](https://github.com/BerryUIKI/berry-creations). Keep the localized portal and legacy redirects here.
 
 ## Features
 
