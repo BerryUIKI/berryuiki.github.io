@@ -526,6 +526,18 @@ class SiteTests(unittest.TestCase):
                     else:
                         self.assertIn(target, self.pages, route)
 
+    def test_gallery_navigation(self):
+        for code in self.codes:
+            path = self.home(code) + "creations/"
+            attrs = site.new_tab_attrs(code)
+            self.assertIn(f'href="{path}" {attrs}', self.sources[self.home(code)])
+            self.assertIn(f'href="{path}characters/spirit/">', self.sources[path])
+            for key in site.ALBUMS:
+                album = path + "stickers/" + key + "/"
+                self.assertIn(f'href="{album}" {attrs}', self.sources[path])
+                self.assertIn('<dialog class="poster-dialog"', self.sources[album])
+                self.assertIn(f'href="{path}" aria-current="page"', self.sources[album])
+
     def test_creations_gallery(self):
         self.assertIn("location.replace('/' + target + '/creations/')", self.sources["/creations/"])
         for code in self.codes:

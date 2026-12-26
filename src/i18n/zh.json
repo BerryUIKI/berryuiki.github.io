@@ -4,6 +4,9 @@
     "description": "Researcher & Intelligent Systems Architect\n研究人与自主智能体的协作机制，设计并构建面向创作的智能系统。"
   },
   "gallery": {
+    "newTab": "在新标签页打开",
+    "zoom": "放大海报",
+    "closePreview": "关闭预览",
     "title": "角色与创作",
     "stickers": "表情包",
     "pets": "桌面宠物",

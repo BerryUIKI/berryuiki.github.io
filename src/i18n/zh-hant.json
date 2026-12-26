@@ -4,6 +4,9 @@
     "description": "研究人與自主智慧代理的協作機制，設計並建構支援知識工作與創作的智慧系統。"
   },
   "gallery": {
+    "newTab": "在新分頁開啟",
+    "zoom": "放大海報",
+    "closePreview": "關閉預覽",
     "title": "角色與創作",
     "stickers": "貼圖",
     "pets": "桌面寵物",

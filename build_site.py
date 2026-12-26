@@ -423,6 +423,11 @@ def render_research(locale: str, posts: list) -> str:
 </section>"""
 
 
+def new_tab_attrs(locale: str) -> str:
+    hint = esc_attr(T[locale]["gallery"]["newTab"])
+    return f'target="_blank" rel="noopener" aria-description="{hint}" title="{hint}"'
+
+
 def render_about(locale: str) -> str:
     t = T[locale]
     a = t["about"]
@@ -450,7 +455,7 @@ def render_about(locale: str) -> str:
         <button type="button" aria-pressed="true">{esc(a["portraitLabel"])}</button>
         <button type="button" aria-pressed="false">{esc(a["avatarLabel"])}</button>
       </figcaption>
-      <a class="album-link" href="{locale_path(locale, '/creations/')}">{esc(t["gallery"]["title"])} →</a>
+      <a class="album-link" href="{locale_path(locale, '/creations/')}" {new_tab_attrs(locale)}>{esc(t["gallery"]["title"])} ↗</a>
     </figure>
   </div>
 </section>"""
@@ -617,6 +622,7 @@ def render_creations(locale, anchors, route=None):
     t = T[locale]
     g = {key: esc(value) for key, value in t["gallery"].items()}
     root = locale_path(locale, "/creations/")
+    new_tab = new_tab_attrs(locale)
     pet = root + "pets/huayuqi/"
     media = BASE + "/creations/"
     if route is None:
@@ -625,9 +631,9 @@ def render_creations(locale, anchors, route=None):
   <div class="container">
     <p class="section-kicker">{esc(kicker(anchors.index("creations") + 1, "creations", t))}</p>
     <div class="studio-home">
-      <a href="{root}"><img loading="lazy" src="{media}{album_art('daily', locale)}-cover.jpg" alt=""><strong>{g['stickers']} ↗</strong></a>
-      <a href="{root}characters/spirit/"><img loading="lazy" src="{media}ghost-cover.jpg" alt=""><strong>{g['spirit']} ↗</strong></a>
-      <a href="{pet}"><video muted playsinline preload="metadata" src="{media}pet.mp4#t=0.2" aria-hidden="true"></video><strong>Codex · {g['pets']} ↗</strong></a>
+      <a href="{root}" {new_tab}><img loading="lazy" src="{media}{album_art('daily', locale)}-cover.jpg" alt=""><strong>{g['stickers']} ↗</strong></a>
+      <a href="{root}characters/spirit/" {new_tab}><img loading="lazy" src="{media}ghost-cover.jpg" alt=""><strong>{g['spirit']} ↗</strong></a>
+      <a href="{pet}" {new_tab}><video muted playsinline preload="metadata" src="{media}pet.mp4#t=0.2" aria-hidden="true"></video><strong>Codex · {g['pets']} ↗</strong></a>
     </div>
   </div>
 </section>"""
@@ -645,7 +651,7 @@ def render_creations(locale, anchors, route=None):
     <div class="studio-tabs" id="pet-moves" hidden>{moves}</div></div>
   <div><p class="section-kicker">Pets V2 · v1.0.1</p>
     <a class="btn btn-primary" href="{PET_REPO}/releases/latest/download/huayuqi-desktop.zip">{g['download']} ↓</a>
-    <a class="album-link" href="{PET_REPO}">GitHub ↗</a>
+    <a class="album-link" href="{PET_REPO}" {new_tab}>GitHub ↗</a>
     <p>{g['rights']}</p>
   </div>
 </div>
@@ -657,23 +663,32 @@ def render_creations(locale, anchors, route=None):
   <li>{g['select']}</li></ol>
 <details><summary>Codex · {g['install']}</summary><p id="pet-prompt">{g['prompt']}</p>
 <button type="button" data-copy-prompt hidden>⧉ Codex</button></details>
-<a class="album-link" href="https://learn.chatgpt.com/docs/pets">OpenAI · Pets ↗</a>"""
+<a class="album-link" href="https://learn.chatgpt.com/docs/pets" {new_tab}>OpenAI · Pets ↗</a>"""
     elif route.startswith("stickers/"):
         key = route.split("/")[1]
         character, count = ALBUMS[key]
         title = g[key]
-        content = f"""<a class="album-link" href="{root}characters/{character}/">{g[character]} · {count} ↗</a>"""
+        content = f"""<a class="album-link" href="{root}characters/{character}/">← {g[character]} · {count}</a>"""
         if key in ("daily", "office"):
             variant = {"zh": "ZH", "zh-hant": "ZH", "en": "EN"}.get(locale, "NoText")
             # Published Telegram short names remain stable across display name changes.
             slug = "PixelOffice" if key == "office" else ("BerryUIKIDaily" if variant == "ZH" else "HuayuqiDaily")
-            content += f'<a class="btn btn-primary" href="https://t.me/addstickers/{slug}_{variant}_by_BerryUIKI_bot">Telegram ↗</a>'
+            content += f'<a class="btn btn-primary" href="https://t.me/addstickers/{slug}_{variant}_by_BerryUIKI_bot" {new_tab}>Telegram ↗</a>'
         if key in WECHAT:
             link, qr = WECHAT[key]
-            content += f"""<a class="btn btn-primary" href="{esc_attr(link)}">{g['wechat']}</a>
+            content += f"""<a class="btn btn-primary" href="{esc_attr(link)}" {new_tab}>{g['wechat']}</a>
 <img width="180" src="{esc_attr(qr)}" alt="{g['wechat']}">"""
-        content += f"""<img class="studio-poster" src="{media}{album_art(key, locale)}.jpg" alt="{title} · {count} {g['stickers']}">
-<p>© BerryUIKI</p><button type="button" data-share-album hidden>{g['share']}</button>"""
+        content += f"""
+<div class="poster-tools">
+  <button type="button" data-zoom hidden aria-haspopup="dialog">＋ {g['zoom']}</button>
+  <button type="button" data-share-album hidden>{g['share']}</button>
+</div>
+<dialog class="poster-dialog" aria-label="{title}">
+  <form method="dialog"><button autofocus>× {g['closePreview']}</button></form>
+  <div class="poster-scroll" tabindex="0"></div>
+</dialog>
+<img class="studio-poster" width="1080" height="{988 if count == 12 else 1745}" src="{media}{album_art(key, locale)}.jpg" alt="{title} · {count} {g['stickers']}">
+<p>© BerryUIKI</p>"""
     else:
         selected = route.split("/")[1] if route else "all"
         if route:
@@ -687,14 +702,16 @@ def render_creations(locale, anchors, route=None):
         for key, (character, count) in ALBUMS.items():
             if selected not in ("all", character):
                 continue
-            cards.append(f"""<a href="{root}stickers/{key}/">
+            cards.append(f"""<a href="{root}stickers/{key}/" {new_tab}>
 <img loading="lazy" width="1080" height="567" src="{media}{album_art(key, locale)}-cover.jpg" alt="">
 <strong>{g[key]} ↗</strong><small>{g[character]} · {count}</small></a>""")
         content = f'<div class="studio-tabs">{"".join(filters)}</div><div class="studio-grid">{"".join(cards)}</div>'
 
+    sticker_active = ' aria-current="page"' if route != "pets/huayuqi/" else ""
+    pet_active = ' aria-current="page"' if not sticker_active else ""
     body = render_nav(locale, switch_paths(suffix), anchors) + f"""
 <main id="main-content"><section class="section page-intro"><div class="container">
-<div class="studio-tabs"><a href="{root}">{g['stickers']}</a><a href="{pet}">Codex · {g['pets']}</a></div>
+<div class="studio-tabs"><a href="{root}"{sticker_active}>{g['stickers']}</a><a href="{pet}"{pet_active}>Codex · {g['pets']}</a></div>
 <h1 class="section-title">{title}</h1>
 {content}
 </div></section></main>""" + render_footer(locale, anchors)

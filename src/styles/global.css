@@ -3501,7 +3501,7 @@ html:lang(ko) .hero__title { word-break: keep-all; }
   border-color: var(--accent);
   color: var(--accent);
 }
-.studio-poster { display: block; width: min(100%, 900px); margin: 24px auto; }
+.studio-poster { display: block; height: auto; width: min(100%, 900px); margin: 24px auto; }
 .pet-stage { grid-template-columns: 1fr 1fr; align-items: center; }
 .pet-stage video { width: 100%; max-height: 390px; background: var(--bg-sunken); }
 .pet-stage p, .pet-steps { color: var(--ink-soft); margin: 20px 0; }
@@ -3532,3 +3532,32 @@ html:lang(ko) .hero__title { word-break: keep-all; }
   cursor: pointer;
 }
 #pet-moves button:hover { border-color: var(--accent); }
+
+.poster-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+.poster-tools button, .poster-dialog button {
+  background: var(--bg-sunken);
+  color: var(--accent-2);
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+.poster-tools:has([data-zoom]:not([hidden])) ~ .studio-poster { cursor: zoom-in; }
+html:has(.poster-dialog[open]) { overflow: hidden; }
+.poster-dialog {
+  margin: auto;
+  padding: 0;
+  width: min(1080px, 96vw);
+  max-width: 96vw;
+  max-height: 96dvh;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.poster-dialog::backdrop { background: rgb(0 0 0 / 82%); }
+.poster-dialog form { display: flex; justify-content: flex-end; padding: 6px; }
+.poster-scroll { max-height: calc(96dvh - 72px); overflow: auto; overscroll-behavior: contain; }
+.poster-scroll img { display: block; width: 100%; min-width: 680px; max-width: none; height: auto; }
