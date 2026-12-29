@@ -236,6 +236,7 @@
       "heading": "貢獻日曆",
       "summary": "過去一年 · {total} 次貢獻",
       "source": "查看 GitHub",
+      "swipe": "左右滑動查看其他週",
       "scrollAria": "GitHub 貢獻熱力圖，可橫向捲動",
       "hint": "左右滑動查看全年",
       "synced": "同步於 {date} UTC · 隨網站發布更新",
@@ -347,6 +348,10 @@
     ]
   },
   "blog": {
+    "contents": "本文目錄",
+    "duration": "約 {n} 分鐘讀完",
+    "previous": "上一篇",
+    "next": "下一篇",
     "title": "筆記",
     "sub": "偶爾寫下關於介面、工具和 Agent 邊界的思考。",
     "back": "返回筆記",

@@ -41,7 +41,7 @@
   let targetX = 0, targetY = 0;
 
   function wake(duration) {
-    remaining = Math.max(remaining, duration);
+    remaining = desktop.matches ? Math.max(remaining, duration) : 0;
     if (!frame && visible && !document.hidden && !reduced.matches) {
       frame = requestAnimationFrame(draw);
     }
@@ -50,7 +50,7 @@
   function resize() {
     width = canvas.clientWidth;
     height = canvas.clientHeight;
-    const constrained = navigator.hardwareConcurrency <= 4 || navigator.connection?.saveData;
+    const constrained = !desktop.matches || navigator.hardwareConcurrency <= 4 || navigator.connection?.saveData;
     const scale = Math.min(devicePixelRatio, constrained ? 1 : 1.5);
     canvas.width = Math.round(width * scale);
     canvas.height = Math.round(height * scale);
@@ -102,7 +102,7 @@
   }
 
   function scroll() {
-    if (!visible || reduced.matches) return;
+    if (!desktop.matches || !visible || reduced.matches) return;
     offset = desktop.matches ? Math.min(24, Math.max(0, -hero.getBoundingClientRect().top * 0.065)) : 0;
     hero.style.setProperty('--drift', offset / 3 + 'px');
     wake(80);
