@@ -27,6 +27,7 @@ async function main() {
   const failures = [];
   await page.route("**/*", (route) => {
     const url = new URL(route.request().url());
+    if (url.origin !== "http://localhost") return route.abort();
     let file = path.join(DIST, decodeURIComponent(url.pathname));
     if (url.pathname.endsWith("/")) file = path.join(file, "index.html");
     return route.fulfill({ path: file });
@@ -156,7 +157,7 @@ async function main() {
   if (await page.evaluate(() => localStorage.getItem("berry-lang")) !== "en") failures.push("palette /language did not save language");
 
   if (process.argv.includes("--axe")) {
-    const routes = [...LOCALES, "zh/blog/cowbot-agent-approval", "en/blog"];
+    const routes = [...LOCALES, "zh/blog/cowbot-agent-approval", "en/blog", "zh/research/indexa", "en/research/omera", "de/research/cowbot"];
     for (const theme of ["dark", "light"]) {
       await page.evaluate(value => localStorage.setItem("berry-theme", value), theme);
       for (const width of [390, 1440]) {

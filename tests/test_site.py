@@ -537,7 +537,8 @@ class SiteTests(unittest.TestCase):
         for code in self.codes:
             for route in site.GALLERY_ROUTES:
                 legacy = self.sources[self.home(code) + "creations/" + route]
-                self.assertIn(f'location.replace("{site.GALLERY}/{code}/{route}"', legacy)
+                destination = "stickers/" if route == "stickers/debug/" else route
+                self.assertIn(f'location.replace("{site.GALLERY}/{code}/{destination}"', legacy)
                 self.assertIn("location.search + location.hash", legacy)
         self.assertIn(site.GALLERY, self.sources["/creations/"])
 

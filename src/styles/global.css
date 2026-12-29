@@ -1412,7 +1412,7 @@ html:lang(ko) .hero__title { word-break: keep-all; }
 }
 
 .about-portrait {
-  margin: 44px 0 0;
+  margin: 36px 0 0;
   padding: 12px;
 }
 
@@ -3481,14 +3481,14 @@ html:lang(ko) .hero__title { word-break: keep-all; }
   min-height: 250px;
   background: center / cover url(https://creations.berryuiki.com/world.svg);
 }
-.gallery-world::before {
-  content: "";
+.gallery-world img {
   width: 192px;
   height: 208px;
-  background: url(https://creations.berryuiki.com/art/pet.webp) no-repeat;
+  object-fit: none;
+  object-position: 0 0;
 }
 .gallery-portal:hover { border-color: var(--accent); }
-.gallery-portal:hover .gallery-world::before { background-position: 0 -624px; }
+.gallery-portal:is(:hover, :focus-visible) .gallery-world img { object-position: 0 -624px; }
 @media (max-width: 760px) {
   .gallery-portal { grid-template-columns: 1fr; }
   .gallery-world { min-height: 228px; grid-row: 1; }

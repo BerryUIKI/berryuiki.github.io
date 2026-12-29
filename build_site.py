@@ -396,7 +396,7 @@ def render_research(locale: str, posts: list) -> str:
         key=lambda p: p["recentDate"], reverse=True,
     )
     recent_links = ' <span aria-hidden="true">·</span> '.join(
-        f'<a href="{locale_path(locale, f"/research/{p["slug"]}/")}">{esc(p["locales"][locale]["recent"])}</a>'
+        f'<a href="{locale_path(locale, "/research/" + p["slug"] + "/")}">{esc(p["locales"][locale]["recent"])}</a>'
         for p in recent_projects
     )
     recent_line = (
@@ -616,13 +616,17 @@ def render_creations(locale, anchors):
       <div><h2 class="section-title">{esc(g['home'])}</h2>
       <p>{esc(g['intro'])}</p>
       <span class="btn btn-primary">{esc(g['enter'])} ↗</span></div>
-      <div class="gallery-world" aria-hidden="true"></div>
+      <div class="gallery-world" aria-hidden="true">
+        <img src="{GALLERY}/art/pet.webp" alt="" width="192" height="208" loading="lazy" decoding="async" />
+      </div>
     </a>
   </div>
 </section>"""
 
 
 def gallery_redirect(locale="", route=""):
+    if route == "stickers/debug/":
+        route = "stickers/"
     target = GALLERY + "/" + (locale + "/" if locale else "") + route
     return f"""<!doctype html><html lang="{locale or 'en'}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width">
@@ -1391,9 +1395,9 @@ def render_research_project(locale: str, project: dict, posts: list) -> str:
     following = RESEARCH_PROJECTS[(index + 1) % len(RESEARCH_PROJECTS)]
     pager = (
         f'<nav class="research-pager container" aria-label="{esc_attr(ui["projectDetails"])}">'
-        f'<a href="{locale_path(locale, f"/research/{previous["slug"]}/")}"><span>← {esc(ui["previousProject"])}</span>'
+        f'<a href="{locale_path(locale, "/research/" + previous["slug"] + "/")}"><span>← {esc(ui["previousProject"])}</span>'
         f'{esc(previous["name"])}</a>'
-        f'<a href="{locale_path(locale, f"/research/{following["slug"]}/")}" class="research-pager__next">'
+        f'<a href="{locale_path(locale, "/research/" + following["slug"] + "/")}" class="research-pager__next">'
         f'<span>{esc(ui["nextProject"])} →</span>{esc(following["name"])}</a></nav>'
     )
     body = (
