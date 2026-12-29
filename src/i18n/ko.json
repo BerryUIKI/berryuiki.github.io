@@ -236,6 +236,7 @@
       "heading": "기여 달력",
       "summary": "지난 1년 · 기여 {total}회",
       "source": "GitHub에서 보기",
+      "swipe": "좌우로 밀어서 다른 주 보기",
       "scrollAria": "GitHub 기여 달력, 가로로 스크롤할 수 있습니다",
       "hint": "가로로 밀어 1년 보기",
       "synced": "{date} UTC 동기화 · 게시 시 갱신",
@@ -347,6 +348,10 @@
     ]
   },
   "blog": {
+    "contents": "목차",
+    "duration": "읽는 시간 약 {n}분",
+    "previous": "이전 글",
+    "next": "다음 글",
     "title": "노트",
     "sub": "인터페이스, 도구, 에이전트의 경계에 대해 틈틈이 적습니다.",
     "back": "노트로 돌아가기",

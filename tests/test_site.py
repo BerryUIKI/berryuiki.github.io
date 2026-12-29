@@ -188,10 +188,10 @@ class SiteTests(unittest.TestCase):
 
     def test_home_sections_follow_the_pixel_lab_structure(self):
         for code in self.codes:
-            expected = ["about", "research"]
+            expected = ["research", "about"]
             if code in self.published:
                 expected.append("notes")
-            expected.extend(["github", "toolbox", "creations", "principles", "contact"])
+            expected.extend(["github", "creations", "toolbox", "principles", "contact"])
             route = self.home(code)
             page = self.pages[route]
             source = self.sources[route]
@@ -205,6 +205,23 @@ class SiteTests(unittest.TestCase):
             for index, anchor in enumerate(expected, start=1):
                 label = site.kicker(index, anchor, site.T[code])
                 self.assertIn(f'<p class="section-kicker">{site.esc(label)}</p>', source, (code, anchor))
+
+    def test_project_evidence_and_reading_navigation(self):
+        for code in self.codes:
+            home = self.sources[self.home(code)]
+            self.assertEqual(home.count('class="project-proof"'), 3)
+            self.assertEqual(home.count('class="project-tags"'), 3)
+            self.assertIn(site.T[code]["github"]["heatmap"]["swipe"], home)
+            for route, page in self.sources.items():
+                if route.startswith(self.home(code) + "blog/") and 'class="blog-post"' in page:
+                    self.assertIn('class="note-pager"', page, route)
+                    if page.count('<h2 id="part-') >= 3:
+                        self.assertIn('class="note-index"', page, route)
+                        self.assertIn('href="#part-1"', page, route)
+
+    def test_minifier_preserves_descendant_pseudo_classes(self):
+        self.assertEqual(site.minify_css("body :is(input, textarea) { font-size: 16px; }"),
+                         "body :is(input,textarea){font-size:16px;}")
 
     def test_about_portrait_switcher_and_toolbox_inventory(self):
         identity_chips = {
@@ -537,7 +554,8 @@ class SiteTests(unittest.TestCase):
         for code in self.codes:
             for route in site.GALLERY_ROUTES:
                 legacy = self.sources[self.home(code) + "creations/" + route]
-                self.assertIn(f'location.replace("{site.GALLERY}/{code}/{route}"', legacy)
+                destination = "stickers/" if route == "stickers/debug/" else route
+                self.assertIn(f'location.replace("{site.GALLERY}/{code}/{destination}"', legacy)
                 self.assertIn("location.search + location.hash", legacy)
         self.assertIn(site.GALLERY, self.sources["/creations/"])
 
@@ -796,7 +814,7 @@ class SiteTests(unittest.TestCase):
         for code in self.codes:
             home = self.sources[self.home(code)]
             self.assertIn('data-scroll-hint', home)
-            self.assertIn('href="#about"', home)
+            self.assertIn('href="#research"', home)
             self.assertIn(f'aria-label="{site.esc_attr(site.T[code]["hero"]["scroll"])}"', home)
             blog = f"/{site.LOCALE_BY_CODE[code]['path']}/blog/"
             self.assertNotIn("data-scroll-hint", self.sources[blog])

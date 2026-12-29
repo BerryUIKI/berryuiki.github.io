@@ -27,6 +27,7 @@ async function main() {
   const failures = [];
   await page.route("**/*", (route) => {
     const url = new URL(route.request().url());
+    if (url.origin !== "http://localhost") return route.abort();
     let file = path.join(DIST, decodeURIComponent(url.pathname));
     if (url.pathname.endsWith("/")) file = path.join(file, "index.html");
     return route.fulfill({ path: file });
@@ -73,6 +74,16 @@ async function main() {
             problems.push(`${el.tagName.toLowerCase()}.${el.className} clips ${el.scrollWidth}/${el.clientWidth}`);
           }
         }
+        if (vw <= 760) {
+          for (const el of document.querySelectorAll("button, summary, .global-nav__logo")) {
+            if (el.offsetWidth && (el.offsetHeight < 44 || el.offsetWidth < 44))
+              problems.push("small control " + (el.className || el.textContent.slice(0, 18)));
+          }
+          for (const input of document.querySelectorAll("input, textarea")) {
+            if (parseFloat(getComputedStyle(input).fontSize) < 16)
+              problems.push("small input " + input.className);
+          }
+        }
         const doc = document.documentElement;
         return {
           scroll: doc.scrollWidth,
@@ -104,9 +115,12 @@ async function main() {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.click(".hero .btn-primary");
   await page.click('.prototype-links a[href="#demo-agent"]');
-  await page.click("#demo-agent summary");
-  if (!(await page.locator("#demo-agent details").evaluate(el => el.open))) failures.push("field note did not open");
-  await page.click("#demo-agent summary");
+  for (const selector of [".project-proof", ".direction-card__notes"]) {
+    const details = page.locator("#demo-agent " + selector);
+    await details.locator("summary").click();
+    if (!(await details.evaluate(el => el.open))) failures.push(selector + " did not open");
+    await details.locator("summary").click();
+  }
   await page.click("[data-agent-run]");
   await page.click("[data-agent-reject]");
   const trace = page.locator(".agent-trace");
@@ -156,7 +170,7 @@ async function main() {
   if (await page.evaluate(() => localStorage.getItem("berry-lang")) !== "en") failures.push("palette /language did not save language");
 
   if (process.argv.includes("--axe")) {
-    const routes = [...LOCALES, "zh/blog/cowbot-agent-approval", "en/blog"];
+    const routes = [...LOCALES, "zh/blog/cowbot-agent-approval", "en/blog", "zh/research/indexa", "en/research/omera", "de/research/cowbot"];
     for (const theme of ["dark", "light"]) {
       await page.evaluate(value => localStorage.setItem("berry-theme", value), theme);
       for (const width of [390, 1440]) {

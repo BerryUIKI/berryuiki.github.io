@@ -236,6 +236,7 @@
       "heading": "Contribution calendar",
       "summary": "{total} contributions in the last year",
       "source": "View on GitHub",
+      "swipe": "Swipe to explore earlier weeks",
       "scrollAria": "GitHub contribution calendar, scroll horizontally",
       "hint": "Scroll to explore the year",
       "synced": "Synced {date} UTC · Refreshed on publication",
@@ -347,6 +348,10 @@
     ]
   },
   "blog": {
+    "contents": "On this page",
+    "duration": "{n} min read",
+    "previous": "Previous note",
+    "next": "Next note",
     "title": "Notes",
     "sub": "Occasional notes on interfaces, tools, and agent boundaries.",
     "back": "Back to notes",

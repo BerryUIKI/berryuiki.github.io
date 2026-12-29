@@ -236,6 +236,7 @@
       "heading": "Calendrier des contributions",
       "summary": "Cette année · {total} contributions",
       "source": "Voir sur GitHub",
+      "swipe": "Balayez pour voir les autres semaines",
       "scrollAria": "Calendrier des contributions GitHub, défilement horizontal",
       "hint": "Faites défiler pour voir l'année",
       "synced": "Synchronisé le {date} UTC · Mis à jour à la publication",
@@ -347,6 +348,10 @@
     ]
   },
   "blog": {
+    "contents": "Sommaire",
+    "duration": "{n} min de lecture",
+    "previous": "Article précédent",
+    "next": "Article suivant",
     "title": "Notes",
     "sub": "Quelques notes de temps en temps sur les interfaces, les outils et les frontières des agents.",
     "back": "Retour aux notes",

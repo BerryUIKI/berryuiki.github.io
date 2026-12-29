@@ -61,7 +61,7 @@ CONTRIBUTIONS = load_snapshot()
 
 # Section order: Hero, About, Research, Notes, Contributions, Toolbox, Principles, Contact.
 # Notes is hidden (and removed from navigation) until posts exist.
-ANCHORS = ["about", "research", "notes", "github", "toolbox", "creations", "principles", "contact"]
+ANCHORS = ["research", "about", "notes", "github", "creations", "toolbox", "principles", "contact"]
 SECTION_INDEX = {anchor: i for i, anchor in enumerate(ANCHORS, 1)}
 
 # Brand guide chart standard: heatmap on a 24px pitch, square corners.
@@ -235,9 +235,9 @@ def render_hero(locale: str) -> str:
       </figure>
     </div>
   </div>
-  <a class="hero__scroll" href="#about" data-scroll-hint aria-label="{esc_attr(hero["scroll"])}">
+  <a class="hero__scroll" href="#research" data-scroll-hint aria-label="{esc_attr(hero["scroll"])}">
     <svg class="hero__scroll-pointer" width="18" height="18" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 1h2v5H5zM2 6h8v1H2zM3 7h6v1H3zM4 8h4v1H4zM5 9h2v1H5z"/></svg>
-    <span aria-hidden="true">scroll</span>
+    <span aria-hidden="true">{esc(hero["scroll"])}</span>
   </a>
 </section>"""
 
@@ -360,8 +360,22 @@ def render_research(locale: str, posts: list) -> str:
             f'<a class="case-link" href="{locale_path(locale, "/blog/" + post["slug"] + "/")}">{esc(post["title"])} →</a>'
             for post in posts if post["lang"] == locale and post.get("demo") == key
         )
+        facts = ""
+        evidence = ""
         if slug:
-            project_name = RESEARCH_BY_SLUG[slug]["name"]
+            data = RESEARCH_BY_SLUG[slug]
+            project_name = data["name"]
+            copy = data["locales"][locale]
+            tags = "".join(f'<li>{esc(tag)}</li>' for tag in data["stack"][:4])
+            facts = (
+                f'<p class="project-stage">{esc(ui["status"])} · {esc(copy["status"])}</p>'
+                f'<ul class="project-tags" aria-label="{esc_attr(ui["stack"])}">{tags}</ul>'
+            )
+            evidence = (
+                f'<details class="project-proof"><summary>{esc(copy["mediaLabel"])}</summary>'
+                f'<img src="{BASE}{esc_attr(data["media"])}" alt="{esc_attr(data["mediaAlt"])}" loading="lazy" decoding="async">'
+                f'<p>{esc(copy["mediaCaption"])}</p></details>'
+            )
             project_link = (
                 f'<a class="project-link" href="{locale_path(locale, f"/research/{slug}/")}">'
                 f'{esc(project_name)} <span>{esc(ui["projectDetails"])} →</span></a>'
@@ -383,7 +397,7 @@ def render_research(locale: str, posts: list) -> str:
             f'<div class="direction-card__head"><span class="direction-card__n">{esc(item["n"])}</span>'
             f'<div class="direction-card__links">{project_link}{repo_link}</div></div>'
             f'<h3 class="direction-card__title">{esc(item["title"])}</h3>'
-            f'<p class="direction-card__desc">{esc(item["desc"])}</p>'
+            f'<p class="direction-card__desc">{esc(item["desc"])}</p>{facts}{evidence}'
             f'<p class="direction-card__concept">{esc(ui["conceptBadge"])} · {esc(ui["concept"])}</p>'
             f'<details class="direction-card__notes"><summary class="direction-card__label">{esc(item["notesLabel"])}</summary>'
             f'<p class="direction-card__note">{esc(item["notes"])}</p></details>{related}'
@@ -395,8 +409,8 @@ def render_research(locale: str, posts: list) -> str:
         (p for p in RESEARCH_PROJECTS if p.get("recentDate") and p["locales"][locale].get("recent")),
         key=lambda p: p["recentDate"], reverse=True,
     )
-    recent_links = ' <span aria-hidden="true">·</span> '.join(
-        f'<a href="{locale_path(locale, f"/research/{p["slug"]}/")}">{esc(p["locales"][locale]["recent"])}</a>'
+    recent_links = "".join(
+        f'<a href="{locale_path(locale, "/research/" + p["slug"] + "/")}">{esc(p["locales"][locale]["recent"])}</a>'
         for p in recent_projects
     )
     recent_line = (
@@ -505,6 +519,7 @@ def render_contributions(locale: str) -> str:
     <a href="https://github.com/{CONTRIBUTIONS['username']}?tab=overview">{esc(t["source"])} ↗</a>
   </div>
   <div class="github-activity__chart-wrap" data-heatmap data-day-template="{esc_attr(t["dayLabel"])}">
+    <p class="calendar-hint">↔ {esc(t["swipe"])}</p>
     <div class="github-activity__scroll" tabindex="0" role="region" aria-label="{esc_attr(t["scrollAria"])}" aria-describedby="github-chart-keys">
       <svg class="github-activity__chart" style="--calendar-width:{chart_width}px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {chart_width} {chart_height}" role="img" aria-labelledby="github-chart-title github-chart-desc">
         <title id="github-chart-title">{esc(summary)}</title><desc id="github-chart-desc">{esc(t["chartDesc"].format(range=date_range))}</desc>
@@ -616,13 +631,17 @@ def render_creations(locale, anchors):
       <div><h2 class="section-title">{esc(g['home'])}</h2>
       <p>{esc(g['intro'])}</p>
       <span class="btn btn-primary">{esc(g['enter'])} ↗</span></div>
-      <div class="gallery-world" aria-hidden="true"></div>
+      <div class="gallery-world" aria-hidden="true">
+        <img src="{GALLERY}/art/pet.webp" alt="" width="192" height="208" loading="lazy" decoding="async" />
+      </div>
     </a>
   </div>
 </section>"""
 
 
 def gallery_redirect(locale="", route=""):
+    if route == "stickers/debug/":
+        route = "stickers/"
     target = GALLERY + "/" + (locale + "/" if locale else "") + route
     return f"""<!doctype html><html lang="{locale or 'en'}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width">
@@ -1132,12 +1151,12 @@ def render_home(locale: str, posts: list) -> str:
         render_nav(locale, anchors=anchors)
         + '<main id="main-content">'
         + render_hero(locale)
-        + render_about(locale)
         + render_research(locale, posts)
+        + render_about(locale)
         + render_notes_preview(locale, posts)
         + render_github(locale, anchors)
-        + render_toolbox(locale, anchors)
         + render_creations(locale, anchors)
+        + render_toolbox(locale, anchors)
         + render_principles(locale, anchors)
         + render_contact(locale, posts)
         + "</main>"
@@ -1309,10 +1328,41 @@ def render_blog_index(locale: str, posts: list) -> str:
                       alternate_paths={p["lang"]: locale_path(p["lang"], "/blog/") for p in posts} if mine else {})
 
 
+def reading_tools(post, posts, labels):
+    body = post["body"]
+    text = html_mod.unescape(re.sub(r"<[^>]+>", " ", body))
+    # Approximate a mixed-script reading pace of 350 CJK characters or 220 words per minute.
+    words, count = re.subn(r"[ぁ-ヿ一-鿿가-힣]", " ", text)
+    minutes = max(1, round(count / 350 + len(words.split()) / 220))
+    duration = esc(labels["duration"].format(n=minutes))
+    headings = []
+    def section(match):
+        key = f"part-{len(headings) + 1}"
+        title = html_mod.unescape(re.sub(r"<[^>]+>", "", match[1]))
+        headings.append(f'<li><a href="#{key}">{esc(title)}</a></li>')
+        return f'<h2 id="{key}">{match[1]}</h2>'
+    body = re.sub(r"<h2>(.*?)</h2>", section, body)
+    if len(headings) >= 3:
+        body = (f'<details class="note-index"><summary>{esc(labels["contents"])}</summary>'
+                f'<ol>{"".join(headings)}</ol></details>' + body)
+    lang = post["lang"]
+    siblings = [p for p in posts if p["lang"] == lang]
+    index = siblings.index(post)
+    links = []
+    for offset, label in ((1, "previous"), (-1, "next")):
+        if 0 <= index + offset < len(siblings):
+            target = siblings[index + offset]
+            href = locale_path(lang, "/blog/" + target["slug"] + "/")
+            links.append(f'<a class="note-{label}" href="{href}"><span>{esc(labels[label])}</span>{esc(target["title"])}</a>')
+    pager = f'<nav class="note-pager" aria-label="{esc_attr(labels["title"])}">{"".join(links)}</nav>' if links else ""
+    return duration, body, pager
+
+
 def render_blog_post(locale: str, post: dict, posts: list) -> str:
     t = T[locale]
     path = LOCALE_BY_CODE[locale]["path"]
     anchors = active_anchors(posts, locale)
+    duration, article, pager = reading_tools(post, posts, t["blog"])
     translations = {
         p["lang"]: locale_path(p["lang"], f'/blog/{p["slug"]}/')
         for p in posts
@@ -1325,8 +1375,8 @@ def render_blog_post(locale: str, post: dict, posts: list) -> str:
         + f'<div style="margin-bottom:16px"><a href="{BASE}/{path}/blog/" style="font-size:14px">← {esc(t["blog"]["back"])}</a></div>'
         + '<article class="blog-post">'
         + f'<h1 {title_transition(post)}>{esc(post["title"])}</h1>'
-        + f'<div class="post-date"><a href="{BASE}/{path}/#about" rel="author">BerryUIKI</a> · {render_post_date(post, include_published=True)}</div>'
-        + f'<div class="blog-post__body">{post["body"]}</div></article>'
+        + f'<div class="post-date"><a href="{BASE}/{path}/#about" rel="author">BerryUIKI</a> · {render_post_date(post, include_published=True)} · {duration}</div>'
+        + f'<div class="blog-post__body">{article}</div>{pager}</article>'
         + "</div></section></main>"
         + render_footer(locale, anchors)
     )
@@ -1391,9 +1441,9 @@ def render_research_project(locale: str, project: dict, posts: list) -> str:
     following = RESEARCH_PROJECTS[(index + 1) % len(RESEARCH_PROJECTS)]
     pager = (
         f'<nav class="research-pager container" aria-label="{esc_attr(ui["projectDetails"])}">'
-        f'<a href="{locale_path(locale, f"/research/{previous["slug"]}/")}"><span>← {esc(ui["previousProject"])}</span>'
+        f'<a href="{locale_path(locale, "/research/" + previous["slug"] + "/")}"><span>← {esc(ui["previousProject"])}</span>'
         f'{esc(previous["name"])}</a>'
-        f'<a href="{locale_path(locale, f"/research/{following["slug"]}/")}" class="research-pager__next">'
+        f'<a href="{locale_path(locale, "/research/" + following["slug"] + "/")}" class="research-pager__next">'
         f'<span>{esc(ui["nextProject"])} →</span>{esc(following["name"])}</a></nav>'
     )
     body = (
@@ -1409,6 +1459,7 @@ def render_research_project(locale: str, project: dict, posts: list) -> str:
         <p class="research-hero__role">{esc(copy["role"])}</p>
         <p class="research-hero__summary">{esc(copy["summary"])}</p>
         <p class="research-status"><span>{esc(ui["status"])}</span><strong>{esc(copy["status"])}</strong></p>
+        <p class="project-update">{esc(T[locale]["research"]["recent"])} · {esc(copy["recent"])}</p>
         <div class="research-actions">{"".join(actions)}</div>
       </div>
       <figure class="research-media card">
@@ -1597,7 +1648,9 @@ def minify_css(css: str) -> str:
     """简单 CSS 压缩：去注释 + 折叠空白 + 精简标点周边空格"""
     css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
     css = re.sub(r"\s+", " ", css)
-    css = re.sub(r"\s*([{}:;,>])\s*", r"\1", css)
+    # A space before :is() can be a descendant combinator.
+    css = re.sub(r":\s+", ":", css)
+    css = re.sub(r"\s*([{};,>])\s*", r"\1", css)
     return css.strip()
 
 

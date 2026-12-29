@@ -236,6 +236,7 @@
       "heading": "Beitragskalender",
       "summary": "Letztes Jahr · {total} Beiträge",
       "source": "Auf GitHub ansehen",
+      "swipe": "Wischen, um andere Wochen zu sehen",
       "scrollAria": "GitHub-Beitragskalender, horizontal scrollbar",
       "hint": "Horizontal scrollen für das ganze Jahr",
       "synced": "{date} UTC synchronisiert · Wird bei Veröffentlichung aktualisiert",
@@ -347,6 +348,10 @@
     ]
   },
   "blog": {
+    "contents": "Inhalt",
+    "duration": "{n} Min. Lesezeit",
+    "previous": "Vorheriger Beitrag",
+    "next": "Nächster Beitrag",
     "title": "Notizen",
     "sub": "Gelegentliche Notizen zu Oberflächen, Werkzeugen und den Grenzen von Agenten.",
     "back": "Zurück zu den Notizen",
