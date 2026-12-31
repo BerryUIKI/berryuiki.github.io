@@ -73,7 +73,7 @@
       "help": "Commandes : /whoami, /help, /about, /research, /stack, /github, /contact, /love, /life, /lang -en, /language -English, /clear",
       "whoami": "BerryUIKI · Researcher & Intelligent Systems Architect",
       "about": "J’étudie la collaboration entre humains et agents autonomes et je conçois des systèmes intelligents pour la recherche et la création.",
-      "research": "01 CowBot · 02 Indexa · 03 Omera · 04 Taleno",
+      "research": "01 CowBot · 02 Indexa · 03 Omera · 04 Cuevell · 05 Taleno",
       "stack": "Rust · Tauri · SQLite · SolidJS · Vue · Python · FastAPI · LangGraph · HTML · CSS · JavaScript",
       "github": "github.com/BerryUIKI — les dépôts publics et les contributions sont présentés sur cette page.",
       "contact": "berrywahlberg@gmail.com",
@@ -96,6 +96,16 @@
     "title": "À la croisée de l’intelligence et de la créativité",
     "name": "BerryUIKI",
     "scroll": "Faire défiler"
+  },
+  "cuevell": {
+    "title": "Espace de création pensé pour l’IA",
+    "desc": "Un espace de travail indépendant sur ordinateur pour les créateurs expérimentés en IA. Je commence par l’image. Comment retrouver l’original, le prompt et les réglages de chaque variante en passant du dialogue à un canevas libre ?",
+    "stage": "Nouvelle application de bureau à l’étude · Pas encore publiée",
+    "website": "Site officiel",
+    "vision": "Vision du produit",
+    "planned": "Modes de création envisagés",
+    "modes": "Explorer une idée par le dialogue ou choisir directement le modèle, le prompt et les paramètres. Retoucher sur le canevas, enregistrer des séquences de travail et réutiliser médias et ressources d’un projet à l’autre.",
+    "work": "J’étudie comment coordonner l’inférence locale et les modèles distants pour que l’assistant Work puisse exploiter le contexte des projets autorisés, poursuivre une tâche multimodale et rendre la main à tout moment."
   },
   "research": {
     "title": "Recherche et projets",
@@ -127,7 +137,7 @@
         "prototype": "Images favorites"
       },
       {
-        "n": "04",
+        "n": "05",
         "title": "Une interface peut-elle suivre l'attention ?",
         "desc": "Lire un texte, rédiger, vérifier la syntaxe demandent chacun une concentration différente. J'aimerais que ces passages donnent l'impression de travailler sur un seul document, plutôt que de manipuler trois outils séparés.",
         "notesLabel": "Note de terrain",

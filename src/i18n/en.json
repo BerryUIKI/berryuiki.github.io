@@ -73,7 +73,7 @@
       "help": "Commands: /whoami, /help, /about, /research, /stack, /github, /contact, /love, /life, /lang -en, /language -English, /clear",
       "whoami": "BerryUIKI · Researcher & Intelligent Systems Architect",
       "about": "I study how people collaborate with autonomous agents and build intelligent systems for knowledge work and creative practice.",
-      "research": "01 CowBot · 02 Indexa · 03 Omera · 04 Taleno",
+      "research": "01 CowBot · 02 Indexa · 03 Omera · 04 Cuevell · 05 Taleno",
       "stack": "Rust · Tauri · SQLite · SolidJS · Vue · Python · FastAPI · LangGraph · HTML · CSS · JavaScript",
       "github": "github.com/BerryUIKI — public repositories and contributions are shown on this page.",
       "contact": "berrywahlberg@gmail.com",
@@ -96,6 +96,16 @@
     "title": "Where Intelligence Meets Creativity",
     "name": "BerryUIKI",
     "scroll": "Scroll to explore"
+  },
+  "cuevell": {
+    "title": "AI-native Creative Workspace",
+    "desc": "An independent desktop workspace for experienced AI creators, starting with images. I’m exploring how to trace each variation back to its prompt, settings and source image when moving from a conversation to a freeform canvas.",
+    "stage": "New desktop app in planning · No official release yet",
+    "website": "Website",
+    "vision": "Product vision",
+    "planned": "Planned ways to create",
+    "modes": "Sketch an idea in chat or set the model, prompt and parameters directly. Edit on a canvas, save repeatable workflows and reuse media and assets across projects.",
+    "work": "I’m studying how to coordinate local inference and cloud models so Work, the assistant, can follow context across authorized projects, continue multimodal tasks and hand control back to the creator."
   },
   "research": {
     "title": "Research and projects",
@@ -127,7 +137,7 @@
         "prototype": "Image favorites"
       },
       {
-        "n": "04",
+        "n": "05",
         "title": "Can an interface follow your attention?",
         "desc": "Reading through, drafting, and checking syntax each ask for a different kind of focus. I want those shifts to feel like working on one document, not operating three separate tools.",
         "notesLabel": "Field note",

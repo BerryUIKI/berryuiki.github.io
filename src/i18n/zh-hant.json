@@ -73,7 +73,7 @@
       "help": "指令：/whoami、/help、/about、/research、/stack、/github、/contact、/love、/life、/lang -en、/language -English、/clear",
       "whoami": "花雨琦 @BerryUIKI · Researcher & Intelligent Systems Architect",
       "about": "研究人與自主智慧代理的協作機制，設計並建構支援知識工作與創作的智慧系統。",
-      "research": "01 CowBot · 02 Indexa · 03 Omera · 04 Taleno",
+      "research": "01 CowBot · 02 Indexa · 03 Omera · 04 Cuevell · 05 Taleno",
       "stack": "Rust · Tauri · SQLite · SolidJS · Vue · Python · FastAPI · LangGraph · HTML · CSS · JavaScript",
       "github": "github.com/BerryUIKI —— 公開倉庫與貢獻紀錄見本頁。",
       "contact": "berrywahlberg@gmail.com",
@@ -96,6 +96,16 @@
     "title": "探索智慧與創造力的交會",
     "name": "花雨琦",
     "scroll": "向下滾動瀏覽"
+  },
+  "cuevell": {
+    "title": "AI 原生創作工作空間",
+    "desc": "為進階 AI 創作者設計的獨立桌面工作空間，從圖像創作起步。我關注的是，從對話切換到自由畫布時，如何保留每張圖的提示詞、參數與衍生關係？",
+    "stage": "新版桌面應用程式仍在規劃中，尚未正式推出",
+    "website": "官網",
+    "vision": "產品願景",
+    "planned": "規劃中的創作方式",
+    "modes": "透過對話構思，或直接選擇模型、調整提示詞與參數，在畫布上編輯。將常用步驟存成工作流程，讓不同專案共用素材與創作資產。",
+    "work": "我在研究如何協調本機推論與雲端模型，讓助理 Work 在授權範圍內理解跨專案脈絡，接續多模態創作任務，並隨時交還控制權。"
   },
   "research": {
     "title": "研究與專案",
@@ -127,7 +137,7 @@
         "prototype": "圖像收藏"
       },
       {
-        "n": "04",
+        "n": "05",
         "title": "介面能不能跟著注意力走？",
         "desc": "通讀、起草和檢查語法，需要的專注不一樣。我想讓這些切換仍然像在處理同一篇文件，而不是來回操作三套工具。",
         "notesLabel": "典型經驗",

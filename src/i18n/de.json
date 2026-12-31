@@ -73,7 +73,7 @@
       "help": "Befehle: /whoami, /help, /about, /research, /stack, /github, /contact, /love, /life, /lang -en, /language -English, /clear",
       "whoami": "BerryUIKI · Researcher & Intelligent Systems Architect",
       "about": "Ich erforsche die Zusammenarbeit von Menschen und autonomen Agenten und entwickle intelligente Systeme für Wissensarbeit und kreative Prozesse.",
-      "research": "01 CowBot · 02 Indexa · 03 Omera · 04 Taleno",
+      "research": "01 CowBot · 02 Indexa · 03 Omera · 04 Cuevell · 05 Taleno",
       "stack": "Rust · Tauri · SQLite · SolidJS · Vue · Python · FastAPI · LangGraph · HTML · CSS · JavaScript",
       "github": "github.com/BerryUIKI — öffentliche Repositories und Beiträge werden auf dieser Seite gezeigt.",
       "contact": "berrywahlberg@gmail.com",
@@ -96,6 +96,16 @@
     "title": "Wo Intelligenz auf Kreativität trifft",
     "name": "BerryUIKI",
     "scroll": "Nach unten scrollen"
+  },
+  "cuevell": {
+    "title": "Kreative Arbeitsumgebung mit nativer KI",
+    "desc": "Ein eigenständiger Desktop-Arbeitsbereich für erfahrene KI-Kreative. Zum Einstieg untersuche ich die Bildgestaltung. Wie bleiben beim Wechsel vom Chat zur freien Leinwand Ursprungsbild, Prompt und Einstellungen jeder Variante nachvollziehbar?",
+    "stage": "Neue Desktop-App in Planung · Noch nicht veröffentlicht",
+    "website": "Website",
+    "vision": "Produktvision",
+    "planned": "Geplante Arbeitsweisen",
+    "modes": "Ideen im Chat entwickeln oder Modell, Prompt und Parameter direkt festlegen. Bilder auf der Leinwand bearbeiten, Abläufe speichern und Medien und Vorlagen projektübergreifend wiederverwenden.",
+    "work": "Ich untersuche, wie lokale Inferenz und Cloud-Modelle zusammenspielen können. Der Assistent Work soll den Kontext freigegebener Projekte nutzen, multimodale Aufgaben fortsetzen und die Kontrolle jederzeit zurückgeben können."
   },
   "research": {
     "title": "Forschung und Projekte",
@@ -127,7 +137,7 @@
         "prototype": "Bildfavoriten"
       },
       {
-        "n": "04",
+        "n": "05",
         "title": "Kann eine Oberfläche der Aufmerksamkeit folgen?",
         "desc": "Lesen, Entwerfen und Syntaxprüfung verlangen unterschiedliche Konzentration. Ich möchte, dass diese Wechsel sich anfühlen wie die Arbeit an einem Dokument – nicht wie der Wechsel zwischen drei getrennten Werkzeugen.",
         "notesLabel": "Praxisnotiz",

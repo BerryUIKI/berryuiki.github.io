@@ -210,7 +210,7 @@ class SiteTests(unittest.TestCase):
         for code in self.codes:
             home = self.sources[self.home(code)]
             self.assertEqual(home.count('class="project-proof"'), 3)
-            self.assertEqual(home.count('class="project-tags"'), 3)
+            self.assertEqual(home.count('class="project-tags"'), 4)
             self.assertIn(site.T[code]["github"]["heatmap"]["swipe"], home)
             for route, page in self.sources.items():
                 if route.startswith(self.home(code) + "blog/") and 'class="blog-post"' in page:
@@ -218,6 +218,27 @@ class SiteTests(unittest.TestCase):
                     if page.count('<h2 id="part-') >= 3:
                         self.assertIn('class="note-index"', page, route)
                         self.assertIn('href="#part-1"', page, route)
+
+    def test_cuevell_in_every_locale(self):
+        repo = "https://github.com/BerryUIKI/Cuevell"
+        vision = repo + "/blob/main/docs/PRODUCT_VISION.md"
+        self.assertTrue((self.dist / "cuevell/logo-primary.svg").is_file())
+        for code in self.codes:
+            home = self.sources[self.home(code)]
+            self.assertIn('href="#cuevell"', home)
+            ids = ["demo-agent", "demo-evidence", "demo-collection", "cuevell", "demo-writing"]
+            positions = [home.index(f'id="{key}"') for key in ids]
+            self.assertEqual(sorted(positions), positions)
+            card = home[positions[3]:].split("</article>", 1)[0]
+            for url in (repo, vision, "https://berryuiki.com/Cuevell-Website/"):
+                self.assertIn(f'href="{url}"', card)
+            self.assertIn('alt="Cuevell"', card)
+            self.assertIn(site.esc(site.T[code]["cuevell"]["stage"]), card)
+            self.assertIn("04 Cuevell · 05 Taleno", home)
+            self.assertTrue(any(route.startswith(self.home(code) + "blog/") and vision in source
+                                for route, source in self.sources.items()), code)
+        for route, source in self.sources.items():
+            self.assertNotRegex(source, r"(?i)\b(?:berry[ -])?ai[ -]studio\b", route)
 
     def test_minifier_preserves_descendant_pseudo_classes(self):
         self.assertEqual(site.minify_css("body :is(input, textarea) { font-size: 16px; }"),

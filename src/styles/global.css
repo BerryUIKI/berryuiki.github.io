@@ -860,9 +860,23 @@ html:lang(ko) .hero__title { word-break: keep-all; }
 /* ---------- Research directions + demos ---------- */
 #research { scroll-margin-top: 20px; }
 
+.cuevell { overflow-wrap: anywhere; }
+.cuevell-logo {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  padding: 8% 20%;
+  margin-bottom: 20px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+.cuevell-links { display: flex; flex-wrap: wrap; column-gap: 18px; }
+.cuevell .direction-card__desc + p { margin-top: 12px; }
+
 .prototype-links {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
   margin-bottom: 24px;
 }
@@ -2763,7 +2777,7 @@ html:lang(ko) .hero__title { word-break: keep-all; }
 
 @media (max-width: 960px) {
   #research .section-head { margin-bottom: 16px; }
-  .prototype-links { gap: 6px; margin-bottom: 16px; }
+  .prototype-links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 16px; }
   .prototype-links a {
     flex-direction: column;
     align-items: flex-start;
