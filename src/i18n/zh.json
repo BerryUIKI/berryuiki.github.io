@@ -73,7 +73,7 @@
       "help": "命令：/whoami、/help、/about、/research、/stack、/github、/contact、/love、/life、/lang -en、/language -English、/clear",
       "whoami": "花雨琦 @BerryUIKI · Researcher & Intelligent Systems Architect",
       "about": "研究人与自主智能体的协作机制，设计并构建面向知识与创作的智能系统。",
-      "research": "01 CowBot · 02 Indexa · 03 Omera · 04 Taleno",
+      "research": "01 CowBot · 02 Indexa · 03 Omera · 04 Cuevell · 05 Taleno",
       "stack": "Rust · Tauri · SQLite · SolidJS · Vue · Python · FastAPI · LangGraph · HTML · CSS · JavaScript",
       "github": "github.com/BerryUIKI —— 公开仓库与贡献记录见本页。",
       "contact": "berrywahlberg@gmail.com",
@@ -96,6 +96,16 @@
     "title": "探索智能与创造力的交汇",
     "name": "花雨琦",
     "scroll": "向下滚动浏览"
+  },
+  "cuevell": {
+    "title": "AI 原生创作工作空间",
+    "desc": "面向进阶 AI 创作者的独立桌面工作空间，从图像创作起步。我的研究问题是，创作者从对话转到自由画布时，怎样保留每张图的提示词、参数和衍生关系？",
+    "stage": "新版桌面端规划中，尚未正式发布",
+    "website": "官网",
+    "vision": "产品愿景",
+    "planned": "规划中的创作方式",
+    "modes": "通过对话构思，或直接选择模型、调整提示词和参数，在画布上编辑。把常用步骤保存为工作流，让不同项目共用素材和创作资产。",
+    "work": "我在研究如何协调本地推理和云端模型，让助手 Work 在授权范围内理解跨项目上下文，接续多模态创作任务，并随时交还控制权。"
   },
   "research": {
     "title": "研究与项目",
@@ -127,7 +137,7 @@
         "prototype": "图像收藏"
       },
       {
-        "n": "04",
+        "n": "05",
         "title": "切换视图时，如何保留编辑进度？",
         "desc": "阅读、写作和源码视图共用一份文档。在「写作」中修改一句话，再切换到「源码」，可以看到修改立即生效，文档仍标记为未保存。",
         "notesLabel": "设计与实现",

@@ -73,7 +73,7 @@
       "help": "コマンド：/whoami、/help、/about、/research、/stack、/github、/contact、/love、/life、/lang -en、/language -English、/clear",
       "whoami": "BerryUIKI · Researcher & Intelligent Systems Architect",
       "about": "人と自律型エージェントの協働を研究し、知識を扱う仕事と創作を支える知的システムを設計・開発しています。",
-      "research": "01 CowBot · 02 Indexa · 03 Omera · 04 Taleno",
+      "research": "01 CowBot · 02 Indexa · 03 Omera · 04 Cuevell · 05 Taleno",
       "stack": "Rust · Tauri · SQLite · SolidJS · Vue · Python · FastAPI · LangGraph · HTML · CSS · JavaScript",
       "github": "github.com/BerryUIKI — 公開リポジトリとコントリビューションはこのページに表示しています。",
       "contact": "berrywahlberg@gmail.com",
@@ -96,6 +96,16 @@
     "title": "知能と創造性の交わりを探る",
     "name": "BerryUIKI",
     "scroll": "下へスクロール"
+  },
+  "cuevell": {
+    "title": "AI ネイティブな創作ワークスペース",
+    "desc": "AI を使いこなすクリエイターに向けた独立したデスクトップ環境です。まずは画像制作を対象に、対話から自由なキャンバスに移っても、各案の元画像やプロンプト、設定をたどれる仕組みを研究しています。",
+    "stage": "新版デスクトップアプリは企画段階・正式版は未公開",
+    "website": "公式サイト",
+    "vision": "製品ビジョン",
+    "planned": "構想中の制作体験",
+    "modes": "対話で案を練るか、モデルやプロンプト、パラメーターを直接指定して、キャンバスで編集。手順をワークフローとして保存し、素材やアセットを別のプロジェクトでも活用します。",
+    "work": "ローカル推論とクラウドモデルを組み合わせ、アシスタントの Work が許可されたプロジェクトの文脈を踏まえてマルチモーダルな作業を引き継ぎ、いつでも操作を制作者に戻せる設計を探っています。"
   },
   "research": {
     "title": "研究とプロジェクト",
@@ -127,7 +137,7 @@
         "prototype": "画像の選別"
       },
       {
-        "n": "04",
+        "n": "05",
         "title": "インターフェースは注意を追いかけられるか？",
         "desc": "読み通すこと、下書きすること、構文を確認すること——それぞれに必要な集中は違います。その切り替えが、3 つの別々のツールを操作するのではなく、同じ 1 つの文書を扱っている感覚になるといいと思っています。",
         "notesLabel": "実践メモ",

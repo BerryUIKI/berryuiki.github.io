@@ -73,7 +73,7 @@
       "help": "명령: /whoami, /help, /about, /research, /stack, /github, /contact, /love, /life, /lang -en, /language -English, /clear",
       "whoami": "BerryUIKI · Researcher & Intelligent Systems Architect",
       "about": "사람과 자율 에이전트의 협업 방식을 연구하고 지식 작업과 창작을 지원하는 지능형 시스템을 설계하고 구현합니다.",
-      "research": "01 CowBot · 02 Indexa · 03 Omera · 04 Taleno",
+      "research": "01 CowBot · 02 Indexa · 03 Omera · 04 Cuevell · 05 Taleno",
       "stack": "Rust · Tauri · SQLite · SolidJS · Vue · Python · FastAPI · LangGraph · HTML · CSS · JavaScript",
       "github": "github.com/BerryUIKI — 공개 저장소와 기여 기록은 이 페이지에 있습니다.",
       "contact": "berrywahlberg@gmail.com",
@@ -96,6 +96,16 @@
     "title": "지능과 창의성의 교차점을 탐구하다",
     "name": "BerryUIKI",
     "scroll": "아래로 스크롤"
+  },
+  "cuevell": {
+    "title": "AI 네이티브 창작 작업 공간",
+    "desc": "AI 활용에 익숙한 창작자를 위한 독립형 데스크톱 작업 공간입니다. 이미지 제작부터 시작해 대화에서 자유로운 캔버스로 옮겨 가도 각 시안의 원본과 프롬프트, 설정을 추적하는 방법을 연구합니다.",
+    "stage": "새 데스크톱 앱 기획 중 · 정식 출시 전",
+    "website": "공식 사이트",
+    "vision": "제품 비전",
+    "planned": "기획 중인 창작 방식",
+    "modes": "대화로 구상하거나 모델과 프롬프트, 매개변수를 직접 지정한 뒤 캔버스에서 편집합니다. 반복할 작업을 워크플로로 저장하고 여러 프로젝트에서 미디어와 에셋을 재사용합니다.",
+    "work": "로컬 추론과 클라우드 모델을 조율해 도우미 Work가 허용된 프로젝트의 맥락을 파악하고 멀티모달 작업을 이어가면서 언제든 창작자에게 제어권을 돌려주는 방법을 연구합니다."
   },
   "research": {
     "title": "연구와 프로젝트",
@@ -127,7 +137,7 @@
         "prototype": "이미지 즐겨찾기"
       },
       {
-        "n": "04",
+        "n": "05",
         "title": "인터페이스가 주의를 따라갈 수 있을까?",
         "desc": "처음부터 읽기, 초안 쓰기, 문법 확인은 각각 다른 집중을 요구합니다. 그 전환이 도구 세 개를 오가는 대신 한 문서를 다루는 느낌이면 좋겠습니다.",
         "notesLabel": "실전 메모",

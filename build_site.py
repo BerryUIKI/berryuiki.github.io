@@ -338,6 +338,35 @@ def render_demo_evidence(locale: str) -> str:
 </div>"""
 
 
+def render_cuevell(c: dict) -> str:
+    repo = "https://github.com/BerryUIKI/Cuevell"
+    modes = ("Chat Creation", "Native Generation", "Canvas", "Workflow",
+             "Work", "Media & Assets", "Local & Cloud")
+    tags = "".join(f"<li>{esc(mode)}</li>" for mode in modes)
+    return f"""
+    <article class="direction-card card cuevell" id="cuevell" tabindex="-1" data-reveal>
+      <div>
+        <div class="direction-card__head"><span class="direction-card__n">04</span>
+          <a class="project-link" href="https://berryuiki.com/Cuevell-Website/">Cuevell <span>{esc(c["website"])} ↗</span></a>
+        </div>
+        <h3 class="direction-card__title">{esc(c["title"])}</h3>
+        <p class="direction-card__desc">{esc(c["desc"])}</p>
+        <p class="direction-card__desc">{esc(c["work"])}</p>
+        <p class="project-stage">{esc(c["stage"])}</p>
+        <div class="cuevell-links">
+          <a class="project-link" href="{repo}" aria-label="Cuevell GitHub"><span>GitHub ↗</span></a>
+          <a class="project-link" href="{repo}/blob/main/docs/PRODUCT_VISION.md"><span>{esc(c["vision"])} ↗</span></a>
+        </div>
+      </div>
+      <div>
+        <img class="cuevell-logo" src="{BASE}/cuevell/logo-primary.svg" width="419" height="90" alt="Cuevell">
+        <h4 class="direction-card__label">{esc(c["planned"])}</h4>
+        <ul class="project-tags">{tags}</ul>
+        <p class="direction-card__desc">{esc(c["modes"])}</p>
+      </div>
+    </article>"""
+
+
 def render_research(locale: str, posts: list) -> str:
     t = T[locale]
     r = t["research"]
@@ -405,6 +434,8 @@ def render_research(locale: str, posts: list) -> str:
             f'<div class="direction-card__demo">{render_demo(locale)}</div>'
             f"</article>"
         )
+    links.append('<a href="#cuevell"><span>04 ↘</span>Cuevell</a>')
+    cards.insert(3, render_cuevell(t["cuevell"]))
     recent_projects = sorted(
         (p for p in RESEARCH_PROJECTS if p.get("recentDate") and p["locales"][locale].get("recent")),
         key=lambda p: p["recentDate"], reverse=True,
@@ -428,10 +459,10 @@ def render_research(locale: str, posts: list) -> str:
       {recent_line}
     </div>
     <nav class="prototype-links" aria-label="{esc_attr(r["title"])}">{"".join(links)}</nav>
-    <div class="directions-grid">{"".join(cards[:3])}</div>
+    <div class="directions-grid">{"".join(cards[:4])}</div>
     <details class="more-projects">
       <summary>{esc(r["more"])} · Taleno</summary>
-      <div class="directions-grid">{"".join(cards[3:])}</div>
+      <div class="directions-grid">{"".join(cards[4:])}</div>
     </details>
   </div>
 </section>"""

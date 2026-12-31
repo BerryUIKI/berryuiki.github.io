@@ -63,4 +63,4 @@ Omera 1.0 是一個真實可用的本機歸檔工具，但它的邊界也寫得�
 
 一個創作歸檔的基本單位不是檔案，而是帶有上下文的嘗試：提示詞、模型、種子、參數、變體，以及人對「保留哪一張」的判斷。本機優先工具應該保存這份上下文，讓分組可逆，並保持匯出路徑開放。只有這樣，圖庫才會成為創作過程的一部分，而不是另一個難以整理的資料夾。
 
-[體驗圖像收藏原型](/zh-hant/#demo-collection)，查看 [Omera 儲存庫](https://github.com/BerryUIKI/Omera)，並閱讀[系統架構](https://github.com/BerryUIKI/Omera/blob/main/docs/ARCHITECTURE.md)、[入庫與堆疊設計](https://github.com/BerryUIKI/Omera/blob/main/docs/INGESTION_AND_STACKING.md) 以及[效能說明](https://github.com/BerryUIKI/Omera/blob/main/docs/PERFORMANCE.md)。相鄰的創作工作空間探索見[公開儲存庫](https://github.com/BerryUIKI/AI-Studio)與[產品願景](https://github.com/BerryUIKI/AI-Studio/blob/main/docs/PRODUCT_VISION.md)。
+[體驗圖像收藏原型](/zh-hant/#demo-collection)，查看 [Omera 儲存庫](https://github.com/BerryUIKI/Omera)，並閱讀[系統架構](https://github.com/BerryUIKI/Omera/blob/main/docs/ARCHITECTURE.md)、[入庫與堆疊設計](https://github.com/BerryUIKI/Omera/blob/main/docs/INGESTION_AND_STACKING.md) 以及[效能說明](https://github.com/BerryUIKI/Omera/blob/main/docs/PERFORMANCE.md)。另見獨立創作工作空間 Cuevell 的[公開儲存庫](https://github.com/BerryUIKI/Cuevell)與[產品願景](https://github.com/BerryUIKI/Cuevell/blob/main/docs/PRODUCT_VISION.md)。

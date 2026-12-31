@@ -32,6 +32,9 @@ def fetch_repositories():
                     or row["html_url"] != f"{PROFILE}/{name}"
                     or type(row["fork"]) is not bool or type(row["archived"]) is not bool):
                 raise ValueError("Unexpected repository metadata")
+            # Reject stale pre-rename pages and keep the last verified snapshot.
+            if name.casefold() in {"ai-studio", "berry-ai-studio", "berry ai studio"}:
+                raise ValueError("Obsolete repository name")
             repos[name] = {"isArchived": row["archived"], "isFork": row["fork"],
                            "name": name, "url": row["html_url"]}
         if len(rows) < 100:

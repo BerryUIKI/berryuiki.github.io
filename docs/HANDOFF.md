@@ -1,6 +1,12 @@
 # BerryUIKI 个人网站 Handoff
 
-最后更新：2026-12-18
+## 2026-12-31 · Cuevell
+
+首页研究区第四项为独立项目 Cuevell（各语言首页的 `#cuevell`）。第五项 Taleno 仍在更多项目中。维护入口为 `build_site.py` 的 `render_cuevell`、七份 `src/i18n/*.json` 和 `public/cuevell/`。本次依据公开产品仓库 f7006e1 的愿景、PRD 和路线图，使用品牌仓库 2acc8d5 的蓝色原版标志。桌面新版按规划展示。变更阶段前先核实新版发布证据。
+
+七篇 Omera 笔记已指向新项目。仓库聚合拒绝旧名，部署缓存升级至 v2。旧版设计草案留作历史记录。合并 main 将自动构建、测试并发布 Pages。
+
+## 历史交接 · 2026-12-18
 仓库：`D:\dev\berryuiki.github.io`
 生产地址：https://berryuiki.com/
 当前分支：`main`

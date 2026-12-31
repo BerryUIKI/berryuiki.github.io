@@ -63,4 +63,4 @@ Omera 1.0 是一个真实可用的本地归档工具，但它的边界也写得�
 
 一个创作归档的基本单位不是文件，而是带有上下文的尝试：提示词、模型、种子、参数、变体，以及人对“保留哪一张”的判断。本地优先工具应该保存这份上下文，让分组可逆，并保持导出路径开放。只有这样，图库才会成为创作过程的一部分，而不是另一个难以整理的文件夹。
 
-[体验图像收藏原型](/zh/#demo-collection)，查看 [Omera 仓库](https://github.com/BerryUIKI/Omera)，并阅读[系统架构](https://github.com/BerryUIKI/Omera/blob/main/docs/ARCHITECTURE.md)、[入库与堆叠设计](https://github.com/BerryUIKI/Omera/blob/main/docs/INGESTION_AND_STACKING.md) 以及[性能说明](https://github.com/BerryUIKI/Omera/blob/main/docs/PERFORMANCE.md)。相邻的创作工作空间探索见[公开仓库](https://github.com/BerryUIKI/AI-Studio)与[产品愿景](https://github.com/BerryUIKI/AI-Studio/blob/main/docs/PRODUCT_VISION.md)。
+[体验图像收藏原型](/zh/#demo-collection)，查看 [Omera 仓库](https://github.com/BerryUIKI/Omera)，并阅读[系统架构](https://github.com/BerryUIKI/Omera/blob/main/docs/ARCHITECTURE.md)、[入库与堆叠设计](https://github.com/BerryUIKI/Omera/blob/main/docs/INGESTION_AND_STACKING.md) 以及[性能说明](https://github.com/BerryUIKI/Omera/blob/main/docs/PERFORMANCE.md)。另见独立创作工作空间 Cuevell 的[公开仓库](https://github.com/BerryUIKI/Cuevell)与[产品愿景](https://github.com/BerryUIKI/Cuevell/blob/main/docs/PRODUCT_VISION.md)。

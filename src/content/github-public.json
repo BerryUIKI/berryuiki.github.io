@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-24",
+  "checked_on": "2026-12-31",
   "source": "https://github.com/BerryUIKI?tab=repositories",
   "scope": "Public repositories, including forks, archived and empty repositories. A non-fork is not necessarily an original or completed product.",
   "repositories": [
@@ -20,12 +20,6 @@
       "isFork": false,
       "name": "AI-Agent-CAD",
       "url": "https://github.com/BerryUIKI/AI-Agent-CAD"
-    },
-    {
-      "isArchived": false,
-      "isFork": false,
-      "name": "AI-Studio",
-      "url": "https://github.com/BerryUIKI/AI-Studio"
     },
     {
       "isArchived": false,
@@ -66,6 +60,12 @@
     {
       "isArchived": false,
       "isFork": false,
+      "name": "berry-creations",
+      "url": "https://github.com/BerryUIKI/berry-creations"
+    },
+    {
+      "isArchived": false,
+      "isFork": false,
       "name": "Berry-Visual-Review-Studio",
       "url": "https://github.com/BerryUIKI/Berry-Visual-Review-Studio"
     },
@@ -92,6 +92,12 @@
       "isFork": false,
       "name": "Berrytrade-EA",
       "url": "https://github.com/BerryUIKI/Berrytrade-EA"
+    },
+    {
+      "isArchived": false,
+      "isFork": false,
+      "name": "berryuiki-api-web",
+      "url": "https://github.com/BerryUIKI/berryuiki-api-web"
     },
     {
       "isArchived": false,
@@ -144,8 +150,32 @@
     {
       "isArchived": false,
       "isFork": false,
+      "name": "Cow-Switch",
+      "url": "https://github.com/BerryUIKI/Cow-Switch"
+    },
+    {
+      "isArchived": false,
+      "isFork": false,
       "name": "CowBot",
       "url": "https://github.com/BerryUIKI/CowBot"
+    },
+    {
+      "isArchived": false,
+      "isFork": false,
+      "name": "Cuevell",
+      "url": "https://github.com/BerryUIKI/Cuevell"
+    },
+    {
+      "isArchived": false,
+      "isFork": false,
+      "name": "Cuevell-Brand-Identity",
+      "url": "https://github.com/BerryUIKI/Cuevell-Brand-Identity"
+    },
+    {
+      "isArchived": false,
+      "isFork": false,
+      "name": "Cuevell-Website",
+      "url": "https://github.com/BerryUIKI/Cuevell-Website"
     },
     {
       "isArchived": false,
@@ -218,6 +248,12 @@
       "isFork": false,
       "name": "Heikin-Ashi-KDJ",
       "url": "https://github.com/BerryUIKI/Heikin-Ashi-KDJ"
+    },
+    {
+      "isArchived": false,
+      "isFork": false,
+      "name": "Huayuqi-Pet-Releases",
+      "url": "https://github.com/BerryUIKI/Huayuqi-Pet-Releases"
     },
     {
       "isArchived": false,
@@ -332,6 +368,12 @@
       "isFork": false,
       "name": "resvera",
       "url": "https://github.com/BerryUIKI/resvera"
+    },
+    {
+      "isArchived": false,
+      "isFork": false,
+      "name": "skills",
+      "url": "https://github.com/BerryUIKI/skills"
     },
     {
       "isArchived": false,
