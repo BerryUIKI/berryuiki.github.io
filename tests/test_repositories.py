@@ -24,7 +24,7 @@ class RepositoryTests(unittest.TestCase):
         fetch.assert_called_with(2)
 
     def test_invalid_results_are_rejected(self):
-        for rows in ([], [sample(1), sample(1)], [dict(sample(0), private=True)],
+        for rows in ([], [sample("AI-Studio")], [sample("Berry-AI-Studio")], [sample(1), sample(1)], [dict(sample(0), private=True)],
                      [dict(sample(0), html_url="https://example.com/")]):
             with patch.object(repos, "fetch_page", return_value=rows):
                 with self.assertRaises(ValueError):

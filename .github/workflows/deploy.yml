@@ -35,9 +35,9 @@ jobs:
           path: |
             src/content/github-public.json
             src/content/github-contributions.json
-          key: public-stats-v1-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: public-stats-v2-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            public-stats-v1-${{ github.ref_name }}-
+            public-stats-v2-${{ github.ref_name }}-
       - name: Refresh public GitHub statistics
         run: |
           python github_contributions.py
